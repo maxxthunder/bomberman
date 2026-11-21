@@ -1,8 +1,8 @@
 # Bomberman Codes: NES, Game Boy, Game Boy Advance, Super Nintendo, Nintendo 64, Genesis, Saturn, PC Engine, Virtual Boy and PC-98
 
-**[Open the codes page and password generator →](https://maxxthunder.github.io/bomberman/)** &nbsp;[![v2.12.0](https://img.shields.io/badge/version-2.12.0-ff4f9a)](CHANGELOG.md)
+**[Open the codes page and password generator →](https://maxxthunder.github.io/bomberman/)** &nbsp;[![v2.13.0](https://img.shields.io/badge/version-2.13.0-ff4f9a)](CHANGELOG.md)
 
-Every password and secret code for 30 Bomberman games, read from each game's own code and tested in emulators, with a
+Every password and secret code for 31 Bomberman games, read from each game's own code and tested in emulators, with a
 password checker for every game and a generator wherever a code holds items or progress. Each game also has its
 unused music and sounds, which you can play, and cut graphics shown in the game.
 
@@ -70,6 +70,7 @@ bar); the games you've looked at keep their screenshots.
 | <img src="docs/img/logos/mega_us.png" alt="" height="28"> | [Mega Bomberman](https://maxxthunder.github.io/bomberman/#mega) and its 8-player demo | 1994 | password generator, cheats |
 | **Sega Saturn** | | | |
 | <img src="docs/img/logos/ssb.png" alt="" height="28"> | [Saturn Bomberman](https://maxxthunder.github.io/bomberman/#ssb) | 1996 | debug mode with sound and movie test and stage selects, title and Battle codes, cheats, an earlier Bomberman SS build with a stage editor |
+| <img src="docs/img/logos/ssbf.png" alt="" height="28"> | [Saturn Bomberman Fight!!](https://maxxthunder.github.io/bomberman/#ssbf) | 1997 | alternate costumes and a hidden picture menu by button code, Story Mode unlocks, the demo's locked modes, cheats |
 | **Virtual Boy** | | | |
 | <img src="docs/img/logos/pbvb.png" alt="" height="28"> | [Panic Bomber](https://maxxthunder.github.io/bomberman/#pbvb) | 1995 | every password, special codes, debug menu, developer menu patch |
 | **PC-98** | | | |
@@ -225,7 +226,7 @@ What each patch does, and how it was tested, is on the game's page under Patches
 - Game Boy Advance: [Bomberman Tournament](docs/tourn.md), [Bomberman Max 2](docs/max2.md)
 - NES: [Bomberman](docs/nes1.md), [Bomberman II](docs/nes2.md)
 - Genesis: [Mega Bomberman](docs/mega.md) and its [8-player demo](docs/mega8.md)
-- Sega Saturn: [Saturn Bomberman](docs/ssb.md)
+- Sega Saturn: [Saturn Bomberman](docs/ssb.md), [Saturn Bomberman Fight!!](docs/ssbf.md)
 - Virtual Boy: [Panic Bomber](docs/pbvb.md)
 - PC-98: [Panic Bomber](docs/pb98.md)
 

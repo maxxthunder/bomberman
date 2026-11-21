@@ -271,10 +271,15 @@ Every joypad test, the mode table and the debug text in bank `$0A` are the same 
   asked for. Effect 0D is on no list (a 1.6 s noise hiss), and 1A only on the sound test's (`$52:5D0F`; a 1.7 s
   phrase that gets louder). The effect data is the same in all five.
 
+## ★ The infrared panel and a TV remote
+
+The panel's receiver accepts a TV remote: the decoded command picks the minigame, and commands 8, 64 and 92 start the
+By Chance Game. Played on Blue in BizHawk with a remote-control input. ![](img/max/ir_tv_remote.png)
+
 ## Open
 
 - The exit walk on Blue, and a control clear of 1-01 without the code.
-- An infrared panel reached by play from a new game, and what signal the receiver accepts.
+- An infrared panel reached by play from a new game.
 - Pitch Area's infrared packet format (needs a second console).
 - The Charabom battles in a coverage run. The roster's 30 slots fill `$A110`-`$A1FF` up to the
   first save file, so there is no room for more; computer rivals (`$08:4C24`) use ids 0-25 only.

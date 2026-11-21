@@ -122,6 +122,12 @@ were not compared.
 - The data moves from `0A8` on, but every table compared is the same: the warp table, the world headers, the song
   table, the state table, the debug menu and the RAM addresses.
 
+## Multiboot
+
+The cartridge sends a two-stage program to a second Game Boy Advance over the link cable (first stage at
+`3C0CFC`-`3C263C`, second at `3857C0`-`3C0CFC`). Booted alone in BizHawk, the second stage shows the other console's
+screen: "Error. Restart AGB by turning off and on." No clock, light sensor, rumble, e-Reader or GameCube link code.
+
 ## Open
 
 - Where 18 of the Karabons come from, and the fusion events in the English game.

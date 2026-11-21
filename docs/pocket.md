@@ -331,6 +331,10 @@ only among its unused debug strings (`$0B:64E3`: MODE SELECT, 1 NORMAL, 2 JUMP, 
 
 Logo: `docs/img/logos/pocket.png` (`tools/pocket/logo.py`, Game Boy Color colours).
 
+## Infrared
+
+The Game Boy Color's infrared port is only cleared at boot (`00:0252`); nothing else uses it.
+
 ## Open
 
 - GB KISS with a partner (a second Japanese cart or another GB KISS game) wasn't emulated: Mesen runs one Game Boy and

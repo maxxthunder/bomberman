@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bomberman Codes">
 <meta property="og:title" content="Bomberman Codes and Password Generator">
-<meta property="og:description" content="Every password and secret code for 30 Bomberman games, read from each game's own code and tested in emulators: debug menus, unused content, cheats and a password generator.">
+<meta property="og:description" content="Every password and secret code for 31 Bomberman games, read from each game's own code and tested in emulators: debug menus, unused content, cheats and a password generator.">
 <meta property="og:url" content="https://maxxthunder.github.io/bomberman/">
 <meta property="og:image" content="https://maxxthunder.github.io/bomberman/docs/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -388,12 +388,12 @@ try { const t = JSON.parse(localStorage.getItem("bomberman") || "{}").theme; if 
     <summary>Where these come from</summary>
     <p>Each game's password routine was disassembled and rebuilt as a small codec. The generator and checker here
       run those codecs, and the codes were put through each game's own check in an emulator (Mesen 2 for the NES, Game Boy,
-      Super Nintendo and PC Engine games, BizHawk for Mega Bomberman, Panic Bomber, the Nintendo 64 games, Bomberman Tournament, Bomberman Max 2 and Saturn Bomberman, DOSBox-X for the PC-98 game).</p>
+      Super Nintendo and PC Engine games, BizHawk for Mega Bomberman, Panic Bomber, the Nintendo 64 games, Bomberman Tournament, Bomberman Max 2, Saturn Bomberman and Saturn Bomberman Fight!!, DOSBox-X for the PC-98 game).</p>
     <p>Addresses, method and screenshots are in the research notes: <span id="docs"></span>.</p>
     <p class="hint legend" id="legend"></p>
   </details>
   <p class="hint">Fan research. Bomberman is a trademark of Konami (formerly Hudson Soft); this site is not affiliated with them.</p>
-  <footer><a href="https://github.com/maxxthunder/bomberman"><i class="fa-brands fa-github" style="font-size:18px" aria-hidden="true"></i>maxxthunder/bomberman</a><a href="https://github.com/maxxthunder/bomberman/blob/main/CHANGELOG.md">v2.12.0</a></footer>
+  <footer><a href="https://github.com/maxxthunder/bomberman"><i class="fa-brands fa-github" style="font-size:18px" aria-hidden="true"></i>maxxthunder/bomberman</a><a href="https://github.com/maxxthunder/bomberman/blob/main/CHANGELOG.md">v2.13.0</a></footer>
 </main>
 <dialog id="shot" aria-label="Screenshot"><figure><img id="shot_img" alt="">
   <div id="cmp" hidden><canvas id="cmp_c"></canvas><input type="range" id="cmp_r" min="0" max="1000" value="500" aria-label="Slide between the two pictures">
@@ -565,6 +565,9 @@ const GAMES = [
   { id: "ssb", ns: SSB, family: "Sega Saturn", year: 1996, name: "Saturn Bomberman", plat: "Sega Saturn", regions: ["jp", "us", "eu"], logo: "ssb", logos: { jp: "ssb_jp", seganet: "ssb_sn", bss: "ssb_ss" }, main: "us",
     len: 4, shape: /^$/, nopw: true, check: () => null,   // no passwords: saves to the Saturn's memory
     intro: "Normal Game, Master Game and ten-player Battle. It has no passwords; what it hides is a debug mode with a sound and movie test and stage selects, button codes on the title and in Battle, a SegaNet disc with a title of its own, and an earlier Bomberman SS build with a stage editor." },
+  { id: "ssbf", ns: SSBF, family: "Sega Saturn", year: 1997, name: "Saturn Bomberman Fight!!", plat: "Sega Saturn", regions: ["jp"], logo: "ssbf", logos: { demo: "ssbf_demo" }, main: "jp",
+    len: 4, shape: /^$/, nopw: true, check: () => null,   // no passwords: saves to the Saturn's memory
+    intro: "A 3D Battle game for up to four players. No passwords and no debug mode; what it hides is two button codes for alternate costumes and a picture menu, unlocks earned in Story Mode, and a demo disc whose locked modes still run." },
   { id: "pce90", ns: PCE90, family: "TurboGrafx-16 / PC Engine", year: 1990, name: "Bomberman", plat: "TurboGrafx-16 / PC Engine", regions: ["jp", "us"], logo: "pce90_us", main: "us",
     len: 8, shape: /^[A-Z]{8}$/, form: "8 letters",
     check(c) {
@@ -798,7 +801,7 @@ const GLOSS = {
   "スカ": "suka: a dud, a miss", "ヒゲヒゲワールド": "hige hige wārudo: Moustache World", "マゲマゲワールド": "mage mage wārudo: Topknot World",
   "ティラノ ワールド": "tirano wārudo: Tyranno World", "ムジョー ワールド": "mujō wārudo: Mujoe World", "ムジョー": "mujō: Mujoe (Mr. Meanie in the US)",
   "キャッスルジョー": "kyassuru jō: Castle Joe", "コワガイガー": "kowagaigā: a boss's name", "神": "kami: god", "ステージ": "sutēji: stage", "スタート": "sutāto: start",
-  "クリアー": "kuriā: clear", "ボス": "bosu: boss", "アイン": "ain: Ain", "メカード": "mekādo: Mechado", "ワールド": "wārudo: world", "バトル": "batoru: battle",
+  "クリアー": "kuriā: clear", "ボス": "bosu: boss", "アイン": "ain: Ain", "メカード": "mekādo: Mechado", "ワールド": "wārudo: world", "デラル": "deraru: Deral", "体験版": "taikenban: trial version, a demo", "バトル": "batoru: battle",
 };
 const GLOSS_RE = new RegExp(Object.keys(GLOSS).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
 const glossify = html => html.replace(GLOSS_RE, w => `<span class="jp" tabindex="0" data-gloss="${GLOSS[w]}">${w}</span>`);
@@ -904,7 +907,7 @@ const byFamily = f => GAMES.filter(x => x.family === f);   // in list order
 const TITLE_SHOT = { sb1: ["sb1", "title"], sb2: ["sb2", "title"], sb3: ["sb3", "title"], sb4: ["sb4", "title"],
   sb5: ["sb5", "title"], mega: ["mega", "title"], pce90: ["pce90", "title_us"], pce93: ["pce93", "title"],
   pce94: ["pce94", "title"], nes1: ["nes1", "title_us"], nes2: ["nes2", "title_us"], gb1: ["gb1", "sgb_hero_wario", { jp: "sgb_hero_jp", col96: "sgb_hero_jp" }], gb2: ["gb2", "sgb_hero_us", { jp: "sgb_hero_jp" }],
-  gb3: ["gb3", "sgb_hero_jp"], pocket: ["pocket", "sgb_hero"], max: ["max", "title"], bb: ["bb", "title_us"], pbvb: ["pbvb", "title"], pbw: ["pbw", "title"], pbcd: ["pbcd", "title"], pb98: ["pb98", "title"], bdaman: ["bdaman", "title"], b64: ["b64", "title"], quest: ["quest", "title", { jp: "title_jp" }], hero: ["hero", "title", { jp: "title_jp" }], tourn: ["tourn", "title", { jp: "title_jp" }], max2: ["max2", "title", { redadv: "title_red", blueeu: "title_eu", redeu: "title_red_eu", bmver: "title_bm", maxver: "title_max" }], b642: ["b642", "title", { jp: "title_jp" }], b64j: ["b64j", "title"], ssb: ["ssb", "title", { jp: "title_jp", eu: "title_eu", seganet: "title_sn", bss: "title_ss" }] };
+  gb3: ["gb3", "sgb_hero_jp"], pocket: ["pocket", "sgb_hero"], max: ["max", "title"], bb: ["bb", "title_us"], pbvb: ["pbvb", "title"], pbw: ["pbw", "title"], pbcd: ["pbcd", "title"], pb98: ["pb98", "title"], bdaman: ["bdaman", "title"], b64: ["b64", "title"], quest: ["quest", "title", { jp: "title_jp" }], hero: ["hero", "title", { jp: "title_jp" }], tourn: ["tourn", "title", { jp: "title_jp" }], max2: ["max2", "title", { redadv: "title_red", blueeu: "title_eu", redeu: "title_red_eu", bmver: "title_bm", maxver: "title_max" }], b642: ["b642", "title", { jp: "title_jp" }], b64j: ["b64j", "title"], ssb: ["ssb", "title", { jp: "title_jp", eu: "title_eu", seganet: "title_sn", bss: "title_ss" }], ssbf: ["ssbf", "title", { demo: "title_demo" }] };
 const FAM = { "Super Nintendo": "snes", "Genesis": "md", "TurboGrafx-16 / PC Engine": "pce", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb", "Virtual Boy": "vb", "PC-98": "pc98", "Nintendo 64": "n64", "Game Boy Advance": "gba", "Sega Saturn": "sat" };
 // 16 x 16 pixel icons for the console tabs: filled rects, then holes, then fixed-colour pixels ([x, y, w, h])
 const PXICON = {

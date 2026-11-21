@@ -92,6 +92,12 @@ Not searched: pause, Charabom select, the stage map and the link modes. There is
   ![](img/max2/title_max.png)
 - Europe's memory addresses move (above).
 
+## Multiboot
+
+Single-Pak Link sends a program to the second Game Boy Advance (US image at `7306EC`-`734F6C`; Europe has three).
+With one console the menu shows "1P / Checking..." forever. No clock, light sensor, rumble, e-Reader or GameCube
+link code in any of the six ROMs.
+
 ## Open
 
 - How stage rescues give Charaboms, so whether Fly Shark and Elemouse can be had any other way.

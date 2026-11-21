@@ -1,0 +1,145 @@
+[
+ {
+  "code": "Hold X+Y+Z while confirming Mami's or Lewisia's handicap",
+  "effect": "An alternate costume: Mami in black hair and a blue dress, Lewisia with short brown hair and a dark outfit",
+  "versions": [
+   "jp"
+  ],
+  "verified": "emu",
+  "note": "Pick Mami or Lewisia on the player select, then confirm the handicap stars with A or C while X, Y and Z are held. The costume shows on the select screen, in the VS intro and in the match. It works once that character has earned it: finish Story Mode with her on RANK HARD, TIME 60, the handicap at its default or lower, and no continue. Once earned, a computer Mami or Lewisia wears it one time in three. Played in BizHawk with the earned flag (06041FD2) held; the condition is read from the program. Picture: Mami and Lewisia, as normal and with X+Y+Z.",
+  "section": "Secrets",
+  "img": "costumes.png"
+ },
+ {
+  "code": "Hold Up+Left+R+X as Puipui's reward scene loads",
+  "effect": "A hidden picture menu, MAMI / LEWICIA / TWO SHOT, in place of Puipui's forest game",
+  "versions": [
+   "jp"
+  ],
+  "verified": "emu",
+  "note": "Up and Down pick a picture, A shows it full screen and B goes back. The scene comes after Battle wins in a row with Puipui (every second straight win), and the buttons must be held exactly as it loads. Played in BizHawk by starting the scene from memory with the buttons held; the win streak itself was not played. Picture: the menu and the two-shot picture.",
+  "section": "Secrets",
+  "img": "puipui_gallery.png"
+ },
+ {
+  "code": "Win Battle matches in a row with one character",
+  "effect": "Every few straight wins with the same character plays that character's reward",
+  "versions": [
+   "jp"
+  ],
+  "verified": "static",
+  "note": "After each Battle win by the same player with the same character, a streak counter goes up; when it reaches that character's interval (one, two or three wins) a reward plays: Puipui's forest fruit-collecting game, Kotetsu's movies M02 to M04, Deral's movie M01, scenes of their own for Rajibon and Denta, and a shared scene for everyone else. Read from the program; Puipui's scene was played by starting it from memory. Picture: Puipui's forest game.",
+  "section": "Secrets",
+  "img": "puipui_forest.png"
+ },
+ {
+  "code": "Clear Story Mode on NORMAL or HARD",
+  "effect": "Deral becomes the 15th fighter on the player select",
+  "versions": [
+   "jp"
+  ],
+  "verified": "emu",
+  "note": "The clear must be on RANK NORMAL or HARD with the handicap at its default or lower; it is kept in the save file. Played in BizHawk with the flag (06041FD1) held: a 15th face, デラル, appears and the cursor can reach it. The condition is read from the program. Picture: the select screen without and with Deral.",
+  "section": "Secrets",
+  "img": "deral.png"
+ },
+ {
+  "code": "Win more than 49 Survival matches with the handicap lowered",
+  "effect": "Sets a save flag the program uses to let L+R raise a fighter's power",
+  "versions": [
+   "jp"
+  ],
+  "verified": "static",
+  "note": "With the flag (06041FD3) set, L and R held together should raise a power value and play a sound. Held in a Battle match in BizHawk with the flag set, nothing changed: the effect is unconfirmed. Read from the program.",
+  "section": "Secrets"
+ },
+ {
+  "code": "Title menu (demo)",
+  "effect": "Only BATTLE MODE and HOW TO PLAY can be chosen; Story Mode, Survival and Option still run",
+  "versions": [
+   "demo"
+  ],
+  "verified": "emu",
+  "note": "The demo disc (体験版, 6106801 V0.300, 1997-10-30) lists all five modes but Up and Down only move between Battle and How to Play. With the menu cursor set in memory, Story Mode, Survival and Option all start and play: the modes are locked only in the menu. Played in BizHawk. Picture: the demo's menu, and its Story Mode running.",
+  "section": "demo",
+  "img": "demo_menu.png"
+ },
+ {
+  "code": "Saving (demo)",
+  "effect": "The demo never reads or writes backup memory, so nothing it unlocks is kept",
+  "versions": [
+   "demo"
+  ],
+  "verified": "static",
+  "note": "Its boot skips the save prompt and marks the game as not saving. After a match it always plays battle music 4, where the full game picks one of two by stage; the disc has 5 music tracks against the full game's 16. Read from the program.",
+  "section": "demo"
+ },
+ {
+  "code": "VIMCHR.BIN, VIMMDL.BIN, VIMMOR.BIN",
+  "effect": "A model set no code loads: monitor screens, a visor stripe and a yellow B emblem",
+  "versions": [
+   "jp",
+   "demo"
+  ],
+  "verified": "static",
+  "note": "Every other model set's name appears in the program; VIM appears nowhere. They are the three oldest files on both discs (1997-06-30), a month before the next. Read from the disc. Picture: the texture file read as raw 32-pixel-wide images, not the model as drawn.",
+  "section": "unused",
+  "img": "vim_textures.png"
+ },
+ {
+  "code": "MP00CHR.BIN",
+  "effect": "Grass textures no code loads",
+  "versions": [
+   "jp",
+   "demo"
+  ],
+  "verified": "static",
+  "note": "A 126 KB texture file dated 1997-07-29 whose name appears nowhere in the program. Read from the disc. Picture: the file read as raw images.",
+  "section": "unused",
+  "img": "mp00_textures.png"
+ },
+ {
+  "code": "P_P\\S03.DAT",
+  "effect": "A 7-second stream filed in the wrong folder, where the game can't find it",
+  "versions": [
+   "jp",
+   "demo"
+  ],
+  "verified": "static",
+  "note": "The program's stream list names S00.DAT to S43.DAT in the disc's root, but S02, S03 and S31 to S42 aren't there; an S03.DAT sits in the P_P folder among the character files instead. Which streams the program asks for was not traced. Read from the disc; converted to sound here.",
+  "section": "unused",
+  "audio": [
+   "ssbf/S03.mp3"
+  ]
+ },
+ {
+  "code": "06041FD1 = 01",
+  "effect": "Deral selectable",
+  "versions": [
+   "jp",
+   "demo"
+  ],
+  "verified": "emu",
+  "note": "Held every frame in BizHawk on the full game: Deral is the 15th face on the player select. Not run on an Action Replay.",
+  "section": "cheat",
+  "devices": {
+   "Action Replay": "36041FD1 0001 (Japan) / 36041F31 0001 (Demo CD)"
+  },
+  "img": "deral.png"
+ },
+ {
+  "code": "06041FD2 = FF",
+  "effect": "Both alternate costumes earned (hold X+Y+Z when confirming Mami or Lewisia)",
+  "versions": [
+   "jp",
+   "demo"
+  ],
+  "verified": "emu",
+  "note": "Held every frame in BizHawk on the full game. Not run on an Action Replay. Picture: the costumes in the VS intro and in a match.",
+  "section": "cheat",
+  "devices": {
+   "Action Replay": "36041FD2 00FF (Japan) / 36041F32 00FF (Demo CD)"
+  },
+  "img": "costumes_play.png"
+ }
+]

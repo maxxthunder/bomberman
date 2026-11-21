@@ -231,6 +231,13 @@ rank. ![](img/quest/battle_screens.png)
 - Japan prints text a character at a time and labels the pause icons in kana. ![](img/quest/pause_icons.png)
 - The map and object tables are the same in both.
 
+## ★ Battle over a link cable
+
+Played with two US copies linked in BizHawk: one picks Battle while the other waits on the title; then rules
+("Select game rules!" / "Rules are being selected."), stage, equipment, "Ready!" and a timed match on both screens.
+Picking Battle on both at once gives "Transmission error!" on both. The game doesn't use the Game Boy Color's
+infrared port.
+
 ## Open
 
 - A Chaos Bomber win without rewinds, and the other bomb types against him.

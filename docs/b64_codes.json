@@ -667,5 +667,40 @@
   "verified": "static",
   "note": "Controller module functions at 80239CC8 and 80239D6C (a \"same button again within N frames\" helper). The only references are their slots in the module table. The Start code is hand-written in the title program and does not use them.",
   "section": "unused"
+ },
+ {
+  "code": "Hold Start while switching on, with a Controller Pak in controller 1",
+  "effect": "Erase Record: a manager for the pak's notes, though the game never saves one",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "With a Rumble Pak or Transfer Pak in controller 1 instead, the screen reads \"There is a Problem with Controller and/or N64 Controller Pak\", A Reinsert, B Reinitialize. With nothing in, it is the Erase Game Pak Memory prompt. Played on the US ROM in BizHawk. Picture: the note manager, and the Rumble Pak's screen.",
+  "section": "Secrets",
+  "img": "power_on_paks.png"
+ },
+ {
+  "code": "Rumble Pak routines",
+  "effect": "The rumble library is in the ROM, but nothing calls it: the game never rumbles",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "static",
+  "note": "The three routines (80004B30, 80004848, 800046E0) have no callers, and a run with a Rumble Pak in logged no calls. Read from the ROM and played on the US ROM.",
+  "section": "unused"
+ },
+ {
+  "code": "802A0038 = 00000001 (32-bit)",
+  "effect": "An unused follow camera: it swings round behind Bomberman whenever he turns",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The game tests this word every frame and, when it is set, turns the camera a step toward Bomberman's back, comparing its angle with the way he faces. Nothing in the game ever sets it: it stayed 0 in 31 memory dumps and in all 100 saved states (adventure, bosses, Battle, menus) played with the stick moving. Held every frame in BizHawk in Green Garden stage 1 on the US ROM; not run on a GameShark. Picture: the same frame without and with the word set, after Bomberman turns toward the screen.",
+  "section": "unused",
+  "img": "follow_camera.png"
  }
 ]

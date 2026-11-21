@@ -319,5 +319,18 @@
   "note": "Messages $15, $1D, $28 and $30 of the message table (US $57:4400, Japanese $1B:4C07) are in no stage's objective list ($53:43EB, 5 × 19) and no other store to the message number $C1A7 gives them. $28 is \"Nothing\" in the US text; the barrier line is the Japanese one. Also never picked: a third Kick Game help page ($D5, too many Geta items means Time Over), two team lines ($8E, $8F; Japanese only, and the name slot draws empty) and \"Defense missed!\" ($8B). All eight drawn in Mesen by forcing the message number at its one store ($53:43E7) during area 1-01's objective box, in Blue and in Hikari.",
   "section": "unused",
   "img": "unused_messages.png"
+ },
+ {
+  "code": "A TV remote at the infrared panel",
+  "effect": "Any remote's signal can start a panel's minigame; commands 8, 64 and 92 start the By Chance Game",
+  "versions": [
+   "blue",
+   "ain"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The receiver decodes a TV remote's command (all 128 were tried) and the decoded byte picks the minigame from a table, so the By Chance Game, the legendary Charabom's game, is reached with no second cartridge. Played on Blue in BizHawk with its remote-control input, the player put in the panel's receiving state by a memory write; command 8 was played to the game's board. Ain's table is the same bytes. Picture: the panel's game starting from command 8.",
+  "section": "Secrets",
+  "img": "ir_tv_remote.png"
  }
 ]

@@ -2,6 +2,17 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.13.0 (2026-11-21)
+- New game: Saturn Bomberman Fight!!. Alternate costumes for Mami and Lewisia (X+Y+Z), a hidden picture menu in
+  Puipui's reward scene (Up+Left+R+X), Deral and the other unlocks, win-streak rewards, the demo disc's locked modes,
+  unused model and texture files, a stray sound stream, and cheats.
+- Bomberman 64: an unused follow camera; Start at power-on with a Controller Pak opens a note manager; the rumble
+  routines are never called.
+- Bomberman 64: The Second Attack!: Custom Bomberman saved to a Controller Pak and loaded in Battle; the power-on
+  screen for each pak.
+- Bomberman Max: a TV remote at the infrared panel starts the By Chance Game.
+- Notes on link cables, infrared and multiboot for Quest, Hero, Pocket Bomberman, Tournament and Max 2.
+
 ## 2.12.0 (2026-11-20)
 - New family: Sega Saturn.
 - New game: Saturn Bomberman. A debug mode with TEST OPTION (movie, voice and sound players, the ending), stage

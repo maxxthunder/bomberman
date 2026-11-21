@@ -277,6 +277,11 @@ memory with a test pattern and so erases all four files. ![](img/hero/backup_tes
   72 and 73 けつばんA/B ("missing number"). US "109 Washing Clothes B" is Japan's "selection sound B". Label strings
   only; not seen on screen.
 
+## ★ BACKUP MEMORY TEST with paks
+
+In BizHawk the status row reads `1 -1 -1 ...` with no pak and `0 0 0 0 0 1 0` with any pak. PAK DATA WRITE made no
+note; its write stopped at a status check (`80056E9C`). With a Rumble Pak in, the rumble-ready flag `80056DF8` is 0.
+
 ## Open
 
 - Textures were decoded on all three ROMs (1,618 on the US ROM) and looked through: no unused art was found.

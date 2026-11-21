@@ -293,5 +293,29 @@
   "note": "Japan is Baku Bomberman 2, (c)1999, \"Baku2 Team Presents\"; the US ROM opens on a Vatical logo and is (c)2000. Build stamps: \"SEP 06 19:48:41\" and \"MAR 16 15:58:02\". Picture: Japan's four-entry main menu.",
   "section": "region",
   "img": "menu_jp.png"
+ },
+ {
+  "code": "Custom Mode > Save > Save To Controller Pak",
+  "effect": "Your Custom Bomberman goes onto a Controller Pak, and Battle loads it from whichever controller holds the pak",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The game writes a note named BOMBERMAN64U2 (game code NBVE). Battle then shows \"Now loading Custom Items...\", checks all four controllers and reads the note from the one that has it, so a player can bring their Custom Bomberman to another console's Battle. Played on the US ROM in BizHawk with a Controller Pak in controller 1. Picture: the save choice, the confirmation, and Battle loading the pak.",
+  "section": "Secrets",
+  "img": "controller_pak_custom.png"
+ },
+ {
+  "code": "Hold Start while switching on, with a pak in controller 1",
+  "effect": "The pak picks the screen: a Controller Pak opens a note manager, a Rumble Pak says no Controller Pak is there",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "With nothing in controller 1 the screen is Erase Game Pak Memory. A Controller Pak gives Delete Controller Pak Game Note, a list of its notes. A Rumble Pak gives \"No Controller Pak detected!\" with Continue without saving. BizHawk's Transfer Pak gives \"Controller Pak error detected\" with Retry and Repair; a real one would likely read as the Rumble Pak does. The game's only Transfer Pak code is this check: it reads no Game Boy cartridge. Played on the US ROM. Picture: Controller Pak, Rumble Pak and Transfer Pak.",
+  "section": "Secrets",
+  "img": "power_on_paks.png"
  }
 ]
