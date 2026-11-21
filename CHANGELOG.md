@@ -2,6 +2,22 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.12.0 (2026-11-20)
+- New family: Sega Saturn.
+- New game: Saturn Bomberman. A debug mode with TEST OPTION (movie, voice and sound players, the ending), stage
+  selects and debug keys; the title and Battle codes; Action Replay cheats; the SegaNet disc with its own title;
+  the 1996-03-22 disc; the unused スカ item and its item kinds; the uncut "Bomberman S S" title voice; NetLink and
+  XBAND leftovers; a Battle record screen nothing calls.
+- Bomberman SS, an earlier Saturn build: TEST OPTION always on with BACKUP DATA, its own debug word, and a stage
+  editor (OKEYA ROOM) gone from the release.
+- Across all games: Browse by kind, a Timeline, and a Sound room with Play all.
+- Every card has its own link; a printable cheat sheet and a RetroArch cheat file for each game.
+- A picture viewer that steps through a game's pictures, with a slider for two versions of the same screen.
+- Japanese words on the cards show their reading and meaning.
+- Cheats with a different code per version are shown as a small table.
+- Short clips on four Saturn cards; pictures load as WebP; link previews.
+- Logos cut out cleanly for Tournament, Max 2 and the Japanese Bomberman.
+
 ## 2.11.0 (2026-11-17)
 - New family: Game Boy Advance.
 - New game: Bomberman Tournament. A developer menu (TEST SELECT) with a place select, the mini-games and a flag

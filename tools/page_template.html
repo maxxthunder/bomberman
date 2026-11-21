@@ -5,7 +5,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bomberman Codes and Password Generator</title>
-<meta name="description" content="Every password and secret code for the NES, Game Boy, Game Boy Color, Super Nintendo, Nintendo 64, Genesis, TurboGrafx-16 / PC Engine, Virtual Boy and PC-98 Bomberman games, read from the games' own code and tested in emulators, with a password generator and checker for each game.">
+<meta name="description" content="Every password and secret code for the NES, Game Boy, Game Boy Color, Game Boy Advance, Super Nintendo, Nintendo 64, Genesis, Sega Saturn, TurboGrafx-16 / PC Engine, Virtual Boy and PC-98 Bomberman games, read from the games' own code and tested in emulators, with a password generator and checker for each game.">
+<!-- link previews (Discord, Reddit, chat apps); the picture is made by tools/og_image.py -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bomberman Codes">
+<meta property="og:title" content="Bomberman Codes and Password Generator">
+<meta property="og:description" content="Every password and secret code for 30 Bomberman games, read from each game's own code and tested in emulators: debug menus, unused content, cheats and a password generator.">
+<meta property="og:url" content="https://maxxthunder.github.io/bomberman/">
+<meta property="og:image" content="https://maxxthunder.github.io/bomberman/docs/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bomberman Codes, over the logos of the games it covers">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c1130">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -53,10 +64,11 @@
 [data-fam=pc98] { --acc: #2fb8a6; --code-bg: #000000; --code-ink: #ffffff; }
 [data-fam=n64] { --acc: #19a85b; }
 [data-fam=gba] { --acc: #6c5ce7; }
+[data-fam=sat] { --acc: #8f9bc2; }
 /* darker accents on the light background, so the console headings stay readable */
 @media (prefers-color-scheme: light) {
   [data-fam=snes] { --acc: #5b3fc4; } [data-fam=md] { --acc: #1659c7; } [data-fam=pce] { --acc: #a8480a; }
-  [data-fam=nes] { --acc: #c21c1c; } [data-fam=gb] { --acc: #46690f; } [data-fam=vb] { --acc: #b3121b; } [data-fam=pc98] { --acc: #12786c; } [data-fam=n64] { --acc: #0e7a3f; } [data-fam=gba] { --acc: #4b3bc4; }
+  [data-fam=nes] { --acc: #c21c1c; } [data-fam=gb] { --acc: #46690f; } [data-fam=vb] { --acc: #b3121b; } [data-fam=pc98] { --acc: #12786c; } [data-fam=n64] { --acc: #0e7a3f; } [data-fam=gba] { --acc: #4b3bc4; } [data-fam=sat] { --acc: #44507a; }
   :root .mk, :root .warn { color: #8a5d00; }
 }
 [hidden] { display: none !important; }
@@ -106,6 +118,7 @@ button { cursor: pointer; }
 .gcard img { width: 100%; height: 72px; object-fit: contain; image-rendering: pixelated; }
 .gcard small { color: var(--muted); font: 600 13px var(--body); }
 .gcard:hover { border-color: var(--muted); }
+a.gcard { color: inherit; text-decoration: none; }
 .gcard[aria-pressed=true] { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 22%, var(--panel)); }
 @media (max-width: 760px) { .gcards { grid-template-columns: repeat(3, 1fr); gap: 8px; } }
 @media (max-width: 480px) { .gcard { padding: 8px 4px; font-size: 13px; } .gcard img { height: 52px; } .gcard small { font-size: 12px; } }
@@ -205,6 +218,8 @@ h3.pw .usecode:hover, .tile .usecode:hover { color: var(--code-ink); box-shadow:
 .dev { display: inline-flex; align-items: center; gap: 6px; } .dev-ico { width: 30px; height: 18px; display: inline-flex; justify-content: center; flex: none; }
 .dev-ico img { max-width: 100%; max-height: 100%; }
 .devs dd { margin: 0; font: 800 16px/1.3 var(--mono); overflow-wrap: anywhere; }
+.vt { border-collapse: collapse; } .vt th { font: 700 12px var(--body); color: var(--muted); text-align: left; padding: 1px 10px 1px 0; white-space: nowrap; vertical-align: baseline; }
+.vt td { padding: 1px 0; overflow-wrap: anywhere; }
 .devs .more summary { font: 700 13px var(--body); color: var(--muted); cursor: pointer; }
 .code-card p { margin: 0; overflow-wrap: anywhere; }
 .code-card .note { color: var(--muted); font-size: 14px; }
@@ -218,6 +233,7 @@ h3.pw .usecode:hover, .tile .usecode:hover { color: var(--code-ink); box-shadow:
 .thumb { justify-self: stretch; }
 .thumb img { display: block; width: 100%; height: auto; max-height: 230px; object-fit: contain; background: #000; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; }
 .thumb:focus-visible { outline: 3px solid var(--fuse); outline-offset: 2px; }
+.movie { display: block; width: 100%; height: auto; background: #000; border: 1px solid var(--line); border-radius: 6px; image-rendering: pixelated; }
 .clips { display: flex; flex-wrap: wrap; gap: 6px; }
 .clip { font: 700 13px var(--mono); padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: inherit; cursor: pointer; }
 .clip:hover { border-color: var(--pink); }
@@ -237,6 +253,8 @@ h3.pw .usecode:hover, .tile .usecode:hover { color: var(--code-ink); box-shadow:
 .tile .tl { font-weight: 800; font-size: 14px; line-height: 1.25; text-align: center; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .tiles .tile { padding: 10px 8px; }
+/* a long password wraps inside its cell rather than pushing the grid past the page edge */
+.mapgrid.long .usecode { max-width: 100%; white-space: normal; word-break: break-all; text-align: center; }
 .tiles.long { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .tiles.long .usecode { word-break: break-all; white-space: normal; }
 .mapgrid + .tiles { margin-top: 10px; }
@@ -262,6 +280,56 @@ h3.pw .usecode:hover, .tile .usecode:hover { color: var(--code-ink); box-shadow:
 #shot_close { position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font-weight: 800; }
 details.about { color: var(--muted); font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
 details.about summary { cursor: pointer; color: var(--ink); font-weight: 800; }
+/* links to the views that span every game, under the header text */
+.views { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.views a, .tool { display: inline-flex; align-items: center; gap: 7px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 999px;
+  padding: 5px 13px; font: 700 14px var(--body); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.views a:hover, .tool:hover, .views a[aria-current=page] { border-color: var(--pink); }
+.views a[aria-current=page] { background: var(--pink-soft); color: var(--pink); }
+.tool { align-self: end; padding: 8px 14px; }
+#view { display: grid; gap: 14px; scroll-margin-top: 70px; }
+#view > h2 { margin: 0; }
+.vlist { display: grid; gap: 14px; }
+.vgame { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--acc); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; }
+.vgame h3 { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+.vgame h3 img { height: 28px; width: 72px; object-fit: contain; image-rendering: pixelated; }
+.vgame h3 small { color: var(--muted); font: 600 13px var(--body); }
+.vgame ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.vgame li a { color: inherit; text-decoration: none; display: block; padding: 3px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.vgame li a:hover { background: var(--panel-2); }
+.vgame li b { display: block; font-family: var(--mono); font-size: 14px; overflow-wrap: anywhere; }
+.vgame .sub2 { color: var(--muted); font-size: 14px; margin: 0; }
+/* the timeline: a year down the side, that year's games across */
+.tl-year { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: start; border-left: 3px solid var(--line); padding-left: 12px; }
+.tl-year > b { font: 400 26px/1 var(--display); color: var(--pink); padding-top: 10px; }
+.tl-year .gcards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+@media (max-width: 600px) { .tl-year { grid-template-columns: 1fr; gap: 6px; } .tl-year .gcards { grid-template-columns: repeat(2, 1fr); } }
+/* a card reached by its link flashes once */
+.code-card.flash { animation: flash 1.6s ease-out; }
+@keyframes flash { 0%, 40% { box-shadow: 0 0 0 4px var(--fuse); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.clink { color: var(--muted); margin-left: auto; text-decoration: none; padding: 0 2px; }
+.clink:hover { color: var(--pink); }
+/* Japanese words: reading and meaning on hover or focus */
+.jp { border-bottom: 1px dotted currentColor; position: relative; cursor: help; }
+.jp:hover::after, .jp:focus::after { content: attr(data-gloss); position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 20; width: max-content; max-width: min(280px, 80vw);
+  background: var(--plate-ink); color: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; font: 600 13px/1.35 var(--body); white-space: normal; }
+/* the picture viewer: arrows to step through the game's pictures, a slider for a pair of the same screen */
+.snav { position: absolute; top: 50%; translate: 0 -50%; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); }
+#shot_prev { left: 8px; } #shot_next { right: 8px; }
+#shot figure { padding: 12px 54px; }
+#cmp { display: grid; gap: 6px; justify-items: center; }
+#cmp canvas { display: block; image-rendering: pixelated; max-width: calc(96vw - 120px); max-height: calc(94vh - 130px); }
+#cmp input { width: 100%; accent-color: var(--pink); }
+.cmp-l { display: flex; justify-content: space-between; width: 100%; color: var(--muted); font-size: 14px; font-weight: 700; gap: 16px; }
+.cmp-l span:last-child { text-align: right; }
+#shot figcaption .tool { margin-left: 8px; padding: 3px 10px; font-size: 13px; }
+@media (max-width: 600px) { #shot figure { padding: 10px 10px 54px; } .snav { top: auto; bottom: 10px; translate: none; } }
+/* the cheat sheet: only it is printed */
+#sheet { font: 13px/1.35 var(--body); color: #000; }
+#sheet h1 { font-size: 22px; margin: 0 0 4px; } #sheet h2 { font: 800 15px var(--body); margin: 14px 0 4px; border-bottom: 1px solid #999; }
+#sheet table { border-collapse: collapse; width: 100%; } #sheet td { padding: 2px 8px 2px 0; vertical-align: top; border-bottom: 1px solid #ddd; }
+#sheet td:first-child { font: 700 12px var(--mono); white-space: pre-wrap; width: 34%; overflow-wrap: anywhere; }
+@media print { body.printing > :not(#sheet) { display: none !important; } body.printing #sheet { display: block !important; } body.printing { background: #fff; } body.printing::before { display: none; } }
 footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
 footer a { color: var(--pink); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 footer a:hover { text-decoration: underline; }
@@ -278,8 +346,10 @@ try { const t = JSON.parse(localStorage.getItem("bomberman") || "{}").theme; if 
   <header>
     <button type="button" id="theme"></button>
     <h1>Bomberman <span>Codes</span></h1>
-    <p class="sub">Every password and secret code for the NES, Game Boy, Game Boy Color, Super Nintendo, Nintendo 64, Genesis, TurboGrafx-16 / PC Engine, Virtual Boy and PC-98
+    <p class="sub">Every password and secret code for the NES, Game Boy, Game Boy Color, Game Boy Advance, Super Nintendo, Nintendo 64, Genesis, Sega Saturn, TurboGrafx-16 / PC Engine, Virtual Boy and PC-98
       Bomberman games, read from each game's own code and tested in emulators.</p>
+    <nav class="views" aria-label="Across all games"><a href="#browse"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Browse by kind</a>
+      <a href="#timeline"><i class="fa-solid fa-timeline" aria-hidden="true"></i>Timeline</a><a href="#sounds"><i class="fa-solid fa-music" aria-hidden="true"></i>Sound room</a></nav>
   </header>
 
   <nav id="picker" aria-label="Game">
@@ -287,6 +357,8 @@ try { const t = JSON.parse(localStorage.getItem("bomberman") || "{}").theme; if 
       <button type="button" id="pbtn" aria-expanded="false" aria-controls="cards"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span class="wide">Change game</span><span class="narrow">Games</span></button></div>
     <div id="cards"></div>
   </nav>
+
+  <section id="view" hidden></section>
 
   <div id="game" hidden style="display:grid;gap:18px">
     <section aria-labelledby="gname" style="display:grid;gap:10px">
@@ -304,7 +376,9 @@ try { const t = JSON.parse(localStorage.getItem("bomberman") || "{}").theme; if 
     </section>
 
     <section aria-label="Codes" style="display:grid;gap:14px">
-      <label class="field grow"><span>Find in this game</span><input type="search" id="filter" placeholder="secret, invincible, unused&hellip;" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+      <div class="row"><label class="field grow"><span>Find in this game</span><input type="search" id="filter" placeholder="secret, invincible, unused&hellip;" autocomplete="off" autocorrect="off" spellcheck="false"></label>
+        <button type="button" class="tool" id="sheetbtn"><i class="fa-solid fa-print" aria-hidden="true"></i>Print cheat sheet</button>
+        <button type="button" class="tool" id="chtbtn" title="RetroArch's cheat file format"><i class="fa-solid fa-download" aria-hidden="true"></i>Cheat file</button></div>
       <div id="codes" style="display:grid;gap:20px"></div>
       <p class="empty" id="nohit" hidden>Nothing in this game matches.</p>
     </section>
@@ -314,15 +388,22 @@ try { const t = JSON.parse(localStorage.getItem("bomberman") || "{}").theme; if 
     <summary>Where these come from</summary>
     <p>Each game's password routine was disassembled and rebuilt as a small codec. The generator and checker here
       run those codecs, and the codes were put through each game's own check in an emulator (Mesen 2 for the NES, Game Boy,
-      Super Nintendo and PC Engine games, BizHawk for Mega Bomberman, Panic Bomber, the Nintendo 64 games, Bomberman Tournament and Bomberman Max 2, DOSBox-X for the PC-98 game).</p>
+      Super Nintendo and PC Engine games, BizHawk for Mega Bomberman, Panic Bomber, the Nintendo 64 games, Bomberman Tournament, Bomberman Max 2 and Saturn Bomberman, DOSBox-X for the PC-98 game).</p>
     <p>Addresses, method and screenshots are in the research notes: <span id="docs"></span>.</p>
     <p class="hint legend" id="legend"></p>
   </details>
   <p class="hint">Fan research. Bomberman is a trademark of Konami (formerly Hudson Soft); this site is not affiliated with them.</p>
-  <footer><a href="https://github.com/maxxthunder/bomberman"><i class="fa-brands fa-github" style="font-size:18px" aria-hidden="true"></i>maxxthunder/bomberman</a><a href="https://github.com/maxxthunder/bomberman/blob/main/CHANGELOG.md">v2.11.0</a></footer>
+  <footer><a href="https://github.com/maxxthunder/bomberman"><i class="fa-brands fa-github" style="font-size:18px" aria-hidden="true"></i>maxxthunder/bomberman</a><a href="https://github.com/maxxthunder/bomberman/blob/main/CHANGELOG.md">v2.12.0</a></footer>
 </main>
-<dialog id="shot" aria-label="Screenshot"><figure><img id="shot_img" alt=""><figcaption id="shot_cap"></figcaption></figure>
+<dialog id="shot" aria-label="Screenshot"><figure><img id="shot_img" alt="">
+  <div id="cmp" hidden><canvas id="cmp_c"></canvas><input type="range" id="cmp_r" min="0" max="1000" value="500" aria-label="Slide between the two pictures">
+    <div class="cmp-l"><span id="cmp_a"></span><span id="cmp_b"></span></div></div>
+  <figcaption><span id="shot_cap"></span> <span class="hint" id="shot_n"></span>
+    <button type="button" class="tool" id="cmp_t" hidden></button></figcaption></figure>
+  <button type="button" class="snav" id="shot_prev" aria-label="Previous picture"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+  <button type="button" class="snav" id="shot_next" aria-label="Next picture"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
   <button type="button" id="shot_close" aria-label="Close">✕</button></dialog>
+<div id="sheet" hidden></div>
 
 <script id="data">
 "use strict";
@@ -481,6 +562,9 @@ const GAMES = [
     check: megaCheck(MEGA),
     notes: { Passwords: "A code stores the area and which of its stages are cleared; one code per starting stage is listed. Every one also works in Bomberman '94 on the PC Engine.",
       "8-Player Demo (prototype)": "Factor 5's separate 8-player battle demo for two Sega Team Players: one endless battle, no passwords, menus or CPU players." } },
+  { id: "ssb", ns: SSB, family: "Sega Saturn", year: 1996, name: "Saturn Bomberman", plat: "Sega Saturn", regions: ["jp", "us", "eu"], logo: "ssb", logos: { jp: "ssb_jp", seganet: "ssb_sn", bss: "ssb_ss" }, main: "us",
+    len: 4, shape: /^$/, nopw: true, check: () => null,   // no passwords: saves to the Saturn's memory
+    intro: "Normal Game, Master Game and ten-player Battle. It has no passwords; what it hides is a debug mode with a sound and movie test and stage selects, button codes on the title and in Battle, a SegaNet disc with a title of its own, and an earlier Bomberman SS build with a stage editor." },
   { id: "pce90", ns: PCE90, family: "TurboGrafx-16 / PC Engine", year: 1990, name: "Bomberman", plat: "TurboGrafx-16 / PC Engine", regions: ["jp", "us"], logo: "pce90_us", main: "us",
     len: 8, shape: /^[A-Z]{8}$/, form: "8 letters",
     check(c) {
@@ -682,19 +766,74 @@ const GAMES = [
     why: c => c.length === 4 ? "It isn't in the game's list of codes." : "",
     notes: { Passwords: "No algorithm: the game looks the code up in a fixed list, one code per stage and level. d000 always starts stage 1 of level d." } },
 ].filter(g => CODES[g.id] && CODES[g.id].length);
+
+// each card's link name, #<game>/<slug>: its code in lower case, a number added when two codes read the same
+// (a code in Japanese only takes its English effect)
+const slugify = s => String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48).replace(/-+$/, "");
+const SLUGS = Object.fromEntries(Object.entries(CODES).map(([id, list]) => {
+  const n = {};
+  return [id, list.map(e => { const s = slugify(e.code) || slugify(e.effect) || "card"; n[s] = (n[s] || 0) + 1; return n[s] > 1 ? `${s}-${n[s]}` : s; })];
+}));
+// Japanese on the cards: reading and meaning, shown when the words are pointed at or focused
+const GLOSS = {
+  "中本伸一": "Nakamoto Shin'ichi: a name", "マガって ドッカン": "magatte dokkan: bend it, boom", "ベルコン アナあな": "berukon ana-ana: conveyor belts, holes and more holes",
+  "ボンバーマン": "bonbāman: Bomberman", "ﾎﾞﾝﾊﾞｰﾏﾝ": "bonbāman: Bomberman", "ぱにっくボンバー": "panikku bonbā: Panic Bomber", "ミニボンバーマンランド": "mini bonbāman rando: Mini Bomberman Land",
+  "ボンガンマン": "bonganman: an attraction's name", "たまごをまもれ": "tamago o mamore: protect the eggs", "おたからダッシュ": "otakara dasshu: treasure dash",
+  "ボンバーアクション": "bonbā akushon: Bomber Action", "おたすけキャラ": "otasuke kyara: helper character", "トライ": "torai: try",
+  "ハイパービーダー": "haipā bīdā: Hyper B-Dar, a B-Daman player rank", "マスター攻略王": "masutā kōryaku-ō: master strategy king", "すごいぞっ": "sugoi zo: amazing!",
+  "キミも攻略王だっ": "kimi mo kōryaku-ō da: you're a strategy king too!", "おめでとう": "omedetō: congratulations", "バトル ステージ ソノ2": "batoru sutēji sono 2: battle stage, part 2",
+  "いかん! まちがっている": "ikan! machigatte iru: no good! that's wrong", "ただし このエリアは うごくので すばやく こうどうせよ": "tadashi kono eria wa ugoku node subayaku kōdō seyo: however, this area moves, so act quickly",
+  "おまけ": "omake: bonus", "バージョン": "bājon: version", "1かいせんめ かいし": "ikkaisenme kaishi: round 1, start", "アクアドラゴン": "akua doragon: Aqua Dragon",
+  "すーぱーたけ": "sūpā take: Super Take", "モード": "mōdo: mode", "ボンバる寺への道": "bonbaru-dera e no michi: the road to Bombaru Temple", "つづき": "tsuzuki: continue",
+  "ボンバーウルフ": "bonbā urufu: Bomber Wolf", "バロム": "baromu: Barom, a name", "シャドウボンバー": "shadō bonbā: Shadow Bomber", "問答無用": "mondō muyō: enough talk!",
+  "勝負ナリ": "shōbu nari: let's fight!", "名人": "meijin: master", "データーガ コワレテイマス": "dētā ga kowarete imasu: the data is broken",
+  "データーヲ ケシマスカ": "dētā o keshimasu ka: delete the data?", "アジアンスター": "ajian sutā: Asian Star", "ボタンを押して下さい": "botan o oshite kudasai: please press the button",
+  "キャラバン用 限定非売品": "kyaraban-yō gentei hibaihin: for the Caravan, limited, not for sale", "通信準備中です": "tsūshin junbi-chū desu: getting the link ready",
+  "通信トラブル": "tsūshin toraburu: link trouble", "はじめから": "hajime kara: from the start", "パスワード": "pasuwādo: password", "かんたん": "kantan: easy",
+  "ふつう": "futsū: normal", "むずかしい": "muzukashii: hard", "モリ": "mori: forest", "ただいまのけっか": "tadaima no kekka: the results so far", "する": "suru: do",
+  "このゲームは、スーパーファミコンマウスやスーパースコープを使うことはできません": "kono gēmu wa, sūpā famikon mausu ya sūpā sukōpu o tsukau koto wa dekimasen: this game can't be used with the Super Famicom Mouse or the Super Scope",
+  "スーパー": "sūpā: super", "コンフィグさくせい": "konfigu sakusei: make a config", "パスワードロード": "pasuwādo rōdo: password load",
+  "みそボン": "misobon: a knocked-out player throwing bombs from the edge", "ハイパー": "haipā: hyper", "コウジチュウ": "kōjichū: under construction",
+  "ココニハ ボーリングボンバー ガ ハイリマス": "koko ni wa bōringu bonbā ga hairimasu: Bowling Bomber goes here", "にこボンピック96": "niko bonpikku 96: Niko Bompic 96",
+  "スカ": "suka: a dud, a miss", "ヒゲヒゲワールド": "hige hige wārudo: Moustache World", "マゲマゲワールド": "mage mage wārudo: Topknot World",
+  "ティラノ ワールド": "tirano wārudo: Tyranno World", "ムジョー ワールド": "mujō wārudo: Mujoe World", "ムジョー": "mujō: Mujoe (Mr. Meanie in the US)",
+  "キャッスルジョー": "kyassuru jō: Castle Joe", "コワガイガー": "kowagaigā: a boss's name", "神": "kami: god", "ステージ": "sutēji: stage", "スタート": "sutāto: start",
+  "クリアー": "kuriā: clear", "ボス": "bosu: boss", "アイン": "ain: Ain", "メカード": "mekādo: Mechado", "ワールド": "wārudo: world", "バトル": "batoru: battle",
+};
+const GLOSS_RE = new RegExp(Object.keys(GLOSS).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "g");
+const glossify = html => html.replace(GLOSS_RE, w => `<span class="jp" tabindex="0" data-gloss="${GLOSS[w]}">${w}</span>`);
+
+// the cheat file: every cheat-device code of the game in RetroArch's .cht format, all switched off
+// one entry per device and per version ("A (US) / B (JP)" gives two); a code with blanks to fill in (xx) is left out
+function chtEntries(game) {
+  const out = [];
+  for (const e of CODES[game.id]) for (const [dev, c] of Object.entries(e.devices || {}))
+    for (const part of c.split(/(?<=\)) \/ /)) {
+      const m = /^(.+?) \(([^()]+)\)$/.exec(part), codes = m ? m[1] : part, label = m ? `, ${m[2]}` : "";
+      if (/[x?×,;\/()]/.test(codes)) continue;   // blanks to fill in, or alternatives written in prose
+      const parts = codes.match(/[0-9A-F]{8} [0-9A-F]{4}|[^\s+]+/gi);   // an N64 or Saturn code is two words
+      if (parts) out.push({ desc: `${e.effect} (${dev}${label})`, code: parts.join("+"), e });
+    }
+  return out;
+}
+const chtFile = list => `cheats = ${list.length}\n` + list.map((x, i) =>
+  `\ncheat${i}_desc = "${x.desc.replace(/["\\]/g, "'")}"\ncheat${i}_code = "${x.code}"\ncheat${i}_enable = false\n`).join("");
 </script>
 
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+// pictures load as lossless WebP (tools/webp.py); a browser or a picture without one falls back to the PNG
+const webp = f => f.replace(/\.png$/, ".webp");
+addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && /\.webp$/.test(t.src)) t.src = t.src.replace(/\.webp$/, ".png"); }, true);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const VER = { us: "USA", eu: "Europe", eu1: "Europe (first cart)", fds: "Famicom Disk System", col96: "Bomberman Collection (Game Boy)", jp: "Japan", beta: "Beta (prototype)", caravan: "Caravan (event cart)", retail: "Retail (shop release)", sp: "Special Version", demo: "Demo CD", en: "English (Super Bomberman Collection)", world: "World (Wii U VC)", vc: "Wii U Virtual Console", collection: "Bomberman Collection", wario: "Wario Blast",
-  blue: "Blue Champion", red: "Red Challenger", hikari: "Hikari no Yuusha", yami: "Yami no Senshi", ain: "Ain Version (all stages open)", blueadv: "Blue Advance", redadv: "Red Advance", blueeu: "Blue Advance", redeu: "Red Advance", bmver: "Bomberman Version", maxver: "Max Version", kr: "Korea", cns: "Classic NES Series (GBA)", fm: "Famicom Mini (GBA)" };
+  blue: "Blue Champion", red: "Red Challenger", hikari: "Hikari no Yuusha", yami: "Yami no Senshi", ain: "Ain Version (all stages open)", blueadv: "Blue Advance", redadv: "Red Advance", blueeu: "Blue Advance", redeu: "Red Advance", bmver: "Bomberman Version", maxver: "Max Version", seganet: "SegaNet disc (にこボンピック96)", bss: "Bomberman SS (earlier build)", kr: "Korea", cns: "Classic NES Series (GBA)", fm: "Famicom Mini (GBA)" };
 const verName = v => VER[v.toLowerCase()] || v;
 // a version's country flag (flag-icons): the world flag for the World release; Beta is Super Bomberman 3's European beta
 // or the US betas of 1 and 2; the English Collection releases get none
 const FLAG = { us: "us", eu: "eu", eu1: "eu", fds: "jp", col96: "jp", jp: "jp", kr: "kr", caravan: "jp", retail: "jp", sp: "jp", demo: "jp", world: "un", vc: "us",
-  collection: "us", wario: "us", blue: "us", red: "us", hikari: "jp", yami: "jp", ain: "jp", blueadv: "us", redadv: "us", blueeu: "eu", redeu: "eu", bmver: "jp", maxver: "jp", cns: "us", fm: "jp", "eu proto": "eu" };
+  collection: "us", wario: "us", blue: "us", red: "us", hikari: "jp", yami: "jp", ain: "jp", blueadv: "us", redadv: "us", blueeu: "eu", redeu: "eu", bmver: "jp", maxver: "jp", seganet: "jp", bss: "jp", cns: "us", fm: "jp", "eu proto": "eu" };
 const flag = v => { const f = v.toLowerCase() === "beta" ? (g.id === "sb3" ? "eu" : "us") : FLAG[v.toLowerCase()];
   return f ? `<span class="fi fi-${f}" aria-hidden="true"></span>` : ""; };
 // verified: a pad (run in an emulator) or a chip (read from the ROM)
@@ -759,14 +898,14 @@ const section = (game, e) => {
 };
 
 // ---------- game picker: platform groups in release order ----------
-const families = ["Super Nintendo", "Nintendo 64", "TurboGrafx-16 / PC Engine", "Game Boy / Game Boy Color", "Game Boy Advance", "NES / Famicom", "Genesis", "Virtual Boy", "PC-98"];
+const families = ["Super Nintendo", "Nintendo 64", "TurboGrafx-16 / PC Engine", "Game Boy / Game Boy Color", "Game Boy Advance", "NES / Famicom", "Genesis", "Sega Saturn", "Virtual Boy", "PC-98"];
 const byFamily = f => GAMES.filter(x => x.family === f);   // in list order
 // the screenshot in each game's header band
 const TITLE_SHOT = { sb1: ["sb1", "title"], sb2: ["sb2", "title"], sb3: ["sb3", "title"], sb4: ["sb4", "title"],
   sb5: ["sb5", "title"], mega: ["mega", "title"], pce90: ["pce90", "title_us"], pce93: ["pce93", "title"],
   pce94: ["pce94", "title"], nes1: ["nes1", "title_us"], nes2: ["nes2", "title_us"], gb1: ["gb1", "sgb_hero_wario", { jp: "sgb_hero_jp", col96: "sgb_hero_jp" }], gb2: ["gb2", "sgb_hero_us", { jp: "sgb_hero_jp" }],
-  gb3: ["gb3", "sgb_hero_jp"], pocket: ["pocket", "sgb_hero"], max: ["max", "title"], bb: ["bb", "title_us"], pbvb: ["pbvb", "title"], pbw: ["pbw", "title"], pbcd: ["pbcd", "title"], pb98: ["pb98", "title"], bdaman: ["bdaman", "title"], b64: ["b64", "title"], quest: ["quest", "title", { jp: "title_jp" }], hero: ["hero", "title", { jp: "title_jp" }], tourn: ["tourn", "title", { jp: "title_jp" }], max2: ["max2", "title", { redadv: "title_red", blueeu: "title_eu", redeu: "title_red_eu", bmver: "title_bm", maxver: "title_max" }], b642: ["b642", "title", { jp: "title_jp" }], b64j: ["b64j", "title"] };
-const FAM = { "Super Nintendo": "snes", "Genesis": "md", "TurboGrafx-16 / PC Engine": "pce", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb", "Virtual Boy": "vb", "PC-98": "pc98", "Nintendo 64": "n64", "Game Boy Advance": "gba" };
+  gb3: ["gb3", "sgb_hero_jp"], pocket: ["pocket", "sgb_hero"], max: ["max", "title"], bb: ["bb", "title_us"], pbvb: ["pbvb", "title"], pbw: ["pbw", "title"], pbcd: ["pbcd", "title"], pb98: ["pb98", "title"], bdaman: ["bdaman", "title"], b64: ["b64", "title"], quest: ["quest", "title", { jp: "title_jp" }], hero: ["hero", "title", { jp: "title_jp" }], tourn: ["tourn", "title", { jp: "title_jp" }], max2: ["max2", "title", { redadv: "title_red", blueeu: "title_eu", redeu: "title_red_eu", bmver: "title_bm", maxver: "title_max" }], b642: ["b642", "title", { jp: "title_jp" }], b64j: ["b64j", "title"], ssb: ["ssb", "title", { jp: "title_jp", eu: "title_eu", seganet: "title_sn", bss: "title_ss" }] };
+const FAM = { "Super Nintendo": "snes", "Genesis": "md", "TurboGrafx-16 / PC Engine": "pce", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb", "Virtual Boy": "vb", "PC-98": "pc98", "Nintendo 64": "n64", "Game Boy Advance": "gba", "Sega Saturn": "sat" };
 // 16 x 16 pixel icons for the console tabs: filled rects, then holes, then fixed-colour pixels ([x, y, w, h])
 const PXICON = {
   snes: { body: [[1,4,14,1],[0,5,16,5],[1,10,6,1],[9,10,6,1]], holes: [[2,7,3,1],[3,6,1,3]],
@@ -782,6 +921,7 @@ const PXICON = {
   pc98: { body: [[2,1,12,9],[6,10,4,1],[1,12,14,3]], holes: [[4,3,8,5],[3,13,6,1],[11,13,2,1]] },
   vb: { body: [[1,3,14,5],[0,4,16,3],[7,8,2,5],[6,12,1,1],[5,13,1,1],[9,12,1,1],[10,13,1,1],[3,14,4,1],[9,14,4,1]], holes: [[2,4,5,2],[9,4,5,2]] },
 };
+PXICON.sat = { body: PXICON.md.body, holes: PXICON.md.holes.map(h => h[1] === 5 && h[0] === 7 ? [7,4,2,1] : h) };   // the Genesis pad, with its middle button raised
 const pxIcon = k => {
   const ic = PXICON[k]; if (!ic) return "";
   const g = Array.from({ length: 16 }, () => Array(16).fill(0));
@@ -792,12 +932,12 @@ const pxIcon = k => {
   r += (ic.paint || []).map(([c, x, y]) => `<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`).join("");
   return `<svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
 };
-const SHORT = { "TurboGrafx-16 / PC Engine": "PC Engine", "Game Boy / Game Boy Color": "Game Boy", "NES / Famicom": "NES", "Super Nintendo": "SNES", "Game Boy Advance": "GBA" };
+const SHORT = { "TurboGrafx-16 / PC Engine": "PC Engine", "Game Boy / Game Boy Color": "Game Boy", "NES / Famicom": "NES", "Super Nintendo": "SNES", "Game Boy Advance": "GBA", "Sega Saturn": "Saturn" };
 $("cards").innerHTML = `<div id="ctabs" role="tablist" aria-label="Console">${families.map((f, i) =>
   `<button type="button" class="ctab" role="tab" id="pt_${i}" data-fam="${FAM[f] || ""}" aria-controls="pf_${i}" aria-selected="false" tabindex="-1">${pxIcon(FAM[f])}<span class="wide">${esc(f)}</span><span class="narrow">${esc(SHORT[f] || f)}</span></button>`).join("")}</div>`
   + families.map((f, i) => `<div class="pgroup" id="pf_${i}" role="tabpanel" aria-labelledby="pt_${i}" data-fam="${FAM[f] || ""}" hidden>
   <div class="gcards">${byFamily(f).map(x =>
-    `<button type="button" class="gcard" data-g="${x.id}" aria-pressed="false" title="${esc(x.name)}"><img src="docs/img/logos/${x.logo}.png" alt=""><span class="nm">${esc(x.name)}</span><small>${x.year}</small></button>`).join("")}</div></div>`).join("");
+    `<button type="button" class="gcard" data-g="${x.id}" aria-pressed="false" title="${esc(x.name)}"><img src="docs/img/logos/${x.logo}.webp" alt=""><span class="nm">${esc(x.name)}</span><small>${x.year}</small></button>`).join("")}</div></div>`).join("");
 const showFam = i => document.querySelectorAll(".ctab").forEach((t, j) => {
   t.setAttribute("aria-selected", i === j); t.tabIndex = i === j ? 0 : -1; $("pf_" + j).hidden = i !== j; });
 showFam(0);
@@ -824,11 +964,11 @@ const versionsDiffer = game => {
 };
 function setLogo() {
   const l = logoFor(g, ver);
-  $("glogo").src = $("pcur").src = `docs/img/logos/${l}.png`;
+  $("glogo").src = $("pcur").src = `docs/img/logos/${l}.webp`;
   const b = $("cards").querySelector(`.gcard[data-g="${g.id}"] img`);
-  if (b) b.src = `docs/img/logos/${l}.png`;
+  if (b) b.src = `docs/img/logos/${l}.webp`;
   // header picture; the Super Game Boy games show their title inside their own SGB border, per version where it differs
-  const [dir, pic, byVer] = TITLE_SHOT[g.id], src = `docs/img/${dir}/${(byVer && byVer[vlow()]) || pic}.png`;
+  const [dir, pic, byVer] = TITLE_SHOT[g.id], src = `docs/img/${dir}/${(byVer && byVer[vlow()]) || pic}.webp`;
   if (!$("ghero").src.endsWith(src)) $("ghero").src = src;
 }
 // the system, then a flag for each region the game came out in (names on hover and for screen readers)
@@ -837,6 +977,8 @@ const platHtml = (x, year) => `${esc(x.plat)}${year ? ` · ${year}` : ""} · <sp
   x.regions.map(r => `<span class="fi fi-${r}" title="${REGION[r]}"></span>`).join("")}</span>`;
 function pickGame(id) {
   g = GAMES.find(x => x.id === id) || GAMES[0];
+  $("view").hidden = true;
+  document.querySelectorAll(".views a").forEach(a => a.removeAttribute("aria-current"));
   $("game").hidden = false;
   $("picker").classList.add("compact");
   openPicker(false);
@@ -846,7 +988,7 @@ function pickGame(id) {
   for (const b of $("cards").querySelectorAll(".gcard")) {
     b.setAttribute("aria-pressed", b.dataset.g === g.id);
     const x = GAMES.find(y => y.id === b.dataset.g);
-    b.querySelector("img").src = `docs/img/logos/${x.logo}.png`;
+    b.querySelector("img").src = `docs/img/logos/${x.logo}.webp`;
   }
   $("gname").innerHTML = `${esc(g.name)}<small>${platHtml(g, g.year)}</small>`;
   // a single screenshot keeps its own shape (Virtual Boy is wide); a sheet of several stays cropped to its first panel
@@ -859,6 +1001,7 @@ function pickGame(id) {
     `<label><input type="radio" name="ver" value="${esc(v)}"${v === ver ? " checked" : ""}><span>${v ? flag(v) + esc(verName(v)) : "All versions"}</span></label>`).join("");
   $("vers").hidden = !versionsDiffer(g);
   setLogo();
+  $("chtbtn").hidden = !chtEntries(g).length;
   $("pwpanel").hidden = !!g.nopw;   // a game with no passwords has no code box
   $("pw_h").textContent = g.panel || "Password";
   $("check").placeholder = "-".repeat(g.len);
@@ -870,7 +1013,7 @@ function pickGame(id) {
   syncPv();
   if (last && g.check(last)) { $("check").value = last; runCheck(); }
   saved.game = g.id; store.set(saved);
-  if (location.hash !== "#" + g.id) history.replaceState(null, "", "#" + g.id);   // a link to the game
+  if (location.hash.slice(1).split("/")[0] !== g.id) history.replaceState(null, "", "#" + g.id);   // a link to the game (a card's link stays)
   renderCodes();
 }
 // the generator's own version select and the version chips follow each other
@@ -1131,10 +1274,15 @@ const GEN_LOAD = {
 // ---------- codes list ----------
 // proof screenshot: the code list's img field, or a docs/img/<g>/ file named after the code
 const shotFor = (id, e) => e.img || (isPw(g, e) ? (SHOTS[id] || []).find(f => new RegExp(`(^|_)${e.code.replace(/[^\w]/g, "")}(_|\\.)`).test(f)) : "");
-const thumb = (e, f) => f ? `<button type="button" class="thumb" data-img="docs/img/${g.id}/${esc(f)}" data-cap="${esc(e.code)}"><img src="docs/img/${g.id}/${esc(f)}" alt="Screenshot: ${esc(e.code)}" loading="lazy"></button>` : "";
+const picWords = e => ((e.note || "").match(/Pictures?: (.*?)\.(?:\s|$)/) || [])[1] || "";
+const thumb = (e, f) => f ? `<button type="button" class="thumb" data-img="docs/img/${g.id}/${esc(webp(f))}" data-cap="${esc(e.code)}" data-pic="${esc(picWords(e))}"><img src="docs/img/${g.id}/${esc(webp(f))}" alt="Screenshot: ${esc(e.code)}" loading="lazy"></button>` : "";
 // recordings of a card's sounds (docs/audio/<g>/<name>.mp3), one button each, labelled by file name
-const clips = e => e.audio ? `<div class="clips">${e.audio.map(f => { const n = f.split("/").pop().replace(".mp3", "").replace("_", " ");
-  return `<button type="button" class="clip" data-src="docs/audio/${esc(f)}" aria-pressed="false" aria-label="Play ${esc(n)}"><i class="vi fa-solid ${ICON.play}" aria-hidden="true"></i> ${esc(n)}</button>`; }).join("")}</div>` : "";
+const clipBtn = f => { const n = f.split("/").pop().replace(".mp3", "").replace("_", " ");
+  return `<button type="button" class="clip" data-src="docs/audio/${esc(f)}" aria-pressed="false" aria-label="Play ${esc(n)}"><i class="vi fa-solid ${ICON.play}" aria-hidden="true"></i> ${esc(n)}</button>`; };
+// a short clip for what a still can't show (docs/video/<g>/<name>.mp4, with a <name>_poster.png beside it); it plays when asked
+const movie = e => e.video ? `<video class="movie" src="docs/video/${g.id}/${esc(e.video)}" poster="docs/video/${g.id}/${esc(e.video.replace(/\.mp4$/, "_poster.png"))}"
+  controls muted loop playsinline preload="none" aria-label="Clip: ${esc(e.code)}"></video>` : "";
+const clips = e => e.audio ? `<div class="clips">${e.audio.map(clipBtn).join("")}</div>` : "";
 const mark = s => s === "new" ? '<span class="mk">★ New</span>' : "";
 const ipsList = files => files.length ? `<ul class="ips">${files.map(f =>
   `<li><a href="patches/${esc(f)}" download><i class="vi dl fa-solid ${ICON.download}" aria-hidden="true"></i>${esc(f)}</a> <span>for ${esc(PATCH_ROM[f] || "?")}</span></li>`).join("")}</ul>` : "";
@@ -1144,16 +1292,20 @@ const vtext = e => e.versions.join(" ") + " " + e.code + " " + Object.values(e.d
 // a cheat listed for more than one device: one labelled line each
 // (a long list, like a 90-code debug menu, shows its first codes and the rest behind a toggle)
 const devCode = c => { const p = c.split(/\s+(?:\+\s+)?/), n = c.replace(/\([^)]*\)/g, " ").split(/[\s+\/]+/).filter(Boolean).length;
-  return n <= 6 ? esc(c) : `${esc(p.slice(0, 3).join(" "))} … <details class="more"><summary>All ${n} codes</summary>${esc(c)}</details>`; };
+  // one version's form per row, when every form ends in its label: "A (US) / B (JP)"
+  const parts = c.split(/(?<=\)) \/ /).map(s => /^(.+?) \(([^()]+)\)$/.exec(s));
+  const all = parts.length > 1 && parts.every(Boolean)
+    ? `<table class="vt">${parts.map(m => `<tr><th>${esc(m[2])}</th><td>${esc(m[1])}</td></tr>`).join("")}</table>` : esc(c);
+  return n <= 6 ? all : `${esc(p.slice(0, 3).join(" "))} … <details class="more"><summary>All ${n} codes</summary>${all}</details>`; };
 // each device's logo in a fixed-width slot, so the names line up
-const DEV_ICON = { "Game Genie": "gamegenie", "GameShark": "gameshark", "Pro Action Replay": "proactionreplay" };
+const DEV_ICON = { "Game Genie": "gamegenie", "GameShark": "gameshark", "Pro Action Replay": "proactionreplay", "Action Replay": "proactionreplay" };
 const devices = d => `<dl class="devs">${Object.entries(d).map(([n, c]) => `<dt><span class="dev"><span class="dev-ico">${
   DEV_ICON[n] ? `<img src="docs/img/devices/${DEV_ICON[n]}.png" alt="">` : ""}</span>${esc(n)}</span></dt><dd>${devCode(c)}</dd>`).join("")}</dl>`;
 // card colour by what the code is: something to type in the game, a secret, a cheat-device code, a patch, or notes
 const KIND = s => s === "Cheat codes" ? "cheat" : s === "Patches" ? "patch"
   : ["Debug features", "Unused content", "Region differences", "Demo CD", "How it plays", "Controllers"].includes(s) ? "debug"
   : /pass|code|Charabom/i.test(s) ? "pw" : "secret";
-function card(e, k, patchesShown) {
+function card(e, k, patchesShown, i) {
   const allV = new Set(CODES[g.id].flatMap(x => x.versions)).size;
   const pw = isPw(g, e) && k;
   const badge = e.status === "new" ? '<span class="badge">★ New</span>' : "";
@@ -1161,10 +1313,11 @@ function card(e, k, patchesShown) {
     : e.versions.length || (e.section === "demo8" || e.section === "ub") ? "" : '<span class="ver">no version</span>';
   const vf = VERIFIED[e.verified];
   const ips = patchesShown ? [] : forVer(patchLinks(e.game || g.id, vtext(e)));
-  const title = pw ? `<button type="button" class="usecode" data-code="${esc(e.code)}" title="Put in the code box">${esc(e.code)}</button>` : esc(e.code);
-  return `<article class="code-card" data-kind="${KIND(section(g, e))}">${badge}${e.devices ? devices(e.devices) : `<h3 class="${pw ? "pw" : ""}">${title}</h3>`}<p>${esc(e.effect)}</p>
-    ${e.note ? `<details class="note"><summary>Details</summary>${esc(e.note)}</details>` : ""}${thumb(e, shotFor(g.id, e))}${clips(e)}${ipsList(ips)}
-    <p class="meta">${vf ? icon(vf[0], vf[1]) : ""}${vers}</p></article>`;
+  const title = pw ? `<button type="button" class="usecode" data-code="${esc(e.code)}" title="Put in the code box">${esc(e.code)}</button>` : glossify(esc(e.code));
+  const slug = SLUGS[g.id][i];
+  return `<article class="code-card" id="c-${slug}" data-kind="${KIND(section(g, e))}">${badge}${e.devices ? devices(e.devices) : `<h3 class="${pw ? "pw" : ""}">${title}</h3>`}<p>${glossify(esc(e.effect))}</p>
+    ${e.note ? `<details class="note"><summary>Details</summary>${glossify(esc(e.note))}</details>` : ""}${thumb(e, shotFor(g.id, e))}${movie(e)}${clips(e)}${ipsList(ips)}
+    <p class="meta">${vf ? icon(vf[0], vf[1]) : ""}${vers}<a class="clink" href="#${g.id}/${slug}" title="Link to this card" aria-label="Link to this card"><i class="fa-solid fa-link" aria-hidden="true"></i></a></p></article>`;
 }
 // stage codes as a map (rounds or worlds down, stages across, boss stages tinted) when their titles say round and stage;
 // everything else, and a second code for the same stage, as labelled tiles
@@ -1212,7 +1365,7 @@ function renderCodes() {
     const rows = collapse(sorted(items.filter(isRow))), cards = collapse(sorted(items.filter(x => !isRow(x))));
     if (!rows.length && !cards.length) continue;
     const ips = s === "Patches" ? forVer([...new Set(items.flatMap(x => patchLinks(g.id, vtext(x.e))))]) : [];
-    html += sect(s, ipsList(ips) + (rows.length ? table(rows) : "") + (cards.length ? `<div class="code-list">${cards.map(x => card(x.e, x.k, s === "Patches")).join("")}</div>` : ""),
+    html += sect(s, ipsList(ips) + (rows.length ? table(rows) : "") + (cards.length ? `<div class="code-list">${cards.map(x => card(x.e, x.k, s === "Patches", x.i)).join("")}</div>` : ""),
       g.notes && g.notes[s]);
   }
   // with no picker the code box sits right under the password tables (before any cards in that section);
@@ -1243,26 +1396,202 @@ function applyFilter() {
   $("nohit").hidden = !q || !!shown;
 }
 $("filter").oninput = applyFilter;
-// one player for every clip: a press plays that clip, a second press (or the clip ending) stops it
+// ---------- clips: one player for every clip on the page; a second press (or the clip ending) stops it ----------
 const player = new Audio();
+let queue = null;   // the Sound room's Play all: the clip buttons still to play
 const clipOff = () => document.querySelectorAll(".clip.on").forEach(c => { c.classList.remove("on"); c.setAttribute("aria-pressed", "false"); c.querySelector("i").className = `vi fa-solid ${ICON.play}`; });
-player.onended = player.onerror = clipOff;
-$("codes").onclick = e => {
-  const b = e.target.closest(".usecode"), t = e.target.closest(".thumb"), c = e.target.closest(".clip");
-  if (c) { const was = c.classList.contains("on"); player.pause(); clipOff();
-    if (!was) { player.src = c.dataset.src; player.play().catch(clipOff); c.classList.add("on"); c.setAttribute("aria-pressed", "true"); c.querySelector("i").className = `vi fa-solid ${ICON.stop}`; } }
-  if (b) { $("check").value = b.dataset.code; runCheck(); }
-  if (t) { $("shot_img").src = t.dataset.img; $("shot_img").alt = "Screenshot: " + t.dataset.cap; $("shot_cap").textContent = t.dataset.cap; $("shot").showModal(); }
-};
+const playAllLabel = () => { const b = $("playall"); if (b) b.innerHTML = queue ? `<i class="fa-solid fa-stop" aria-hidden="true"></i>Stop` : `<i class="fa-solid fa-play" aria-hidden="true"></i>Play all`; };
+const stopAll = () => { player.pause(); clipOff(); queue = null; playAllLabel(); };
+function playClip(c) {
+  const was = c.classList.contains("on"); player.pause(); clipOff();
+  if (was) return;
+  player.src = c.dataset.src; player.play().catch(err => { if (err.name !== "AbortError") stopAll(); });
+  c.classList.add("on"); c.setAttribute("aria-pressed", "true"); c.querySelector("i").className = `vi fa-solid ${ICON.stop}`;
+  if (queue) c.scrollIntoView({ block: "nearest" });
+}
+player.onended = () => { clipOff(); if (queue && queue.length) playClip(queue.shift()); else { queue = null; playAllLabel(); } };
+player.onerror = stopAll;
+
+// ---------- the picture viewer: arrows step through the game's pictures; a pair of the same screen gets a slider ----------
+let shots = [], shotAt = 0, cmpOn = true, pair = null;
+// a whole-number zoom when the picture fits, so the pixels stay square
+const fit = (el, w, h) => { const s = Math.floor(Math.min((innerWidth * .96 - 130) / w, (innerHeight * .94 - 150) / h)); el.style.width = s >= 1 ? w * s + "px" : ""; };
+function openShot(list, i) { shots = list; shotAt = Math.max(0, i); showShot(); if (!$("shot").open) $("shot").showModal(); }
+function showShot() {
+  const t = shots[shotAt], im = $("shot_img");
+  $("shot_cap").textContent = t.dataset.cap;
+  $("shot_n").textContent = shots.length > 1 ? `${shotAt + 1} / ${shots.length}` : "";
+  $("shot_prev").hidden = $("shot_next").hidden = shots.length < 2;
+  pair = null; $("cmp").hidden = $("cmp_t").hidden = true; im.hidden = false; im.alt = "Screenshot: " + t.dataset.cap;
+  im.onload = () => { fit(im, im.naturalWidth, im.naturalHeight); findPair(t); };
+  if (im.getAttribute("src") === t.dataset.img && im.complete) im.onload(); else im.src = t.dataset.img;
+}
+// two panels of one size side by side with a 4-pixel gap, mostly alike: one screen in two versions, or before and after
+function findPair(t) {
+  const im = $("shot_img"), W = im.naturalWidth, H = im.naturalHeight, w = (W - 4) / 2;
+  if (!Number.isInteger(w) || w < 32) return;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const cx = cv.getContext("2d"); cx.drawImage(im, 0, 0);
+  const d = cx.getImageData(0, 0, W, H).data, at = (x, y) => (y * W + x) * 4, g0 = at(w, 0);
+  for (let y = 0; y < H; y += Math.max(1, H >> 4)) for (let dx = 0; dx < 4; dx++) {
+    const p = at(w + dx, y); if (d[p] !== d[g0] || d[p + 1] !== d[g0 + 1] || d[p + 2] !== d[g0 + 2]) return; }
+  let same = 0, n = 0;
+  for (let y = 0; y < H; y += 3) for (let x = 0; x < w; x += 3) {
+    const a = at(x, y), b = at(x + w + 4, y); n++;
+    if (Math.abs(d[a] - d[b]) + Math.abs(d[a + 1] - d[b + 1]) + Math.abs(d[a + 2] - d[b + 2]) < 24) same++; }
+  if (same / n < .3) return;
+  const parts = t.dataset.pic.split(/,? and |, /).map(s => s.trim()).filter(Boolean);
+  pair = { w, H, labels: parts.length === 2 ? parts.map(cap) : ["", ""] };
+  $("cmp_t").hidden = false; showPair();
+}
+function showPair() {
+  const on = !!(cmpOn && pair);
+  $("cmp").hidden = !on; $("shot_img").hidden = on; $("cmp_t").textContent = on ? "Side by side" : "Slider";
+  if (!on) return;
+  const c = $("cmp_c"); c.width = pair.w; c.height = pair.H; fit(c, pair.w, pair.H);
+  $("cmp_a").textContent = pair.labels[0]; $("cmp_b").textContent = pair.labels[1];
+  drawPair();
+}
+function drawPair() {   // the left panel up to the slider, the right panel after it, and a fuse-yellow line between
+  const cx = $("cmp_c").getContext("2d"), im = $("shot_img"), { w, H } = pair, x = Math.round(w * $("cmp_r").value / 1000);
+  cx.drawImage(im, 0, 0, w, H, 0, 0, w, H);
+  if (x < w) cx.drawImage(im, w + 4 + x, 0, w - x, H, x, 0, w - x, H);
+  cx.fillStyle = "#ffd23f"; cx.fillRect(Math.min(x, w - 1), 0, 1, H);
+}
+$("cmp_r").oninput = drawPair;
+$("cmp_t").onclick = () => { cmpOn = !cmpOn; showPair(); };
+const stepShot = d => { if (shots.length > 1) { shotAt = (shotAt + d + shots.length) % shots.length; showShot(); } };
+$("shot_prev").onclick = () => stepShot(-1);
+$("shot_next").onclick = () => stepShot(1);
+$("shot").addEventListener("keydown", e => { if (e.target === $("cmp_r")) return; if (e.key === "ArrowLeft") stepShot(-1); if (e.key === "ArrowRight") stepShot(1); });
 $("shot_close").onclick = () => $("shot").close();
 $("shot").onclick = e => { if (e.target === $("shot")) $("shot").close(); };
 
-// #<game> opens that game (the add-ons open their host page); else the last game seen
+// ---------- a card's own link: #<game>/<slug> opens the game, scrolls to the card and flashes it ----------
+function focusCard(slug) {
+  const i = SLUGS[g.id].indexOf(slug); if (i < 0) return;
+  const e = CODES[g.id][i];
+  if (ver && e.versions.length && !e.versions.includes(ver)) {   // the card isn't in the chosen version: show all versions
+    const r = $("vers").querySelector('input[value=""]'); r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
+  if ($("filter").value) { $("filter").value = ""; applyFilter(); }
+  const el = document.getElementById("c-" + slug); if (!el) return;
+  el.scrollIntoView({ block: "center" }); el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+}
+
+$("codes").onclick = e => {
+  const b = e.target.closest(".usecode"), t = e.target.closest(".thumb"), c = e.target.closest(".clip"), l = e.target.closest(".clink");
+  if (c) { queue = null; playClip(c); }
+  if (b) { $("check").value = b.dataset.code; runCheck(); }
+  if (t) { const list = [...$("codes").querySelectorAll(".thumb")].filter(x => x.offsetParent); openShot(list, list.indexOf(t)); }
+  if (l) { e.preventDefault(); history.replaceState(null, "", l.getAttribute("href")); focusCard(l.getAttribute("href").split("/")[1]);
+    navigator.clipboard?.writeText(l.href).then(() => { l.title = "Link copied"; setTimeout(() => { l.title = "Link to this card"; }, 2000); }, () => {}); }
+};
+
+// ---------- the cheat sheet: the chosen version's codes and what they do, printed alone ----------
+$("sheetbtn").onclick = () => {
+  const list = CODES[g.id].filter(e => !(e.status === "fixed" && /^Rejected/i.test(e.effect) && e.section !== "unused"))
+    .filter(e => !ver || !e.versions.length || e.versions.includes(ver));
+  const pick = new Map();   // one password per stage, as on the page: the one the game shows (Known), else the first
+  for (const e of list) { const k = isPw(g, e) ? g.check(e.code, (e.versions[0] || "").toLowerCase()) || g.check(e.code) : null;
+    const key = k && k.group ? "g" + k.group : e; if (!pick.has(key) || (e.status === "known" && pick.get(key).status !== "known")) pick.set(key, e); }
+  const kept = new Set(pick.values());
+  const codeOf = e => e.devices ? Object.entries(e.devices).map(([n, c]) => `${n}: ${c}`).join("\n") : e.code;
+  const secs = [...$("codes").querySelectorAll(".sect")].map(x => x.dataset.s);
+  $("sheet").innerHTML = `<h1>${esc(g.name)}${ver ? ` (${esc(verName(ver))})` : ""}</h1><p>${esc(g.plat)} · ${g.year} · ${esc(location.href.split("#")[0])}#${g.id}</p>` +
+    secs.map(s => { const es = list.filter(e => kept.has(e) && section(g, e) === s);
+      return es.length ? `<h2>${esc(s)}</h2><table>${es.map(e => `<tr><td>${esc(codeOf(e))}</td><td>${esc(e.effect)}${!ver && e.versions.length ? ` (${esc(e.versions.map(verName).join(", "))})` : ""}</td></tr>`).join("")}</table>` : ""; }).join("");
+  document.body.classList.add("printing"); print();
+};
+addEventListener("afterprint", () => document.body.classList.remove("printing"));
+
+$("chtbtn").onclick = () => {
+  const list = chtEntries(g).filter(x => !ver || !x.e.versions.length || x.e.versions.includes(ver));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([chtFile(list)], { type: "text/plain" }));
+  a.download = `${g.name.replace(/[\/:*?"<>|]/g, "")}${ver ? ` (${verName(ver)})` : ""}.cht`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+// ---------- views across every game: browse by kind, the timeline, the sound room ----------
+const VIEWS = { browse: "Browse by kind", timeline: "Timeline", sounds: "Sound room" };
+let cardsAll = null;   // every card of every game, with its section and searchable words; built on first use
+const everyCard = () => cardsAll ||= GAMES.flatMap(x => CODES[x.id].map((e, i) => ({ x, e, i, s: section(x, e), t: e.code + " " + e.effect }))
+  .filter(c => !(c.e.status === "fixed" && /^Rejected/i.test(c.e.effect) && c.e.section !== "unused")));
+const KINDS = [
+  ["debug", "Debug menus and modes", "fa-bug", c => c.s === "Debug features" || /\bdebug\b/i.test(c.t)],
+  ["sound", "Sound tests", "fa-music", c => /sound (test|room|mode)|music test|bgm test|se test|aif player/i.test(c.t)],
+  ["select", "Stage selects", "fa-map", c => /\b(stage|level|area|round|world|scene|map) select/i.test(c.t)],
+  ["secret", "Secrets and hidden screens", "fa-user-secret", c => ["Secrets", "Hidden screens", "Secret items", "Button codes", "Special codes"].includes(c.s)],
+  ["unused", "Unused content", "fa-scissors", c => c.s === "Unused content"],
+  ["region", "Region differences", "fa-earth-asia", c => c.s === "Region differences"],
+  ["cheat", "Cheat codes", "fa-bomb", c => c.s === "Cheat codes"],
+  ["patch", "Patches", "fa-file-code", c => c.s === "Patches"],
+];
+let bkind = saved.kind || "debug", bnew = false, skind = "all";
+// one panel per game, in the picker's order, holding that game's rows
+const byGame = (hits, row) => GAMES.filter(x => hits.some(c => c.x === x)).map(x => `<div class="vgame" data-fam="${FAM[x.family] || ""}">
+  <h3><img src="docs/img/logos/${x.logo}.webp" alt="">${esc(x.name)} <small>${esc(SHORT[x.family] || x.family)} · ${x.year}</small></h3>
+  <ul>${hits.filter(c => c.x === x).map(row).join("")}</ul></div>`).join("");
+const chips = (id, opts, cur) => `<fieldset class="seg" id="${id}"><legend>Show</legend>${opts.map(([v, label, ic]) =>
+  `<label><input type="radio" name="${id}" value="${v}"${v === cur ? " checked" : ""}><span>${ic ? `<i class="fa-solid ${ic}" aria-hidden="true"></i> ` : ""}${label}</span></label>`).join("")}</fieldset>`;
+const RENDER = {
+  browse() {
+    const all = everyCard(), k = KINDS.find(x => x[0] === bkind) || KINDS[0];
+    const hits = all.filter(c => k[3](c) && (!bnew || c.e.status === "new"));
+    return chips("bk", KINDS.map(x => [x[0], `${x[1]} (${all.filter(x[3]).length})`, x[2]]), k[0]) +
+      `<label class="checks" style="display:flex"><input type="checkbox" id="bnew"${bnew ? " checked" : ""}> Only ★ New</label>
+      <p class="hint">${plural(hits.length, "card")} in ${plural(new Set(hits.map(c => c.x)).size, "game")}. Each opens its game at that card.</p>
+      <div class="vlist">${byGame(hits, c => `<li><a href="#${c.x.id}/${SLUGS[c.x.id][c.i]}"><b>${esc(c.e.code.length > 48 ? c.e.code.slice(0, 46) + "…" : c.e.code)}</b>${glossify(esc(c.e.effect))} ${mark(c.e.status)}</a></li>`)}</div>`;
+  },
+  timeline() {
+    const years = [...new Set(GAMES.map(x => x.year))].sort((a, b) => a - b);
+    return `<p class="hint">${GAMES.length} games from ${years[0]} to ${years.at(-1)}, by the year each came out.</p><div class="vlist">${years.map(y =>
+      `<div class="tl-year"><b>${y}</b><div class="gcards">${GAMES.filter(x => x.year === y).map(x =>
+        `<a class="gcard" data-fam="${FAM[x.family] || ""}" href="#${x.id}"><img src="docs/img/logos/${x.logo}.webp" alt="">${esc(x.name)}<small>${esc(SHORT[x.family] || x.family)}</small></a>`).join("")}</div></div>`).join("")}</div>`;
+  },
+  sounds() {
+    const kindOf = f => /\/(Music|BGM)_/.test(f) ? "music" : /\/(Voice|US|JP)_/.test(f) ? "voice" : "effect";
+    const all = GAMES.flatMap(x => CODES[x.id].flatMap((e, i) => (e.audio || []).map(f => ({ x, e, i, f, k: kindOf(f) }))));
+    const hits = all.filter(c => skind === "all" || c.k === skind), n = k => all.filter(c => k === "all" || c.k === k).length;
+    const cardsOf = [...new Map(hits.map(c => [c.x.id + "/" + c.i, c])).values()];   // one row per card, its clips beside it
+    return chips("sk", [["all", `All (${n("all")})`], ["music", `Music (${n("music")})`, "fa-music"], ["voice", `Voices (${n("voice")})`, "fa-comment"], ["effect", `Effects (${n("effect")})`, "fa-bomb"]], skind) +
+      `<div class="row"><button type="button" class="tool" id="playall"></button><p class="hint">Sounds the games hold but never play, or play only in a hidden sound test.</p></div>
+      <div class="vlist">${byGame(cardsOf, c => `<li><a href="#${c.x.id}/${SLUGS[c.x.id][c.i]}">${glossify(esc(c.e.effect))}</a>
+        <div class="clips">${hits.filter(h => h.x === c.x && h.i === c.i).map(h => clipBtn(h.f)).join("")}</div></li>`)}</div>`;
+  },
+};
+function showView(name) {
+  stopAll(); openPicker(false);
+  $("view").hidden = false; $("game").hidden = true;
+  document.querySelectorAll(".views a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + name ? "page" : "false"));
+  $("view").innerHTML = `<h2>${VIEWS[name]}</h2>` + RENDER[name]();
+  $("view").dataset.v = name; playAllLabel();
+  $("view").scrollIntoView();
+}
+$("view").onchange = e => {
+  if (e.target.name === "bk") { bkind = saved.kind = e.target.value; store.set(saved); }
+  if (e.target.id === "bnew") bnew = e.target.checked;
+  if (e.target.name === "sk") skind = e.target.value;
+  const y = scrollY; showView($("view").dataset.v); scrollTo(0, y);
+};
+$("view").onclick = e => {
+  const c = e.target.closest(".clip"); if (c) { queue = null; playAllLabel(); playClip(c); }
+  if (e.target.closest("#playall")) { if (queue) stopAll(); else { queue = [...$("view").querySelectorAll(".clip")]; playAllLabel(); if (queue.length) playClip(queue.shift()); } }
+};
+
+// ---------- the address: #<game>, #<game>/<card>, or a view; else the last game seen ----------
 const linked = id => ({ pceub: "pce90", mega8: "mega" })[id] || id;
-const fromHash = () => linked(location.hash.slice(1));
-if (GAMES.some(x => x.id === fromHash())) pickGame(fromHash());
-else if (GAMES.some(x => x.id === saved.game)) pickGame(saved.game);
-addEventListener("hashchange", () => { if (GAMES.some(x => x.id === fromHash()) && (!g || g.id !== fromHash())) pickGame(fromHash()); });
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)), [id, slug] = h.split("/");
+  if (VIEWS[h]) { showView(h); return true; }
+  const gid = linked(id);
+  if (!GAMES.some(x => x.id === gid)) return false;
+  if (!g || g.id !== gid || !$("view").hidden) pickGame(gid);
+  if (slug) focusCard(slug);
+  return true;
+}
+if (!route() && GAMES.some(x => x.id === saved.game)) pickGame(saved.game);
+addEventListener("hashchange", route);
 </script>
 </body>
 </html>

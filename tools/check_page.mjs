@@ -7,8 +7,8 @@ import assert from 'node:assert/strict';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const src = html.match(/<script id="data">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(src, 'no <script id="data"> in index.html');
-const { SB1, SB2, SB3, SB4, SB5, MEGA, PCE90, PCE93, PCE94, GB1, GB2, GB3, NES1, NES2, POCKET, MAX, BB, PBVB, PBW, CODES, GAMES, defaultVer, logoFor, patchLinks, PATCH_ROM, LOGOS } =
-  new Function(src + '\nreturn { SB1, SB2, SB3, SB4, SB5, MEGA, PCE90, PCE93, PCE94, GB1, GB2, GB3, NES1, NES2, POCKET, MAX, BB, PBVB, PBW, CODES, GAMES, defaultVer, logoFor, patchLinks, PATCH_ROM, LOGOS };')();
+const { SB1, SB2, SB3, SB4, SB5, MEGA, PCE90, PCE93, PCE94, GB1, GB2, GB3, NES1, NES2, POCKET, MAX, BB, PBVB, PBW, CODES, GAMES, defaultVer, logoFor, patchLinks, PATCH_ROM, LOGOS, SLUGS, GLOSS, glossify, chtEntries, chtFile } =
+  new Function(src + '\nreturn { SB1, SB2, SB3, SB4, SB5, MEGA, PCE90, PCE93, PCE94, GB1, GB2, GB3, NES1, NES2, POCKET, MAX, BB, PBVB, PBW, CODES, GAMES, defaultVer, logoFor, patchLinks, PATCH_ROM, LOGOS, SLUGS, GLOSS, glossify, chtEntries, chtFile };')();
 
 let n = 0;
 const ok = (cond, msg) => { assert.ok(cond, msg); n++; };
@@ -138,7 +138,7 @@ eq(game('bb').check('4KDMPZGZ').ver, 'jp', 'bb Bomber Boy code');
 eq(game('bb').check('B3H2DJF1KJGK1F3LFH0C').title, 'Bomber Man mode: stage 50', 'bb Atomic Punk Game B');
 eq(game('bb').check('BOHIDJFEKJGKEFOLFHAC').ver, 'jp', 'bb Bomber Boy Game B');
 ok(!game('bb').check('TL77S.3=', 'jp') && !game('bb').check('L62QTG6S'), 'bb rejects');
-eq(GAMES.map(g => g.id), ['sb1', 'sb2', 'sb3', 'sb4', 'sb5', 'pbw', 'bdaman', 'b64', 'hero', 'b642', 'b64j', 'mega', 'pce90', 'pce93', 'pce94', 'pbcd', 'pb98', 'nes1', 'nes2', 'gb1', 'gb2', 'gb3', 'bb', 'pocket', 'max', 'tourn', 'max2', 'quest', 'pbvb'], 'every built game has a setup');
+eq(GAMES.map(g => g.id), ['sb1', 'sb2', 'sb3', 'sb4', 'sb5', 'pbw', 'bdaman', 'b64', 'hero', 'b642', 'b64j', 'mega', 'ssb', 'pce90', 'pce93', 'pce94', 'pbcd', 'pb98', 'nes1', 'nes2', 'gb1', 'gb2', 'gb3', 'bb', 'pocket', 'max', 'tourn', 'max2', 'quest', 'pbvb'], 'every built game has a setup');
 
 // A game with no codec: listed, codes only, no generator
 ok(!GAMES.find(g => g.id === 'mega8') && CODES.mega.some(e => e.section === 'demo8'), 'the 8-player demo sits inside Mega Bomberman');
@@ -163,6 +163,8 @@ for (const f of readdirSync(new URL('../patches/', import.meta.url)).filter(f =>
 }
 // img fields name real screenshots
 for (const g of GAMES) for (const e of CODES[g.id]) if (e.img) ok(existsSync(new URL(`../docs/img/${g.id}/${e.img}`, import.meta.url)), `${g.id}: ${e.img} exists`);
+// video fields name real clips, each with its poster frame
+for (const g of GAMES) for (const e of CODES[g.id]) if (e.video) for (const f of [e.video, e.video.replace(/\.mp4$/, '_poster.png')]) ok(existsSync(new URL(`../docs/video/${g.id}/${f}`, import.meta.url)), `${g.id}: ${f} exists`);
 // audio fields name real recordings
 for (const g of GAMES) for (const e of CODES[g.id]) for (const f of e.audio || []) ok(existsSync(new URL(`../docs/audio/${f}`, import.meta.url)), `${g.id}: audio ${f} exists`);
 // generator item icons: every ico("<g>", "<name>") and SB5_ICONS entry names a docs/img/items/<g>/<name>.png
@@ -171,4 +173,23 @@ eq(sb5Icons.length, SB5.ITEMS.length, 'one SB5 icon per item');
 const icons = [...html.matchAll(/ico\("(\w+)", "(\w+)"\)/g)].map(m => m[1] + '/' + m[2]).concat(sb5Icons.map(x => 'sb5/' + x));
 ok(icons.length > 12, 'the generators use item icons');
 for (const f of icons) ok(existsSync(new URL(`../docs/img/items/${f}.png`, import.meta.url)), `icon docs/img/items/${f}.png exists`);
+// card links: one per card, unique within a game, made of URL-safe characters
+for (const [id, list] of Object.entries(SLUGS)) {
+  eq(list.length, CODES[id].length, `${id}: a link name per card`);
+  eq(new Set(list).size, list.length, `${id}: card link names are unique`);
+  ok(list.every(s => /^[a-z0-9-]+$/.test(s)), `${id}: card link names are URL-safe`);
+}
+// Japanese glossary: every entry is on some card, and a card's Japanese gets its reading
+const cardText = Object.values(CODES).flat().map(e => [e.code, e.effect, e.note, ...Object.values(e.devices || {})].join(' ')).join(' | ');
+for (const w of Object.keys(GLOSS)) ok(cardText.includes(w), `glossary entry ${w} is on a card`);
+ok(glossify('the スカ panel').includes('data-gloss="suka: a dud, a miss">スカ</span>'), 'glossify wraps スカ');
+{ const long = 'このゲームは、スーパーファミコンマウスやスーパースコープを使うことはできません';
+  eq(glossify(long).split('<span').length, 2, 'the longest phrase wins over the words inside it'); }
+// cheat files: every entry is one code or several joined by +, with no spaces except inside an N64 or Saturn code
+for (const g of GAMES) for (const x of chtEntries(g)) ok(/^([0-9A-Z:-]+|[0-9A-F]{8} [0-9A-F]{4})(\+([0-9A-Z:-]+|[0-9A-F]{8} [0-9A-F]{4}))*$/.test(x.code), `${g.id} cheat file: ${x.code}`);
+{ const f = chtFile(chtEntries(game('sb1')));
+  ok(/^cheats = \d+\n\ncheat0_desc = ".+"\ncheat0_code = ".+"\ncheat0_enable = false\n/.test(f), 'sb1 cheat file is in RetroArch form');
+  eq(f.match(/_code = /g).length, +f.match(/^cheats = (\d+)/)[1], 'the cheat count matches the entries'); }
+ok(chtEntries(game('b64')).some(x => x.code === '802AC657 0001'), 'an N64 GameShark code keeps its two words');
+ok(chtEntries(game('nes1')).some(x => x.code === 'OXTKPV+OZTSYE' && /, US\)$/.test(x.desc)), 'a per-version code becomes one entry per version');
 console.log(`ok: ${n} checks passed`);
