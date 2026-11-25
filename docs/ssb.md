@@ -184,8 +184,12 @@ normal_area3_6_entry, master_jadge_), and animation numbers.
   Mr.Meanie's Future World, ムジョー / Mr.MEANIE and the rest (Known). Europe uses the US pictures. ★ They show in two
   places. From world 2 on, the area map lets the cursor go one step before area 1, to a node named after the world;
   confirming opens どのステージに いどうする? (Enter which world?), a select of every world reached so far, to play
-  from an earlier one. ![Area map: past area 1, in world 2 or later: worlds 3, 2 and 1 in the select, Japan above US](img/ssb/world_select.png) And a boss area's node reads ボス ステージ, and the area opens with
-  ボス キャッスルジョー スタート. ![Boss node](img/ssb/boss_node.png) ![Boss banner](img/ssb/boss_banner.png)
+  from an earlier one. ![Area map: past area 1, in world 2 or later: worlds 3, 2 and 1 in the select, Japan above US](img/ssb/world_select.png)
+  In world 5 the cursor starts on 5-2: Up, then Left reaches ムジョー ワールド. ![In world 5 the cursor starts on 5-2: Up, then Left reaches ムジョー ワールド](img/ssb/world_select_4_5.png)
+  And a boss area's node reads ボス ステージ, and the area opens with ボス <name> スタート for each of the seven
+  bosses: キャッスルジョー, コワガイガー, ロディオン, エッグバードン, 伝説魔神, ムジョー and Dr.メカード (US and
+  Europe: BOSS Mr.MEANIE START and the rest). ![Boss node](img/ssb/boss_node.png) ![Boss banner](img/ssb/boss_banner.png)
+  ![Boss banners](img/ssb/boss_banners.png) ![Boss banner last](img/ssb/boss_banner_last.png) ![Boss banner (Japan) (US)](img/ssb/boss_banner_jp_us.png)
   ![World and boss names: world 1, world 5 and the last boss, Japan above US](img/ssb/name_banners.png)
 - The US ending leaves out the Japanese cast card (Known). ![Ending credits: Japan and US at the same frame](img/ssb/credits_cast.png)
 - `M_087.AIF` (2.9 seconds) is on the Japanese discs only; AIF PLAYER lists it. It is the uncut title voice, "Bomberman S S"
@@ -195,5 +199,5 @@ normal_area3_6_entry, master_jadge_), and animation numbers.
 
 ## Open
 
-- The world 4 and 5 names in the world select, the other bosses' banners and the US and European banners on screen.
+- The US and European banners for the bosses other than Mr.MEANIE.
 - The スカ pick-up sound, which is read from past the end of the sound table.

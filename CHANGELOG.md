@@ -7,6 +7,7 @@ Changes to the [codes page and password generator](https://maxxthunder.github.io
 - A wrong address leads back to the main page; a sitemap lists every game's page.
 - Japanese text is marked as Japanese, for the right letterforms and screen-reader voice.
 - The game count in descriptions follows the games on the page.
+- Saturn Bomberman: all five world names in the world select and all seven boss banners on screen.
 
 ## 2.14.1 (2026-11-25)
 - Each game has its own link, with a preview that shows the game: its logo, title screen and number of codes. The

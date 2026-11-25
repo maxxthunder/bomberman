@@ -533,7 +533,7 @@
   ],
   "status": "new",
   "verified": "emu",
-  "note": "After an area, the area map (06063A86) lets the cursor go one step before area 1, to a Bomberman-head node labelled with the world's name. Confirming opens どのステージに いどうする? (US Enter which world?), listing worlds 1 to the current one by name (0606467A); picking one plays from that world. Played on both discs from world 3, the area's exit set in memory and the rest with the pad; from the world 5 map Left and Right only moved between 5-1 and 5-2. Picture: worlds 3, 2 and 1 in the select, Japan above US.",
+  "note": "After an area, the area map (06063A86) lets the cursor go one step before area 1, to a Bomberman-head node labelled with the world's name. Confirming opens どのステージに いどうする? (US Enter which world?), listing worlds 1 to the current one by name (0606467A); picking one opens that world's map, from where its areas are played. In world 5 the cursor starts on 5-2, so the way back is Up, then Left. Played on the Japanese, US and European discs from worlds 3, 4 and 5, the area's exit set in memory and the rest with the pad. Picture: worlds 3, 2 and 1 in the select, Japan above US.",
   "section": "Secrets",
   "img": "world_select.png"
  },
@@ -546,7 +546,7 @@
   ],
   "status": "known",
   "verified": "emu",
-  "note": "The world and boss names are 16-pixel-high graphics in PROGRAM.BIN, not text. Japan has ヒゲヒゲワールド, マゲマゲワールド, ティラノ ワールド, ムジョー ワールド and the bosses キャッスルジョー, コワガイガー, 神 and ムジョー; the US disc has Amusement World, Dino World, Mr.Meanie's Future World, CASTLE JOE, RODEON, EGG BIRDON, CRATOR, Mr.MEANIE and Dr.MECHADO. They sit beside the ステージ, スタート, クリアー and ボス pictures of the stage banners. They show in play in two places: the world select reached by moving past area 1 on the area map (see that card), and the banner that opens a boss area, ボス キャッスルジョー スタート, after the area map's ボス ステージ node. Europe's pictures are the US ones byte for byte. Decoded from both discs; the world select played on both and the boss banner on the Japanese disc. Picture: world 1, world 5 and the last boss, Japan above US.",
+  "note": "The world and boss names are 16-pixel-high graphics in PROGRAM.BIN, not text. Japan has ヒゲヒゲワールド, マゲマゲワールド, ティラノ ワールド, ムジョー ワールド and the bosses キャッスルジョー, コワガイガー, ロディオン, エッグバードン, 伝説魔神, ムジョー and Dr.メカード; the US disc has Amusement World, Dino World, Mr.Meanie's Future World, CASTLE JOE, RODEON, EGG BIRDON, CRATOR, Mr.MEANIE and Dr.MECHADO. They sit beside the ステージ, スタート, クリアー and ボス pictures of the stage banners. They show in play in two places: the world select reached by moving past area 1 on the area map (see that card), and the banner that opens a boss area, ボス キャッスルジョー スタート, after the area map's ボス ステージ node. Europe's pictures are the US ones byte for byte. Decoded from both discs. Played: the world select with all five names on the Japanese, US and European discs, all seven boss banners on the Japanese disc, and Mr.MEANIE's on the US and European discs; each boss area was set in memory and the rest played with the pad. Picture: world 1, world 5 and the last boss, Japan above US.",
   "section": "region",
   "img": "name_banners.png"
  },
