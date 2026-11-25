@@ -222,7 +222,7 @@ met (never on x-8 stages, never in battle); picking one up adds the points below
 
 In Mesen (US, from password `MUVWLNPC`) one RAM write forces each: `1F0065:00` (9), `1F0D8D:00` (10), `1F1D96:01` (11),
 `1F0072:01` (13). JP gives the same for item 9. Users Battle has the same code, inside its dead 1P game.
-![Items 9-13](img/pce90/bonus_item_9.png) ![](img/pce90/bonus_item_10.png) ![](img/pce90/bonus_item_11.png) ![](img/pce90/bonus_item_12.png) ![](img/pce90/bonus_item_13.png)
+![Items 9-13](img/pce90/bonus_item_9.png) ![Hidden bonus item 10: 24,800 points](img/pce90/bonus_item_10.png) ![Hidden bonus item 11: 39,800 points](img/pce90/bonus_item_11.png) ![Hidden bonus item 12: 10,000,000 points](img/pce90/bonus_item_12.png) ![Hidden bonus item 13: 111,110 points](img/pce90/bonus_item_13.png)
 
 ## Unused content
 

@@ -80,7 +80,7 @@ the addresses.
 
 | Code | Effect | Verified | Other device (same test) |
 |---|---|---|---|
-| `C92-96A-6EB` + `C92-ACA-6EB` + `C93-03A-6EB` (Game Genie) | invincible: RET over the three death handlers in the hit table `$01:4913` | 0 deaths; 5 and a game over without | no GameShark form found (RAM holds no invincibility state; the only timer that skips the hit also freezes the player) |
+| `C92-96A-6EB` + `C92-ACA-6EB` + `C93-03A-6EB` (Game Genie) | invincible: RET over the three death handlers in the hit table `$01:4913` | 0 deaths; 5 and a game over without | the hit lock `$C114` = 01 (GameShark `010114C1`, US; see "A hit lock") covers blasts, monsters and Select, not the time limit; the only timer that skips every hit also freezes the player |
 | `010306C1` | infinite lives (`$C106` = 3) | 10 deaths, no game over | Game Genie `B75-58D` + `B75-98D` (jp `B75-85D` + `B75-C5D`): DEC A -> OR A at both decrements; 10 deaths, no game over |
 | `010103C1` + `010004C1` | every stage ends cleared | `$C100` 00, 01, 02, 03, 04, 07 (boss), 10 in 5,000 frames | Game Genie `C34-EDD` + `185-53D` (jp `C35-1AD` + `185-80D`): `$00:24ED` JP NZ -> JP, `$00:2553` JR Z -> JR; the same `$C100` sequence |
 
@@ -162,12 +162,18 @@ reads it.
 | Passwords | 11 | the same 11; plus the unused 12-record copy with 7824 |
 | Story text | one kana (mark row + character row) every 10 frames | ★ one letter every 5 frames, one row: twice as fast (`00:23C8` `CP $04`, JP `00:23E9` `CP $08`; Mesen, text pointer `$C1CF`) |
 
-![](img/gb2/title_jp.png) ![](img/gb2/title_us.png)
+![Title screen (Japan)](img/gb2/title_jp.png) ![Title screen (US)](img/gb2/title_us.png)
 
 Logos: `docs/img/logos/gb2_jp.png`, `gb2_us.png` (`tools/gb2/logo.py`: the logo shares the window map with clouds
 and trees, so everything outside its black outline is cut away).
 
 Item icons: the password stores no items (a table index; the power-ups come from a per-world table), so none ripped.
+
+## ★ A hit lock
+
+`$C114` (US) is the lock set when a boss is beaten: held at 1, the player survives blasts (his own included), monsters
+and bosses, and Select can't give up; the time limit still kills him (GameShark `010114C1`, worked out, not run on
+one). A stage cleared by its exit with it held was not tried. ![C114 = 01: the same frame without and with the byte held, after a bomb goes off](img/gb2/cheat_c114_hit_lock.png)
 
 ## Open
 

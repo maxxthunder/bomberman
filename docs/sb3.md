@@ -1,7 +1,7 @@
 # Super Bomberman 3 (SNES): passwords and secrets
 
 Everything here comes from the ROM: a disassembly (`tools/disasm.py`, coverage grown from Mesen 2 code/data logs via
-`tools/sb3/cdl2entries_hi.py`, a HiROM copy of the shared script) and byte searches across the three dumps. Each find
+`tools/cdl2entries.py --hirom`) and byte searches across the three dumps. Each find
 was then checked in Mesen 2, headless (`tools/sb3/run.sh`), by poking the digits into the password buffer and pressing
 Start, or by typing them on the PASSWORD screen with real button presses (`tools/sb3/type.lua`).
 
@@ -55,7 +55,7 @@ So typing a code is: for each digit, press Up that many times (or Down 10 − n 
 
 Code: `$C2:67DB` decode, `$C2:67FD` encode (both are script-VM natives, listed at `$C2:0670`), `$C2:680A`
 digits → number, `$C2:68B6` scramble, `$C2:691D` check, `$C2:693B` checksum, `$C2:6949` stage lookup, `$C2:69C9`
-special codes. `tools/sb3/password.py` and `tools/sb3/password.mjs` reproduce it.
+special codes. `tools/sb3/password.mjs` reproduces it.
 
 1. Special codes first (`$C2:69C9`): 14 entries at `$C2:6A08`, 6 bytes each (4 digits + handler), ended by `$0A`.
    A match runs the handler and the password counts as accepted.
@@ -484,8 +484,7 @@ No invincibility code: no tested-but-unset flag guards the death path, so there 
 
 ## Tools
 
-- `tools/sb3/password.py`, `tools/sb3/password.mjs`: the codec (decode, encode, validate, list all). `python
-  tools/sb3/password.py` lists all 118; the `__main__` self-check asserts the counts.
+- `tools/sb3/password.mjs`: the codec (decode, encode, validate, list all); `tools/check_page.mjs` checks it.
 - `tools/sb3/run.sh script.lua [eu|jp|beta]`: Mesen wrapper. `cdl.lua` (helpers, CDL dump), `pw.lua` (boot to the
   PASSWORD screen, poke codes, print state), `type.lua` (type a code), `battle.lua` (walk to the battle stage select),
   `fuzz.lua` (decoder fuzz), `xtap.lua` (title X tapping), `logo.lua` + `vram.py` (title logo rip), `assets.lua`

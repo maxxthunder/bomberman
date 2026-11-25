@@ -6,7 +6,7 @@ from Mesen 2 (headless test runner, System Card 3.0, multitap for the battles). 
 `$68 $69 $6A $6B $6D`, so `$4000` is the resident kernel, `$6000` the code and `$8000` its variables (e.g. `$90CD`).
 "Sector N" is data sector N of track 2 (CD LBA 2664 + N). Marks: ★ **New**.
 
-![](img/logos/pbcd.png) ![](img/pbcd/title.png)
+![Bomberman logo](img/logos/pbcd.png) ![Title screen](img/pbcd/title.png)
 
 | Dump | MD5 | |
 |---|---|---|
@@ -97,7 +97,7 @@ Mesen 2's PC Engine codes are raw `AAAAAA:VV`, `AAAAAA` being the physical addre
 |---|---|---|---|
 | `0D50CD:01` | `$90CD` (bank `$6A`) | TESTモード on the menu; add it on the title | the entry appears and the sound test opens |
 | `1F1620:02` | `$3620` | with SELECT held on つづき: all 50 ボンバる寺への道 stages | stage 50 started |
-| `1F163C:nn` | `$363C` | STORY starts at stage nn+1 (`00-0F`); turn it off once the stage has started | `05`: the map showed STAGE-6 ![](img/pbcd/cheat_1f163c05.png) |
+| `1F163C:nn` | `$363C` | STORY starts at stage nn+1 (`00-0F`); turn it off once the stage has started | `05`: the map showed STAGE-6 ![STORY starts at stage 6 (the value is the stage minus 1, 00-0F)](img/pbcd/cheat_1f163c05.png) |
 
 ## Unused content
 

@@ -1,4 +1,4 @@
-// Mega Bomberman (Genesis) password codec: a port of tools/mega/password.py (encoder $1BA3C, checker $1BE32).
+// Mega Bomberman (Genesis) password codec (encoder $1BA3C, checker $1BE32).
 // Codes are 4-digit strings as shown on screen, left to right; the leftmost digit is the ones digit of the number.
 // No dependencies. decode(code) -> state or null; encode(world, cleared, last, alias) -> code or null.
 

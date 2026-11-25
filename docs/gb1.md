@@ -178,8 +178,8 @@ MASK_EN freeze, CHR_TRN (tiles 0-127), PCT_TRN (the border map and palettes), PA
 
 | | JP | Wario |
 |---|---|---|
-| Border | ![](img/gb1/sgb_border_jp.png) | ![](img/gb1/sgb_border_wario.png) |
-| Title in SGB colours | ![](img/gb1/sgb_title_jp.png) | ![](img/gb1/sgb_title_wario.png) |
+| Border | ![Sgb border (Japan)](img/gb1/sgb_border_jp.png) | ![Sgb border (Wario)](img/gb1/sgb_border_wario.png) |
+| Title in SGB colours | ![Sgb title screen (Japan)](img/gb1/sgb_title_jp.png) | ![Sgb title screen (Wario)](img/gb1/sgb_title_wario.png) |
 
 Wario's border puts Wario where the JP border has a blue Bomberman (top centre) (Known).
 
@@ -257,7 +257,7 @@ BATTLE mode is gone**: the title offers only START and PASSWORD, and START goes 
 | Title credit | LICENSED BY NINTENDO | ©1994 NINTENDO |
 | ★ Arena code | | the stage bombs of round 6 stages 1-3 (`$00:31FB`) mark their cell `$20` instead of `$01` (`$00:3272`, `$32E6`, `$3313`; seen in RAM, same run in both), and the flame test (`$00:2F82`) lets a player's flame pass over them (JP stops it like a wall) and over soft blocks `$0D-$0F`; a saved `$19` (burning block) cell is cleared to floor when an object leaves it (`$01:5D39`), and a finished burn no longer clears a cell an object holds (`$00:3413`). The effects in play are read from the code: no flame reached a stage bomb in the runs |
 
-![JP and Wario titles](img/gb1/title_jp.png) ![](img/gb1/title_wario.png)
+![JP and Wario titles](img/gb1/title_jp.png) ![The effects in play are read from the code: no flame reached a stage bomb in the runs](img/gb1/title_wario.png)
 
 Logos: `docs/img/logos/gb1_jp.png`, `gb1_wario.png` (`tools/gb1/logo.py`: BG tiles of the title from
 `tools/gb1/vdump.lua`, colour 0 transparent).

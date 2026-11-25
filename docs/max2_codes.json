@@ -145,6 +145,20 @@
   "section": "unused"
  },
  {
+  "code": "The other version's five stage hints",
+  "effect": "Each version keeps its partner's five stage hints, which nothing points to",
+  "versions": [
+   "blueadv",
+   "redadv",
+   "blueeu",
+   "redeu"
+  ],
+  "status": "new",
+  "verified": "static",
+  "note": "Blue Advance (US) holds Red's five \"Max! ...\" hints at 081749BA-08174B15 (musical notes, the net shadow, the fan switch, the laser from above), while its own five Bomberman hints are read from the table at 0806E208. Red Advance is the mirror: Blue's \"Yo, Bomberman!\" hints sit at 08174CC0-08174DFB. Both European ROMs do the same in English, German and French; the German third Max hint is about puddles where the English and French ones are about the net shadow. No word in any of the four ROMs points to these lines. Read from the ROMs.",
+  "section": "unused"
+ },
+ {
   "code": "Boot and title",
   "effect": "Europe boots through Vivendi Universal and Majesco to a language select (English, German, French); Japan shows only Hudson",
   "versions": [

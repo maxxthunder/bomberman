@@ -40,8 +40,8 @@ Verified in Mesen (`tools/pcevc/link93.lua`: title, Down twice, Run): retail goe
 
 | | Retail | Wii U VC |
 |---|---|---|
-| JP | ![](img/pcevc/93jp_item3_retail.png) | ![](img/pcevc/93jp_item3_vc.png) |
-| US | ![](img/pcevc/93us_comlink_retail.png) | ![](img/pcevc/93us_comlink_vc.png) |
+| JP | ![93jp item3 retail](img/pcevc/93jp_item3_retail.png) | ![93jp item3 vc](img/pcevc/93jp_item3_vc.png) |
+| US | ![93us comlink retail](img/pcevc/93us_comlink_retail.png) | ![93us comlink vc](img/pcevc/93us_comlink_vc.png) |
 
 ### Passwords and secrets
 
@@ -74,7 +74,7 @@ both (`tools/pcevc/boot90.lua`).
 
 | Retail USA on a PC Engine | Collection on a PC Engine |
 |---|---|
-| ![](img/pcevc/90us_on_pce.png) | ![](img/pcevc/90coll_on_pce.png) |
+| ![90us on pce](img/pcevc/90us_on_pce.png) | ![90coll on pce](img/pcevc/90coll_on_pce.png) |
 
 **2. An NMI hook** (`$1FE0-$1FEF` and the NMI vector `$1FFC`: `$E243` → `$FFE0`). Retail's NMI vector points at an
 `RTI`. The stub:
@@ -108,7 +108,7 @@ Password code (bank 2), Special Select Room and sound test are in unchanged byte
 `BOMSOUND` then a valid code → the SOUND screen. The Special Select Room (`tools/pce90/test_select_room.lua`,
 HUND=3) opens:
 
-![](img/pcevc/90coll_bomsound.png) ![](img/pcevc/90coll_select_room.png)
+![90coll bomsound](img/pcevc/90coll_bomsound.png) ![90coll select room](img/pcevc/90coll_select_room.png)
 
 ## Bomberman '94 (World) (Wii U Virtual Console)
 
@@ -132,9 +132,9 @@ The World release removes the cross. Of the whole VRAM on that screen only two B
 (BAT words `$CD8`/`$CD9`, palette 1), and they are exactly the cross. Removing cross emblems (Red Cross style) is
 the usual reason for such an edit; nothing in the ROM says why.
 
-![](img/pcevc/94w_portrait_jp_vs_world.png) ![](img/pcevc/94w_cross_tiles.png)
+![94w portrait vs world (Japan)](img/pcevc/94w_portrait_jp_vs_world.png) ![94w cross tiles](img/pcevc/94w_cross_tiles.png)
 
-(JP left / top, World right / bottom; tiles at 16×.) The World character select: ![](img/pcevc/94w_charsel.png)
+(JP left / top, World right / bottom; tiles at 16×.) The World character select: ![(JP left / top, World right / bottom; tiles at 16×.) The World character select](img/pcevc/94w_charsel.png)
 
 How it was found: Mesen's code/data log, checked at every screenshot (`tools/pcevc/romreads94.lua`), shows the
 `$62800-$63BFF` pages read only on entering the Battle Game's menus (character select). The block is decoded by
@@ -161,17 +161,17 @@ The checker (`$1B27C`) and encoder (`$1AF48`) are in unchanged bank `$0D`. Fuzze
 `python tools/pce94/password.py --fuzz` reports no disagreement with `decode()`. Typed with the pad
 (`tools/pce94/codes.lua`): `2200 7420 4501 3351 4502 3352 6803 5653 8114 7954 0515` all start the area with the
 predicted `$20B2`/`$20B3`/`$20B5`. The GAME OVER screen after `5120` shows `5120` (`gameover.lua`).
-![](img/pcevc/94w_password_3351_map.png)
+![The GAME OVER screen after 5120 shows 5120 (gameover.lua)](img/pcevc/94w_password_3351_map.png)
 
 ### Sound Room, debug menu, debug pause menu: all work
 
-- Sound Room code (`tools/pce94/soundtest.lua`): opens. ![](img/pcevc/94w_sound_room.png)
+- Sound Room code (`tools/pce94/soundtest.lua`): opens. ![Sound Room code (tools/pce94/soundtest.lua): opens](img/pcevc/94w_sound_room.png)
 - The known patch (`$3F5B`, `soundtest.lua DEBUG=1`): BOMBERMAN94 DEBUG VERSION. Its STAGE SELECT starts all 20
   stages, IMPRESSIVE ENDING plays the staff roll (`tools/pcevc/stages94.lua`, `ending94.lua`).
-  ![](img/pcevc/94w_debug_menu.png)
+  ![Its STAGE SELECT starts all 20 stages, IMPRESSIVE ENDING plays the staff roll (tools/pcevc/stages94.lua, ending94.lua)](img/pcevc/94w_debug_menu.png)
 - The restored debug pause menu (`tools/pce94/debugpause.lua FONT=1`): the same log as retail (INV_MODE sets
   `$3709` = 2, Right opens the enemy editor, MAP_CLEAR sets `$B8` bit 5 and opens the machine).
-  ![](img/pcevc/94w_debug_pause_inv.png) ![](img/pcevc/94w_debug_pause_map_clear.png)
+  ![94w debug pause inv](img/pcevc/94w_debug_pause_inv.png) ![94w debug pause map clear](img/pcevc/94w_debug_pause_map_clear.png)
 
 ## Open
 

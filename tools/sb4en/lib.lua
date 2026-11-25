@@ -2,7 +2,7 @@
 W=emu.memType.snesWorkRam
 function rd(a) return emu.read(a,W) end
 function wr(a,v) emu.write(a,v,W) end
--- code/data log as hex for cdl2entries_hirom.py
+-- code/data log as hex for tools/cdl2entries.py --hirom
 function cdl_dump() at(function()
   local c=emu.getCdlData(emu.memType.snesPrgRom) local t={}
   for i=0,#c do t[#t+1]=string.format('%02x',c[i]) end print('CDLHEX '..table.concat(t)) end) end

@@ -1,0 +1,287 @@
+[
+ {
+  "code": "Pause in a race, then press L1+L2+R1+R2 together",
+  "effect": "The pause menu disappears, leaving a clean still of the race",
+  "versions": [
+   "us",
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The race stays frozen and Start and X do nothing while the menu is hidden; the same press again brings it back. Played in BizHawk on both versions. Picture: the hidden menu, and the menu back after the second press.",
+  "section": "Secrets",
+  "img": "pause_hide.png"
+ },
+ {
+  "code": "Pause in a race, then press L1, L1, R1, R1, Down, Up",
+  "effect": "The footstep sounds change",
+  "versions": [
+   "us",
+   "jp"
+  ],
+  "status": "known",
+  "verified": "emu",
+  "note": "Every footstep then uses sound 38 or 14 in place of the one for the ground underfoot. Played in BizHawk on both versions; from the same saved state, two runs without the code sound identical and the run with it differs all the way through. Press the same again to switch it off. Recordings: the race without and with the code.",
+  "section": "Secrets",
+  "audio": [
+   "bfr/animals_normal.mp3",
+   "bfr/animals_with_code.mp3"
+  ]
+ },
+ {
+  "code": "Hold Down+L1+R1 as the first Bomber Castle win ends",
+  "effect": "The coin Bonus Game, which that first win otherwise skips",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "After every other course win the Bonus Game follows; after the first Bomber Castle win the game goes straight to saving and the title, unless Down, L1 and R1 are held from the finish. Played in BizHawk on the US version from the same saved state both ways, the first place forced in memory. Picture: without the hold, the save screen; with it, the Bonus Game on the Bomber Castle track.",
+  "section": "Secrets",
+  "img": "castle_bonus.png"
+ },
+ {
+  "code": "Win the mirrored Bomber Castle owning Black Louie and King Tirra, then carry 100,000 GB",
+  "effect": "Highway Star Road, a space-highway course with a 99999 GB first prize, for a 100,000 GB ticket",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The first mirrored Bomber Castle win sets a progress flag only when both of those partners are owned. From then on the map lists Highway Star Road whenever the purse holds more than 99,999 GB; buying its ticket keeps it listed for good. It races normally: three laps, rivals and items. The Japanese version reads the same flags but lists it from 5656 GB, with a 5656 GB ticket (read from the program). Played in DuckStation on the US version with the profile flags forced and the game stopped on the writes. Picture: R twice from Star Express with 99,999 and with 100,000 GB, the ticket, and the race.",
+  "section": "Secrets",
+  "devices": {
+   "GameShark": "30148731 0081 (US) / 30143769 0083 (Japan)"
+  },
+  "img": "highway_star_road.png"
+ },
+ {
+  "code": "Win Bomber Castle, then press Right on a course's box",
+  "effect": "The mirrored set of courses, with higher prizes and tickets",
+  "versions": [
+   "us"
+  ],
+  "status": "known",
+  "verified": "emu",
+  "note": "Right does nothing until the first Bomber Castle win. Then each course has a mirrored twin (Bomber Circuit becomes TIUCRIC REBMOB, ticket 2000 GB), and winning all six adds a mirrored Bomber Castle. Played in DuckStation on the US version: the Castle win was forced, then the game's own save was loaded with nothing forced. Picture: the mirrored box, and the mirrored race.",
+  "section": "Secrets",
+  "img": "mirror.png"
+ },
+ {
+  "code": "Win the mirrored Bomber Castle, then press Select on the PRESS START screen",
+  "effect": "The ending: a flyover of the courses and the credits",
+  "versions": [
+   "us"
+  ],
+  "status": "known",
+  "verified": "emu",
+  "note": "Select on the town menu only opens the help; go back to PRESS START with Triangle. A saved game must be loaded. Played in DuckStation on the US version with the mirrored courses won and the Castle first place forced. Picture: PRESS START after the win, and the credits.",
+  "section": "Secrets",
+  "img": "ending.png"
+ },
+ {
+  "code": "See the ending as White or Black Bomberman",
+  "effect": "An extra movie after the credits",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The disc's RRED.STR plays after the credits only when player 1 rides White or Black Bomberman: Bomberman floating in space, then a top-hatted figure in a train carriage full of money bags. Played in DuckStation on the US version, with rider 0 and rider 2. Picture: two of its frames.",
+  "section": "Secrets",
+  "img": "ending_extra.png"
+ },
+ {
+  "code": "Own all five Louies (or all five Tirras)",
+  "effect": "The Stable's sixth slot opens: Black Louie for 100,000 GB, King Tirra for 150,000 GB",
+  "versions": [
+   "us"
+  ],
+  "status": "known",
+  "verified": "emu",
+  "note": "Until the other five of a kind are owned, the Stable's cursor skips the sixth slot; after that it still has to be bought. Played in DuckStation on the US version with the partners owned forced: both were bought and the purse went down. Picture: the two offers.",
+  "section": "Secrets",
+  "img": "stable_sixth.png"
+ },
+ {
+  "code": "Hold L1+L2+R1+R2+Select+Start and press Circle at \"Create Data?\" (Japan)",
+  "effect": "50 save files on the card instead of 5",
+  "versions": [
+   "jp"
+  ],
+  "status": "known",
+  "verified": "emu",
+  "note": "On New System Data, at the No Data / Create Data prompt. The US version builds the same 50-file card only when the buttons are held, but passes a fixed 0 instead of reading them, so it always makes 5. Played in DuckStation on both versions. Picture: the Japanese file list without and with the hold.",
+  "section": "Secrets",
+  "img": "saves50.png"
+ },
+ {
+  "code": "Win all six courses",
+  "effect": "A seventh course, Bomber Castle (first prize 2500 GB)",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The game sets the flag when the sixth course is won. Played in BizHawk on the US version with the flag set (GameShark 30148735 0004). Picture: the course list on a new game, and with Bomber Castle.",
+  "section": "Secrets",
+  "img": "bomber_castle.png"
+ },
+ {
+  "code": "Up, Up, Down, Down, Left, Right, Left, Right (pause)",
+  "effect": "Cut code: slow motion, at a third of the speed, while R1 is held",
+  "versions": [
+   "us",
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The code is in the pause-code table, but the check stops after the first two codes, so it can't be entered. With its flag set, holding R1 in a race makes the game wait six screen refreshes a frame instead of two. Played in BizHawk on both versions with the flag set: on the US version, from the same saved state, after 180 frames with R1 held, the race clock reads 12:73 against 14:66 without it; on the Japan version 10:46 against 13:13. Picture: the two US runs at that frame, without and with the flag.",
+  "section": "unused",
+  "devices": {
+   "GameShark": "8014896C 0020 (US) / 80159772 0020 (Japan)"
+  },
+  "img": "slow_motion.png"
+ },
+ {
+  "code": "Down, Down, Right, Up, Up, Left (pause)",
+  "effect": "Cut code: every track handles like Bagular's snowfield",
+  "versions": [
+   "us",
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "Also in the pause-code table and never checked. The game reads a ground type under each racer, which picks the footstep sound and the speed; with this code's flag set, every ordinary ground reads as the snowfield after Bagular's start, the only place that type is used. There the rider slides on after steering and loses less speed than on road, so on Bomber Circuit the first lap ended at frame 2175 against 2575. No snow is drawn. Played in DuckStation on the US version with the flag set, from the same start both ways. Picture: the two runs at frame 1200, without and with the flag.",
+  "section": "unused",
+  "devices": {
+   "GameShark": "8014896C 0004 (US)"
+  },
+  "img": "snow_code.png"
+ },
+ {
+  "code": "L1, R1, L2, R2, L1, R1, L2, R2 (pause, US)",
+  "effect": "Cut code: an input recorder that stores both pads' buttons through a race",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "Only the US version has this sequence and the code behind it. With its flag set, the race records each frame's raw pad bytes into a buffer and the pause menu can restart the race. Played in BizHawk with the flag set: the recording switch came on, with nothing shown on screen. The disc's replay records may be what such a recorder made; that was not checked.",
+  "section": "unused"
+ },
+ {
+  "code": "Debug item picker",
+  "effect": "Square+Triangle steps through all 25 items, Triangle hands one to the rider",
+  "versions": [
+   "us",
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "A routine nothing calls (US 8008FE3C, Japan 800925F4). Its list includes items no race gives, named in the program SHIT and DEAD. It also prints \"1P ITEM=\" with the item's name, which is never drawn. In VS mode player 2 gets the same controls. Played in BizHawk on the US version with the call patched in: the item in the slot changed with each step, and item 19 was dropped behind the rider. Picture: item 19 dropped.",
+  "section": "debug",
+  "devices": {
+   "GameShark": "8008FE34 3F8F + 8008FE36 0802 (US) / 800925EC 497D + 800925EE 0802 (Japan)"
+  },
+  "img": "item_picker.png"
+ },
+ {
+  "code": "801487F8 = 0009 (while paused, US)",
+  "effect": "A debug free camera: the D-pad, L1/L2 and the face buttons move and turn the view",
+  "versions": [
+   "us",
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The race loop has a camera state nothing sets. In it the pause menu is not drawn, Left and Right move the camera sideways, Up and Down up and down, L1 and L2 in and out, and X, Triangle, Square and O turn it. Played in BizHawk on both versions, written once while paused; not run on a GameShark. Picture: the view moved away from the rider.",
+  "section": "debug",
+  "devices": {
+   "GameShark": "801487F8 0009 (US) / 80144734 0009 (Japan)"
+  },
+  "img": "free_camera.png"
+ },
+ {
+  "code": "BREAK.BIN (Japan)",
+  "effect": "A second data file the program lists, for a load address only a development kit has",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "static",
+  "note": "Next to DRACE.BIN, the file list names \\BREAK.BIN with load address 80780000, past the PlayStation's 2 MB. Nothing loads it and it is on neither disc; the US program drops the entry. Read from the program.",
+  "section": "unused"
+ },
+ {
+  "code": "All 16 buttons at once on the title",
+  "effect": "Cut codes: all courses with Highway Star Road, a 99,999,999 GB purse, or all partners",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "static",
+  "note": "The title's code table has three entries that ask for every button pressed together, Up with Down and Left with Right included, which no pad can give. A fourth, Select alone, is the ending; two more only play a sound. Read from the program.",
+  "section": "unused"
+ },
+ {
+  "code": "Mirrored Highway Star Road",
+  "effect": "A finished mirrored Highway Star Road that can't be reached",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "Its course data is on the disc and loads, but the map lists it only with a progress flag nothing sets, or a 999,999 GB ticket bought from a list that already shows it. Its default ghost and bonus-game entries are copies of the normal Highway's. Played in DuckStation on the US version by forcing the course and set at the loading call: it races, flipped left to right. Picture: the normal and the mirrored course at the same frame.",
+  "section": "unused",
+  "img": "mirrored_highway.png"
+ },
+ {
+  "code": "Money 99999 GB",
+  "effect": "Player 1 has 99999 GB to spend",
+  "versions": [
+   "us",
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "Written in BizHawk on both versions; not run on a GameShark. Player 2's money: US 80148768 869F + 8014876A 0001, Japan 801437A0 869F + 801437A2 0001. Picture: the shop on the US and Japan versions.",
+  "section": "cheat",
+  "devices": {
+   "GameShark": "8014873C 869F + 8014873E 0001 (US) / 80143774 869F + 80143776 0001 (Japan)"
+  },
+  "img": "money.png"
+ },
+ {
+  "code": "All courses won",
+  "effect": "Every course on the map is marked won",
+  "versions": [
+   "us",
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "Written in BizHawk on both versions. Not run on a GameShark. Picture: the US map with every course marked TOP.",
+  "section": "cheat",
+  "devices": {
+   "GameShark": "30148733 00FF (US) / 3014376B 00FF (Japan)"
+  },
+  "img": "all_courses.png"
+ },
+ {
+  "code": "All partners",
+  "effect": "All twelve Louies and Tirras can be ridden",
+  "versions": [
+   "us",
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "A new game owns only Green Louie and Tirra. Written in BizHawk on both versions. Not run on a GameShark. Picture: the partner list on a new game, and with every partner, at King Tirra.",
+  "section": "cheat",
+  "devices": {
+   "GameShark": "80148736 0FFF (US) / 8014376E 0FFF (Japan)"
+  },
+  "img": "partners.png"
+ }
+]

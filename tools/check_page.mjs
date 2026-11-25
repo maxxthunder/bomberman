@@ -7,12 +7,27 @@ import assert from 'node:assert/strict';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const src = html.match(/<script id="data">([\s\S]*?)<\/script>/)?.[1];
 assert.ok(src, 'no <script id="data"> in index.html');
-const { SB1, SB2, SB3, SB4, SB5, MEGA, PCE90, PCE93, PCE94, GB1, GB2, GB3, NES1, NES2, POCKET, MAX, BB, PBVB, PBW, CODES, GAMES, defaultVer, logoFor, patchLinks, PATCH_ROM, LOGOS, SLUGS, GLOSS, glossify, chtEntries, chtFile } =
-  new Function(src + '\nreturn { SB1, SB2, SB3, SB4, SB5, MEGA, PCE90, PCE93, PCE94, GB1, GB2, GB3, NES1, NES2, POCKET, MAX, BB, PBVB, PBW, CODES, GAMES, defaultVer, logoFor, patchLinks, PATCH_ROM, LOGOS, SLUGS, GLOSS, glossify, chtEntries, chtFile };')();
+const { SB1, SB2, SB3, SB4, SB5, MEGA, PCE90, PCE93, PCE94, GB1, GB2, GB3, NES1, NES2, POCKET, MAX, BB, PBVB, PBW, CODES, GAMES, defaultVer, logoFor, patchLinks, PATCH_ROM, LOGOS, SLUGS, GLOSS, glossify, chtEntries, chtFile, NOTE_FILES, MERGED } =
+  new Function(src + '\nreturn { SB1, SB2, SB3, SB4, SB5, MEGA, PCE90, PCE93, PCE94, GB1, GB2, GB3, NES1, NES2, POCKET, MAX, BB, PBVB, PBW, CODES, GAMES, defaultVer, logoFor, patchLinks, PATCH_ROM, LOGOS, SLUGS, GLOSS, glossify, chtEntries, chtFile, NOTE_FILES, MERGED };')();
 
 let n = 0;
 const ok = (cond, msg) => { assert.ok(cond, msg); n++; };
 const eq = (a, b, msg) => { assert.deepEqual(a, b, msg); n++; };
+
+// notes files: one per shown game, lined up card for card with docs/<g>_codes.json (a merged game's cards after its
+// host's), and put back on the cards as the page does, so the checks below see the notes
+{ const raw = id => JSON.parse(readFileSync(new URL(`../docs/${id}_codes.json`, import.meta.url), 'utf8'));
+  const guests = h => Object.keys(MERGED).filter(x => MERGED[x] === h);
+  for (const g of GAMES) ok(NOTE_FILES[g.id], `${g.id} has a notes file`);
+  for (const [id, f] of Object.entries(NOTE_FILES)) {
+    let ns = null;   // the file is a script calling noteFile(game, notes), as the page loads it
+    new Function('noteFile', readFileSync(new URL(`../docs/notes/${f}`, import.meta.url), 'utf8'))((g, list) => { eq(g, id, `${f} names its game`); ns = list; });
+    const want = raw(id).concat(...guests(id).map(raw));
+    eq(ns.length, CODES[id].length, `${id}: a note per card`);
+    want.forEach((e, i) => ok(CODES[id][i].code === e.code && ns[i] === (e.note || ''), `${id}: note ${i} belongs to its card`));
+    CODES[id].forEach((e, i) => { if (ns[i]) e.note = ns[i]; });
+  }
+  eq(readdirSync(new URL('../docs/notes/', import.meta.url)).length, Object.keys(NOTE_FILES).length, 'no stale notes files'); }
 
 // SB1
 eq([SB1.decode('7632').world, SB1.decode('7632').stage], [6, 7], 'SB1 7632 is 6-7');
@@ -138,7 +153,7 @@ eq(game('bb').check('4KDMPZGZ').ver, 'jp', 'bb Bomber Boy code');
 eq(game('bb').check('B3H2DJF1KJGK1F3LFH0C').title, 'Bomber Man mode: stage 50', 'bb Atomic Punk Game B');
 eq(game('bb').check('BOHIDJFEKJGKEFOLFHAC').ver, 'jp', 'bb Bomber Boy Game B');
 ok(!game('bb').check('TL77S.3=', 'jp') && !game('bb').check('L62QTG6S'), 'bb rejects');
-eq(GAMES.map(g => g.id), ['sb1', 'sb2', 'sb3', 'sb4', 'sb5', 'pbw', 'bdaman', 'b64', 'hero', 'b642', 'b64j', 'mega', 'ssb', 'ssbf', 'pce90', 'pce93', 'pce94', 'pbcd', 'pb98', 'nes1', 'nes2', 'gb1', 'gb2', 'gb3', 'bb', 'pocket', 'max', 'tourn', 'max2', 'quest', 'pbvb'], 'every built game has a setup');
+eq(GAMES.map(g => g.id), ['sb1', 'sb2', 'sb3', 'sb4', 'sb5', 'pbw', 'bdaman', 'b64', 'hero', 'b642', 'b64j', 'mega', 'ssb', 'ssbf', 'bfr', 'pce90', 'pce93', 'pce94', 'pbcd', 'pb98', 'nes1', 'nes2', 'gb1', 'gb2', 'gb3', 'bb', 'pocket', 'max', 'tourn', 'max2', 'quest', 'pbvb'], 'every built game has a setup');
 
 // A game with no codec: listed, codes only, no generator
 ok(!GAMES.find(g => g.id === 'mega8') && CODES.mega.some(e => e.section === 'demo8'), 'the 8-player demo sits inside Mega Bomberman');

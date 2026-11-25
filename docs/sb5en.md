@@ -84,7 +84,7 @@ separate English codec.
 
 - **Alphabet and grid:** the English grid is `A B C D E F G H J K L M N` / `P Q R T U V W X Y` /
   `1 2 3 4 5 6 7 8 9 0` + **Back** + **Done** (JP もどる / 決定). It still has **no I, O, S or Z**, the
-  layout and cursor are the same, and `tools/sb5en/typecode.lua` (the JP grid) types codes correctly.
+  layout and cursor are the same, and `tools/sb5/typecode.lua` (the JP grid), run through `tools/sb5en/run.sh`, types codes correctly.
 - **Fuzz:** `tools/sb5/fuzz.sh <dir> en` ran the same 815 cases as round 1 (400 random strings, every one-symbol
   change of D24GJN, encoded codes for every body 0-15 × colour 0-7 plus random fields) through the English
   ROM's own decoder: **815 cases, 261 accepted, 554 rejected, 0 mismatches** with `tools/sb5/password.py`,

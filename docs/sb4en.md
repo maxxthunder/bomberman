@@ -53,7 +53,7 @@ byte-identical. The page can reuse `tools/sb4/password.mjs`; there is no separat
   the English password screen, pressed START, and let the game's compare decide (hit at `$C2:A9C9`, miss
   at `$C2:A926`). **50 of 10,000 accepted**, the same 50 codes with the same indices as the Japanese table
   (checked against the table read from the Japanese ROM); 9,950 rejected.
-- **Typed:** `tools/sb4en/pwcheck.lua` typed 7352, 2679, 1574, 7777, 4622, 0520, 0903, 1019, 0107, 1009, 5656,
+- **Typed:** `tools/sb4/pwcheck.lua`, run on this version (`sh tools/sb4en/run.sh tools/sb4/pwcheck.lua`), typed 7352, 2679, 1574, 7777, 4622, 0520, 0903, 1019, 0107, 1009, 5656,
   0164 and 2609 with real button presses. Each set the same RAM as in the Japanese ROM (`$0092`, `$024A`,
   `$1F48`, `$7F:70B7`, `$7F:70BD`, power-ups `05 08 08 01 07 … FF FF FF FF` / `$03D8 = $FF` for 1019 and
   0107). GameFAQs' 2609 is rejected here too; the 5-2 code is 2679.
@@ -169,7 +169,7 @@ addresses above, it reads only RAM, ROM and the usual registers.
 `img/logos/sb4_en.png` (249×118, 26 colours, transparent) is BG1 of the English title screen. It was
 rebuilt from VRAM and CGRAM dumped in Mesen (`vdump` in `tools/sb4en/lib.lua`, then
 `tools/sb4/bgrender.py vram.bin cgram.bin 32768 0 1`), cut above the menu and cropped tight
-(`tools/sb5en/croplogo.py`). Compared with `sb4_jp.png`, every pixel has the same shape. The 2,433 that
+(`tools/sb5/croplogo.py`). Compared with `sb4_jp.png`, every pixel has the same shape. The 2,433 that
 differ in colour are all in the "4" (x 151-220), whose colours cycle, so the art is unchanged.
 
 ## Not verified

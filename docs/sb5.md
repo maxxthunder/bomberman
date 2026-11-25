@@ -1,7 +1,7 @@
 # Super Bomberman 5 (SNES, Japan): passwords and secrets
 
 Everything here comes from the ROM, read with `tools/disasm.py` (HiROM; coverage from Mesen 2 code/data
-logs via `tools/sb5/cdl2entries_hi.py`) and `tools/lin65.py`, and was checked in Mesen 2 headless
+logs via `tools/cdl2entries.py --hirom`) and `tools/lin65.py`, and was checked in Mesen 2 headless
 (`tools/sb5/run.sh`, helpers in `tools/sb5/lib.lua`). Codes were injected into the entry buffers and
 confirmed, and a sample of each kind was also typed with real button presses. Two ROMs:
 
@@ -721,7 +721,7 @@ colon) on unpatched ROMs, and added to `sb5_codes.json` with `section: "cheat"`:
 - `tools/sb5/make_ips.py` → `patches/sb5_debug_rooms.ips` (debug-room passwords 0172/0173/0174, retail).
 - `tools/sb5/gfxsets.py`: graphics-set table walker, CDL check and renderer (`docs/img/sb5/unused/`).
 - `tools/sb5/lib.lua` (helpers, boot paths, savestates at the NMI), `typecode.lua`, `fuzz.sh` +
-  `fuzzcases.py`, `run.sh`, `xref.py` (finds `$7E:xxxx` long accesses), `cdl2entries_hi.py`,
+  `fuzzcases.py`, `run.sh`, `xref.py` (finds `$7E:xxxx` long accesses),
   `logo.lua` + `bgrender.py` + `croplogo.py` (logo rip).
 - `disasm/sb5/` (retail, `entries.txt` from Mesen's CDL plus the handlers) and `disasm/sb5/caravan/`.
 - Logo: `img/logos/sb5_jp.png`, rendered from BG1 of the title screen (VRAM tiles and map at

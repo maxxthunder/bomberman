@@ -59,31 +59,31 @@ it. A GameShark code of type `$80` (cart RAM bank 0) writes it: `8001` + low + h
 
 | Id | Icon | US name | Japanese | Given by | Lv |
 |---|---|---|---|---|---|
-| 0 | ![](img/items/max/draco.png) | Draco | ドラコ | Red / Yami | 3 |
-| 1 | ![](img/items/max/shell.png) | Shell | シェル | Blue / Hikari | 4 |
-| 2 | ![](img/items/max/pommy.png) | Pommy | ポミュ | Blue / Hikari | 3 |
-| 3 | ![](img/items/max/elephan.png) | Elephan | エレファン | Red / Yami | 4 |
-| 4 | ![](img/items/max/seadran.png) | Seadran | シードラン | Blue / Hikari | 8 |
-| 5 | ![](img/items/max/marine_eel.png) | Marine Eel | マリンイール | Red / Yami | 8 |
-| 6 | ![](img/items/max/knuckle_pommy.png) | Knuckle Pommy | ナックルポミュ | Red / Yami | 12 |
-| 7 | ![](img/items/max/panther_fang.png) | Panther Fang | パンサーファング | Blue / Hikari | 12 |
-| 8 | ![](img/items/max/twin_dragon.png) | Twin Dragon | ツインドラゴン | Red / Yami | 16 |
-| 9 | ![](img/items/max/sea_balloon.png) | Sea Balloon | シーバルーン | Blue / Hikari | 16 |
-| 10 | ![](img/items/max/beast_pommy.png) | Beast Pommy | アニマルポミュ | Blue / Hikari | 20 |
-| 11 | ![](img/items/max/big_ox.png) | Big Ox | ビッグオックス | Red / Yami | 20 |
-| 12 | ![](img/items/max/puteladon.png) | Puteladon | プテラドン | Blue / Hikari | 24 |
-| 13 | ![](img/items/max/sharkin.png) | Sharkin | シャークン | Red / Yami | 24 |
-| 14 | ![](img/items/max/hammer_pommy.png) | Hammer Pommy | ハンマーポミュ | Red / Yami | 28 |
-| 15 | ![](img/items/max/unicornos.png) | Unicornos | ユニコルノス | Blue / Hikari | 28 |
-| 16 | ![](img/items/max/iron_dragon.png) | Iron Dragon | アイアンドラゴン | Red / Yami | 32 |
-| 17 | ![](img/items/max/iron_squid.png) | Iron Squid | クラーケン | Blue / Hikari | 32 |
-| 18 | ![](img/items/max/animal_pommy.png) | Animal Pommy | ビーストポミュ | Blue / Hikari | 36 |
-| 19 | ![](img/items/max/mecha_kong.png) | Mecha Kong | メカコング | Red / Yami | 36 |
-| 20-25 | ![](img/items/max/aqua_dragon.png) ![](img/items/max/pommy_dragon.png) ![](img/items/max/thunder_kong.png) ![](img/items/max/thunder_shark.png) ![](img/items/max/rock_snakey.png) ![](img/items/max/fire_force.png) | Aqua Dragon, Pommy Dragon, Thunder Kong, Thunder Shark, Rock Snakey, Fire Force | アクアドラゴン, ポミュドラゴン, サンダーコング, サンダーシャーク, ロックスネーキー, ファイアーフォース | combining two (below) | from the parents |
-| 26 | ![](img/items/max/shardra.png) | Shardra | シャードラ | legendary | 40 |
-| 27 | ![](img/items/max/ox_battra.png) | Ox Battra | オックスバトラー | legendary | 40 |
-| 28 | ![](img/items/max/heat_rock.png) | Heat Rock | ヒートロック | nothing (unused, Known); a combining partner can send it | 50 |
-| 29 | ![](img/items/max/oct_kong.png) | Oct Kong | タッコング | nothing (unused, Known); a combining partner can send it | 50 |
+| 0 | ![Draco](img/items/max/draco.png) | Draco | ドラコ | Red / Yami | 3 |
+| 1 | ![Shell](img/items/max/shell.png) | Shell | シェル | Blue / Hikari | 4 |
+| 2 | ![Pommy](img/items/max/pommy.png) | Pommy | ポミュ | Blue / Hikari | 3 |
+| 3 | ![Elephan](img/items/max/elephan.png) | Elephan | エレファン | Red / Yami | 4 |
+| 4 | ![Seadran](img/items/max/seadran.png) | Seadran | シードラン | Blue / Hikari | 8 |
+| 5 | ![Marine eel](img/items/max/marine_eel.png) | Marine Eel | マリンイール | Red / Yami | 8 |
+| 6 | ![Knuckle pommy](img/items/max/knuckle_pommy.png) | Knuckle Pommy | ナックルポミュ | Red / Yami | 12 |
+| 7 | ![Panther fang](img/items/max/panther_fang.png) | Panther Fang | パンサーファング | Blue / Hikari | 12 |
+| 8 | ![Twin dragon](img/items/max/twin_dragon.png) | Twin Dragon | ツインドラゴン | Red / Yami | 16 |
+| 9 | ![Sea balloon](img/items/max/sea_balloon.png) | Sea Balloon | シーバルーン | Blue / Hikari | 16 |
+| 10 | ![Beast pommy](img/items/max/beast_pommy.png) | Beast Pommy | アニマルポミュ | Blue / Hikari | 20 |
+| 11 | ![Big ox](img/items/max/big_ox.png) | Big Ox | ビッグオックス | Red / Yami | 20 |
+| 12 | ![Puteladon](img/items/max/puteladon.png) | Puteladon | プテラドン | Blue / Hikari | 24 |
+| 13 | ![Sharkin](img/items/max/sharkin.png) | Sharkin | シャークン | Red / Yami | 24 |
+| 14 | ![Hammer pommy](img/items/max/hammer_pommy.png) | Hammer Pommy | ハンマーポミュ | Red / Yami | 28 |
+| 15 | ![Unicornos](img/items/max/unicornos.png) | Unicornos | ユニコルノス | Blue / Hikari | 28 |
+| 16 | ![Iron dragon](img/items/max/iron_dragon.png) | Iron Dragon | アイアンドラゴン | Red / Yami | 32 |
+| 17 | ![Iron squid](img/items/max/iron_squid.png) | Iron Squid | クラーケン | Blue / Hikari | 32 |
+| 18 | ![Animal pommy](img/items/max/animal_pommy.png) | Animal Pommy | ビーストポミュ | Blue / Hikari | 36 |
+| 19 | ![Mecha kong](img/items/max/mecha_kong.png) | Mecha Kong | メカコング | Red / Yami | 36 |
+| 20-25 | ![Aqua dragon](img/items/max/aqua_dragon.png) ![Pommy dragon](img/items/max/pommy_dragon.png) ![Thunder kong](img/items/max/thunder_kong.png) ![Thunder shark](img/items/max/thunder_shark.png) ![Rock snakey](img/items/max/rock_snakey.png) ![Fire force](img/items/max/fire_force.png) | Aqua Dragon, Pommy Dragon, Thunder Kong, Thunder Shark, Rock Snakey, Fire Force | アクアドラゴン, ポミュドラゴン, サンダーコング, サンダーシャーク, ロックスネーキー, ファイアーフォース | combining two (below) | from the parents |
+| 26 | ![Shardra](img/items/max/shardra.png) | Shardra | シャードラ | legendary | 40 |
+| 27 | ![Ox battra](img/items/max/ox_battra.png) | Ox Battra | オックスバトラー | legendary | 40 |
+| 28 | ![Heat rock](img/items/max/heat_rock.png) | Heat Rock | ヒートロック | nothing (unused, Known); a combining partner can send it | 50 |
+| 29 | ![Oct kong](img/items/max/oct_kong.png) | Oct Kong | タッコング | nothing (unused, Known); a combining partner can send it | 50 |
 
 Names are the Charabom Select cards (all 30 owned, every card shown in Mesen in all five versions:
 `tools/max/cards.lua`); "given by" is GameFAQs' stage list for 1-19, the game's text for the rest. The icons are the
@@ -108,7 +108,7 @@ What starts the receiver is map tile `$5A`, a pink diamond floor panel. A scan o
 eight, one each, all stages both sides have: 1-14, 2-12, 3-01, 3-09, 4-11, 4-15, 5-01 and 5-09. Standing on it asks
 "Start remote control input?" and then "Turn the remote control to the Game Boy and Press any button!". Shown in
 3-01, reached by a warp write and with the player placed beside the panel. Whether another console's infrared
-would also be read was not tested. ![](img/max/ir_panel.png) ![](img/max/ir_waiting.png)
+would also be read was not tested. ![Ir panel](img/max/ir_panel.png) ![Ir waiting](img/max/ir_waiting.png)
 ![The By Chance Game, and Shardra rescued in Blue](img/max/legendary_shardra.png)
 ![Ox Battra rescued in Red, and in the roster](img/max/legendary_ox_battra.png)
 
@@ -274,7 +274,7 @@ Every joypad test, the mode table and the debug text in bank `$0A` are the same 
 ## ★ The infrared panel and a TV remote
 
 The panel's receiver accepts a TV remote: the decoded command picks the minigame, and commands 8, 64 and 92 start the
-By Chance Game. Played on Blue in BizHawk with a remote-control input. ![](img/max/ir_tv_remote.png)
+By Chance Game. Played on Blue in BizHawk with a remote-control input. ![A TV remote at the infrared panel: the panel's game starting from command 8](img/max/ir_tv_remote.png)
 
 ## Open
 
@@ -299,7 +299,7 @@ A whole fight from a real save, on Hikari with no cheat: Battle Game offers Batt
 takes a save file, Battle opens the Charabom card, then three of six tactics are picked, then the OK? screen, where
 the code was typed. Pommy Lv 3 met Shell Lv 4: a VS screen with both sides' tactics, rounds with named attacks and
 damage lines, "Pommy wins!" and a win screen. Only A was pressed during the fight, and the roster entry was the same
-afterwards. ![](img/max/battle_won_2.png) ![](img/max/battle_won.png)
+afterwards. ![Battle won 2](img/max/battle_won_2.png) ![Battle won](img/max/battle_won.png)
 
 ★ **Combine.** Pick a Charabom, confirm, and the infrared screen waits for the partner (`$C2B0`); the computer code
 exists only on Battle's confirm screen, so one cart cannot combine. Ten ids can take part (`$08:5A22`): 0, 2, 5, 7, 8,

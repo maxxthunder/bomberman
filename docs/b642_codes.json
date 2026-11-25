@@ -64,6 +64,30 @@
   "img": "title_each.png"
  },
  {
+  "code": "Finish the story: the two endings",
+  "effect": "Zoniha's and Bulzeeb's worlds finished and the last fight won give the good ending; otherwise the normal one",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The ending checks event flags 85 (Zoniha's world done), 86 (Bulzeeb's) and FE (set when the fight with Mihaele ends with her hit points left, cleared when it is won). All three right: the knights return and the good ending's staff roll, with clips, sets the unlock bit 01. Otherwise Lilith is sent away and the normal roll sets bit 04. Shown by writing the flags and warping to the ending; the fight itself and whether worlds can be skipped were not played. Picture: the normal ending, and the good one.",
+  "section": "Secrets",
+  "img": "endings.png"
+ },
+ {
+  "code": "Merchant Ship Frontier: Ending 1 and Ending 2",
+  "effect": "Each ending's staff roll, for 10G, once you have seen that ending",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The etc tab stocks Ending 1 after the normal ending (flag AB) and Ending 2 after the good one (flag FF). Buying one plays that staff roll again and takes 10G; nothing else changes. Played with the controller on the US ROM with the money and flags written. Picture: both in the shop.",
+  "section": "Secrets",
+  "img": "shop_endings.png"
+ },
+ {
   "code": "Merchant Ship Frontier: Battle Map A, B, C and D",
   "effect": "Four more Battle stages, 200G each: Abandoned Mine, Desert Shrine, Crystal Palace and Rope Bridge",
   "versions": [

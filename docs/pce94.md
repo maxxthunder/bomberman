@@ -10,7 +10,7 @@ Marks: ★ **New** (in none of them), **Fixed** (prior art is wrong or misfiled)
 
 | Retail | Demo ("Special Version") |
 |---|---|
-| ![](img/logos/pce94_jp.png) | ![](img/logos/pce94_demo.png) |
+| ![Bomberman '94 logo (Japan)](img/logos/pce94_jp.png) | ![Bomberman '94 logo (demo)](img/logos/pce94_demo.png) |
 
 | Dump | MD5 | |
 |---|---|---|
@@ -84,13 +84,13 @@ Code (bank `$0D`, run at `$A000`): `$1B20E` (entry screen), `$1B3FB` (digits to 
 - **Typed with the pad** (`codes.lua`): the 25 GameFAQs codes and 9 others (out-of-order, boss variants, aliases)
   were typed on the PASSWORD screen and the area started; `$20B2`/`$20B3`/`$20B5` and the stage the hub started
   (`$20B4`) were what the codec predicts. `1234` and `0000` are refused (the rabbit's X card):
-  ![](img/pce94/password_reject.png)
+  ![Typed with the pad (codes.lua): the 25 GameFAQs codes and 9 others (out-of-order, boss variants, aliases) were typed on the PASSWORD screen…](img/pce94/password_reject.png)
   `5120` starts area 1 stage 3, `0881` (area 2, stages 1, 3, 4 cleared) starts stage 2, `3351` opens the area 2
   boss, `0515` is the final area:
-  ![](img/pce94/stage_5120.png) ![](img/pce94/skip_0881.png) ![](img/pce94/boss_3351.png) ![](img/pce94/final_0515.png)
+  ![Stage 5120](img/pce94/stage_5120.png) ![Skip 0881](img/pce94/skip_0881.png) ![Boss 3351](img/pce94/boss_3351.png) ![Final 0515](img/pce94/final_0515.png)
 - **The encoder** (`gameover.lua`): 15 codes entered, lives set to 0, death. The GAME OVER screen gave back the
   entered code for all 13 non-alias ones (in order, out of order and every kind of boss code), and the game's own
-  form for the aliases: `4128` → `2200`, `0059` → `8031`. ![](img/pce94/gameover_5120.png)
+  form for the aliases: `4128` → `2200`, `0059` → `8031`. ![The GAME OVER screen gave back the entered code for all 13 non-alias ones (in order, out of order and every kind of boss code), and the…](img/pce94/gameover_5120.png)
 - `node tools/pce94/password.test.mjs` and `python tools/pce94/password.py` (self-check) both pass.
 
 ### The codes the game shows
@@ -158,13 +158,13 @@ every frame by the menu handler `$19DF3`) records each new held combination in `
 `$1ACCA` = `20 80 C0 40 60 62 FF`; a wrong combination clears the list, and so does holding nothing new for 128
 frames. On a match `$19E97` calls `$DF54`, which far-calls bank `$12` at `$9D89`: the Sound Room. The known wording
 (press Right, hold Left, hold Down, release Left, hold Right, press II) is the same sequence. Verified with
-`soundtest.lua`: ![](img/pce94/sound_room.png)
+`soundtest.lua`: ![Sound Room (WELCOME TO SOUND ROOM): music and sound effect player](img/pce94/sound_room.png)
 
 ### Debug Version menu (Known; ★ answer to an open question)
 
 The known patch (`$3F5B`: `89 85 67 A9 9D` → `29 85 67 A9 98`) changes the far-call target in `$DF54` from
 `$12:$9D89` to `$12:$9829`, so the Sound Room code opens **BOMBERMAN94 DEBUG VERSION** (STAGE SELECT, BOSS
-BATTLE, IMPRESSIVE ENDING, SOUND MODE). Verified (`soundtest.lua DEBUG=1`): ![](img/pce94/debug_menu.png)
+BATTLE, IMPRESSIVE ENDING, SOUND MODE). Verified (`soundtest.lua DEBUG=1`): ![BOMBERMAN94 DEBUG VERSION menu: STAGE SELECT, BOSS BATTLE, IMPRESSIVE ENDING, SOUND MODE](img/pce94/debug_menu.png)
 
 ★ **There is no button combination for it.** `$DF54` is the only far call into bank `$12`, with `$9D89`
 hard-coded; nothing in the 1 MB loads `$29`/`$98` into the far-call pointer, jumps to `$9829` or stores it in a
@@ -192,17 +192,17 @@ two small stubs in free `$FF` space of bank `$01` (`$DF66`, `$DF82`), points `$D
 and `$D89C` at them, and then plays: pausing area 1 shows the menu in the pause bar, I turns INV_MODE on, Right
 opens the enemy editor, Up changes the slot, Left goes back. The stage keeps only the HUD digits in its font area,
 so for the screenshots `FONT=1` copies the ASCII tiles from the title screen (`fontdump.lua`).
-![](img/pce94/debug_pause_inv_on.png) ![](img/pce94/debug_pause_enemy.png)
+![Debug pause menu INV_MODE ON/OFF, MAP_CLEAR, ENEMY nn / N / X / Y editor](img/pce94/debug_pause_inv_on.png) ![Debug pause enemy](img/pce94/debug_pause_enemy.png)
 
 - **INV_MODE works**: with `$3709` bit 1 set, standing on a bomb leaves lives at 3; with it clear the same test
   takes a life (`inv.lua`, INV=2 vs INV=0).
-- **MAP_CLEAR works**: the stage's central machine opens at once: ![](img/pce94/debug_pause_map_clear.png)
+- **MAP_CLEAR works**: the stage's central machine opens at once: ![MAP_CLEAR works: the stage's central machine opens at once](img/pce94/debug_pause_map_clear.png)
 - The menu shows only one text row at a time (the pause bar is one row tall); N/X/Y are on the row below.
 
 ### Other features (★ New)
 
 - **Battle: 2-5 players** (5 with a multitap), normal or tag, 9 characters:
-  ![](img/pce94/battle_5players.png)
+  ![Battle: 2-5 players (5 with a multitap), normal or tag, 9 characters](img/pce94/battle_5players.png)
 
 ## Unused content
 
@@ -224,15 +224,15 @@ The demo ("Bomberman '94 Special Version" in the prior art; キャラバン用 �
   asks the System Card for its version (`$E05A`, `$4011`) and with a card older than 3.0 shows a warning screen
   instead (data sectors 34-57, loaded to VRAM; read on no other path). It runs on the US Super System Card 3.0
   in Mesen. Forced with `X = 0` at `$4014` (`demo.lua OLD=1`):
-  ![](img/pce94/demo_supercd_warning.png)
+  !["Super CD-ROM2 system required" screen (yellow, Bomberman cast)](img/pce94/demo_supercd_warning.png)
 - **Known:** the Caution screens and the different title. ★ The title's Japanese variant is chosen by one read of
   the System Card pad byte `$2228` bit 7 at `$5640`, right after the program is loaded, so Left must be held
   through the loading after pressing Run, not during the BIOS screen itself. Its text is not a translation of
   SPECIAL VERSION: it reads キャラバン用 限定非売品 ("for the Caravan, limited, not for sale"), and the press-Run line
-  is RUNボタンを押して下さい。 ![](img/pce94/demo_title.png) ![](img/pce94/demo_title_jp.png)
+  is RUNボタンを押して下さい。 ![Title screen (demo)](img/pce94/demo_title.png) ![Japanese title texts: RUNボタンを押して下さい。 and キャラバン用 限定非売品 ("for the Caravan, limited, not for sale") instead of PUSH RUN BUTTON / SPECIAL…](img/pce94/demo_title_jp.png)
 - The logo is drawn differently (sprites, palettes 0 and 2; the '94 cycles its colours), so there are two logos.
 - **Known:** no character select, Arrow Arena only (seen here: the menu goes from player count to number of
-  games to the match): ![](img/pce94/demo_battle_arrow.png)
+  games to the match): ![Battle arrow (demo)](img/pce94/demo_battle_arrow.png)
 - ★ The battle game is the HuCard engine: data sectors 98-225 are a 256 KB, 32-bank image of it (bank 0 has the
   same pad reader as retail `$E369`, with the pad bytes at `$26`-`$2F` instead of `$28`-`$31`), loaded after
   sectors 26-33, 58-85 and 86-97. Sectors 130-132 and 138-139 are byte-identical to retail ROM `$3E000`-`$3F7FF`
@@ -248,7 +248,7 @@ The SCSI log of every run (normal boot, Left held, old-card path, battles) shows
 - **Sectors 19-25**: graphics tiles (sector 18 is empty). 93 of their 253 non-blank tiles also occur in the
   warning screen's VRAM data (sectors 37-45), the rest do not: an earlier cut of that Bomberman-cast picture, left
   on the disc. Rendered as raw 4bpp tiles, 16 per row, grey levels (no palette is known for them;
-  `rawtiles.py`): ![](img/pce94/demo_unused_sectors19-25.png)
+  `rawtiles.py`): ![Rendered as raw 4bpp tiles, 16 per row, grey levels (no palette is known for them; rawtiles.py)](img/pce94/demo_unused_sectors19-25.png)
 - **Sectors 226-310**: 228-309 are byte-identical to 122-203 (part of the engine image), 226-227 are code
   fragments that match 120 and 77 at other offsets, 310 is empty: a stale copy left from an earlier layout.
 - The IPL header names the disc `Bomber Man 94 CDKim`.
@@ -296,6 +296,7 @@ pointers `$E501` / `$E528` store, which a static trace cannot follow), so the or
 | `00:E3B2` | soft reset: Select newly pressed while Run is held | not covered (never pressed) |
 | `0C:93EC` (507 bytes) | the between-stages hall scene: after a stage that isn't the area's last, the stage clear (`08:84D3` sets the stage bit in `$20B5`) launches `0C:8FAB` → `93BD`; with stages left, `93E7` branches to `93EC`, the sparkle beam seals one segment of the hatch (`93F8`), `957F` marks the clear as shown and the next stage starts (`8FCA`). After a boss, `0C:9755` resumes the same sequence at `93F8` (`985B`); with every stage cleared, `958F` clears `$20B5` and `0C:9591` (the only place `$20B3` is advanced) opens the next area on the map. Seen in Mesen after 1-1 and after the area 1 boss. ![The hatch sealed after 1-1](img/pce94/hatch_seal_after_1-1.png) | reachable in normal play: random play never cleared a stage |
 | `08:8B40`-`8DCF` (1 KB), `0A:9A9D`, `0A:9B71`; `09:BBAE`, `12:8494`, `10:843B` | boss phases: forced in Mesen, `09:BBAE` brings the final boss's red mecha head, `12:8494` is the rock golem's timed collapse and rebuild, `10:843B` the crab boss spawning objects on nearby floor | reachable, not covered by random play |
+| `0B:AF1A`, `0B:AFB1` (sets `$20C9`) | the clock item (type `0A`): picked up, it stops every enemy for 600 frames (10 s), then `0B:AFC1` clears `$20C9`. Only the stage set-up places it, from the per-room table at `$1B:8D72` (`$36D72`): one under a soft block in 2-3 room 2, 4-4 room 2 and 5-4 room 3; a dying bomber never drops it. Picked up twice in Mesen in 2-3 room 2, the room forced at `01:CBB4`. ![The clock item in 2-3 room 2](img/pce94/clock_item_2-3.png) | reachable in normal play: random play never reached those rooms |
 | `13:B160`, `12:9EBE`, `12:9EC4` (Sound Room) | `13:B012` (from `12:9DC1`) sets up the Sound Room's cast every time it opens; the parts never covered are `13:B160` (the cast animates while a tune plays: sound-driver query `$91` ≠ 0), `12:9EBE` (the M: entries, ID = cursor + 2, so `$6A`-`$89`; Up from E-00 wraps to M-1F) and `12:9EC4` (II stops the sound). All three ran in Mesen by playing M-1F and pressing II | reachable in normal use: random play never played a tune or pressed II |
 
 ### Input codes
@@ -358,7 +359,7 @@ the game's own cell tables and the VRAM and palette dumped when a map of the sam
 | 49 | loaded with `$B2` = 7 (battle setup / boss room) | yes |
 | 50-58 | the nine battle stages | 50 and 58 loaded; the other seven have their own tile sets and are drawn as cell values |
 
-![](img/pce94/maps/map00.png) ![](img/pce94/maps/map01.png) ![](img/pce94/maps/map43.png)
+![Map00](img/pce94/maps/map00.png) ![Map01](img/pce94/maps/map01.png) ![Map43](img/pce94/maps/map43.png)
 
 ★ **The demo CD's maps.** The demo's engine image (data sectors 98-225) has its own map table (data sector 104,
 offset `$13B` in the sector; 8 maps, bank `$07` of the image) with the maps packed in sector 126. Only Arrow Arena
@@ -376,7 +377,7 @@ Each was added with `emu.addCheat(emu.cheatType.pceRaw, ...)` and checked:
 | Code (Mesen) | F8 / ROM address | Effect | Check |
 |---|---|---|---|
 | `1F1709:02` | F8:1709 (`$3709`) | invincible (INV_MODE) | stood on its own bomb in area 1: lives stayed 3 (2 with `1F1709:00`) |
-| `003F5B:29` + `003F5F:98` | ROM `$3F5B`, `$3F5F` | the Sound Room code opens the BOMBERMAN94 DEBUG VERSION menu (stage select, boss room, ending, sound) | menu shown ![](img/pce94/debug_menu_romcheat.png) |
+| `003F5B:29` + `003F5F:98` | ROM `$3F5B`, `$3F5F` | the Sound Room code opens the BOMBERMAN94 DEBUG VERSION menu (stage select, boss room, ending, sound) | menu shown ![The Sound Room code opens the BOMBERMAN94 DEBUG VERSION menu (stage select, boss room, impressive ending, sound mode)](img/pce94/debug_menu_romcheat.png) |
 | title: Right, Left, Left+Down, Down, Down+Right, Down+Right+II | | Sound Room | Known (above) |
 
 Patches (IPS, built and checked against the ROM by `tools/pce94/mkpatch.py`):
@@ -385,7 +386,7 @@ Patches (IPS, built and checked against the ROM by `tools/pce94/mkpatch.py`):
   debug menu.
 - `patches/pce94_debug_pause.ips`: the `debugpause.lua` stubs (`$3F66`, `$3F82`) and hooks (`$3891`, `$389C`).
   Verified on the patched file: pausing area 1 installs hook `$DF66`, I turns INV_MODE on (`$3709` = 2):
-  ![](img/pce94/debug_pause_ips.png) (the stage keeps no letters in its font, as above)
+  ![Restored debug pause menu: INV_MODE, MAP_CLEAR, enemy editor](img/pce94/debug_pause_ips.png) (the stage keeps no letters in its font, as above)
 
 ## Unused sounds
 

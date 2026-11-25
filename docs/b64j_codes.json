@@ -108,6 +108,42 @@
   "img": "medal_prize_10.png"
  },
  {
+  "code": "Bomberman Park: walk onto the bridge with 12 medals",
+  "effect": "The first gate's keeper steps aside",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The gate reacts only when Bomberman walks in from the west, off the bridge, not when its keeper is spoken to. With 11 medals he says 12 are needed and pushes Bomberman back; with 12 he steps aside and sets Park flag 1. Walked with the controller, the position and medal count written. Picture: 11 medals, and 12.",
+  "section": "Secrets",
+  "img": "gate_12.png"
+ },
+ {
+  "code": "Bomberman Park: 30 medals, then talk to the director",
+  "effect": "Every Park unlock at once, then the staff roll",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The keeper of the director's door refuses at 29 medals and lets Bomberman in at 30. Talking to the director plays his speech, which gives everything hidden as a present: the save word goes from 337F3FFF to FF7FFFFF (all six Park bits) and the staff roll starts. Walked and talked with the controller, the medal count written. Picture: the door at 30, and the speech.",
+  "section": "Secrets",
+  "img": "director.png"
+ },
+ {
+  "code": "Bomberman Park: play an attraction ten times",
+  "effect": "Its attendant offers the attraction's medal",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "After the tenth play in the Park (a game over counts) the attendant says you have played a lot and gives the medal. Played on えらんでドカン！ with its play count written to 9. Picture: the medal given.",
+  "section": "Secrets",
+  "img": "attraction_medal.png"
+ },
+ {
   "code": "81240474 0001",
   "effect": "Everything is open, as after the Park code",
   "versions": [

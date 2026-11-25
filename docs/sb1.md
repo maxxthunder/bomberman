@@ -1,7 +1,7 @@
 # Super Bomberman (SNES): passwords and secrets
 
 Everything here comes from disassembling the ROMs (`tools/disasm.py`, coverage grown from Mesen 2 code/data
-logs via `tools/sb1/cdl2entries_hi.py`, the HiROM version of `tools/cdl2entries.py`) and checking the results in
+logs via `tools/cdl2entries.py --hirom`) and checking the results in
 Mesen 2. Addresses are US retail unless a version is named. Prior art: the GameFAQs codes page and a published
 article in `res/`. Marks: ★ **New** (in neither), **Fixed** (prior art is wrong), **Known** (prior art has it;
 any detail added here is noted).
@@ -52,7 +52,7 @@ Code: `$C5:71F3` (entry screen input), `$C5:72B0` (decode), `$C5:7FB9` (encode).
   the one the game shows you is random. 48 stages × 4 = **192 valid codes** out of 4,096.
 - ★ **New:** after a game over on a boss stage, `$C5:6F23` steps the stage back to x-7 before encoding, so the
   CONTINUE screen never shows an x-8 code. Verified: game over at 5-8 (`7272`) showed `2234`, a 5-7 code, with
-  `$0D17` = `$57`. ![](img/sb1/continue_5-8_gives_5-7.png)
+  `$0D17` = `$57`. ![Verified: game over at 5-8 (7272) showed 2234, a 5-7 code, with $0D17 = $57](img/sb1/continue_5-8_gives_5-7.png)
 
 ### Entering a password
 
@@ -60,7 +60,7 @@ Checked in Mesen with real button presses (`tools/sb1/password_entry.lua`, `tool
 
 - **Start value:** the screen opens on the last code the game showed you (`$0C7F-$0C82`, written by the encoder).
   After power-on that is **0 0 0 0**. After a game over at 2-1 the CONTINUE screen showed `7053` and, after NO, the
-  password screen opened on **7 0 5 3**. ★ New ![](img/sb1/password_reopens_last_code.png)
+  password screen opened on **7 0 5 3**. ★ New ![Password reopens last code](img/sb1/password_reopens_last_code.png)
 - **Cursor:** always starts on the first digit. **A** moves one digit right; there is no way back (Left, Right, B, Y
   do nothing).
 - **Digits:** Up adds 1, Down subtracts 1, and both wrap: Down on 0 gives 7, Up on 7 gives 0 (`AND #$07` at `$C5:7266`).
@@ -136,7 +136,7 @@ with real button presses** in Mesen from the password screen, and `$00A4` read b
 | Level passwords 1-1 to 6-8 (43 codes) | as listed | every one decodes to the stage it is listed for | Known |
 | Boss passwords 1-8 to 6-8 (6 codes) | as listed | all correct | Known |
 | Total! magazine: 2-1 `6052`, 3-1 `5453`, 4-1 `6154`, 5-1 `5252`, 6-1 `6655` | as listed | all correct (the note "the other passwords don't seem to be correct" is wrong: both lists work) | Known |
-| Total! magazine: Level 7-1 | `7632` | **there is no world 7**; the game starts **6-7** ![](img/sb1/7632_is_6-7.png) | **Fixed**: it's a 6-7 code |
+| Total! magazine: Level 7-1 | `7632` | **there is no world 7**; the game starts **6-7** ![Total! magazine: Level 7-1](img/sb1/7632_is_6-7.png) | **Fixed**: it's a 6-7 code |
 
 ★ **New:** the other 140 codes in the table above (GameFAQs gives one per stage; each stage has four).
 
@@ -168,7 +168,7 @@ different sprite set for the player (`$C4:18B0` loads `$C3:26F4` instead of `$C3
 Normal Game until power-off (cleared only at boot, `$C4:0211`). Typed in Mesen, then a Normal Game:
 normal start on the left, after 5656 on the right.
 
-![](img/sb1/small_bomberman_compare.png)
+![Small bomberman compare](img/sb1/small_bomberman_compare.png)
 
 ### Sound test: controller 5, R on the title (Known)
 
@@ -182,7 +182,7 @@ the multitap, US stays on the title (`$0CE0` = 0, pads 4 and 5 not read). The ca
 takes its numbers from the end, so the call is `emu.setInput(input, 0, port, subport)`; `setInput(input, 1, 3)` lands on
 port 3, which doesn't exist. US/EU read pads 4-5 only when the multitap check `$C4:00D7` found one (`$0CE0` = `$40`).
 
-![](img/sb1/sound_test_pad5_real.png)
+![US/EU read pads 4-5 only when the multitap check $C4:00D7 found one ($0CE0 = $40)](img/sb1/sound_test_pad5_real.png)
 
 ### Prologue: X in rhythm for 9 lives (Known, timing ★ New)
 
@@ -199,7 +199,7 @@ the international versions the trick needs a cheat to reach the scene (the known
 Verified: JP, untouched title, X every 8 frames: the prologue started at frame 1544 and `$0C8F` was set at
 frame 1978. US, NORMAL GAME redirected to `$33`: 60 presses → 9 lives in 1-1; 40 presses → `$0C96` = 39, 5 lives.
 
-![](img/sb1/prologue_x_9lives.png)
+![US, NORMAL GAME redirected to $33: 60 presses → 9 lives in 1-1; 40 presses → $0C96 = 39, 5 lives](img/sb1/prologue_x_9lives.png)
 
 ### Starting with controller 2 (★ New, minor)
 
@@ -232,7 +232,7 @@ printed by `make_debug_ips.py` and stored in `sb1_codes.json`.
 
 **Use:** in a stage, Select opens the menu for the player who pressed it ("P:" is that player's number, `$40`; only player 1 tested), the game freezes,
 Up/Down pick a line, Left/Right change it, Select closes it and applies the values. Checked in all four versions
-(open, move, change, close; NO DEATH on/off). ![](img/sb1/debug_menu.png)
+(open, move, change, close; NO DEATH on/off). ![Opens the P:/STAGE NO./NO DEATH/... menu for the player who pressed Select; Up/Down move, Left/Right change, Select closes and applies](img/sb1/debug_menu.png)
 
 | # | Line | Value | What it does (Mesen, US; `tools/sb1/debug_menu_*.lua` on the patched ROM) | Status |
 |---|---|---|---|---|
@@ -244,20 +244,20 @@ Up/Down pick a line, Left/Right change it, Select closes it and applies the valu
 | 7 | WALL PASS | `+$39` bit 6 | Walks through soft blocks (ORed in: turning it OFF later does not clear it) | ★ New (played) |
 | 8 | BOMB PASS | `+$39` bit 5 | Walks back onto a bomb (same OR caveat) | ★ New (played) |
 | 9 | FIRE PASS | `+$36` | Not a power-up: it is the invincibility timer. Shown ON while the start/respawn flashing lasts; ON writes `$0160` frames (5.9 s). Own bomb with it on: survived, timer ran out normally | ★ New |
-| 10 | FIRE FULL | `+$31` bit 7 | Maximum blast: a fire-3 bomb burned across the whole row ![](img/sb1/debug_fire_full.png) | ★ New |
+| 10 | FIRE FULL | `+$31` bit 7 | Maximum blast: a fire-3 bomb burned across the whole row ![Maximum blast (player +$31 bit 7)](img/sb1/debug_fire_full.png) | ★ New |
 | 11 | BREAK THR. | `+$38` | Red bombs whose blast passes through soft blocks, burning every one in range (stop mask `$02E0` → `$00A0`, `$C4:45A2`); item 11 (`$C6:0F37`) sets the same bit | ★ New (played) |
 | 12 | POWER | `+$39` bit 0 | The kick: walk into a bomb and it slides until something stops it (`$C4:22B0`) | Known (played) |
 | 13 | KICK | `+$39` bit 1 | The punch: Y throws a bomb 3 cells (`$C4:1D0B`, Y or L) | Known (played) |
 | 14 | SKULL | `$C6:113D` | Gives a random skull disease (`+$13A`/`+$13C` = `$23F5`...), the same routine the skull item calls (`$C6:0FC5`) | ★ New |
 | 15 | TIME CHECK | `$00B3` | Nothing reads it in any version: no effect | ★ New |
-| 16 | VS CHECK | `$00B4` | The path search `$C6:39C0` of the blue enemy in 1-5 and 6-5 (the only stages that run it) sets bit `$0200` of every map cell it visits (`$C6:3A40`), which draws them black; the clear routine `$C4:0B9F` is uncalled too, so the marks pile up. Already known as "a debugging tool for Pakupa" ![](img/sb1/debug_vs_check.png) | Known; effect ★ New |
+| 16 | VS CHECK | `$00B4` | The path search `$C6:39C0` of the blue enemy in 1-5 and 6-5 (the only stages that run it) sets bit `$0200` of every map cell it visits (`$C6:3A40`), which draws them black; the clear routine `$C4:0B9F` is uncalled too, so the marks pile up. Already known as "a debugging tool for Pakupa" ![Blacks out every map cell the blue enemy's path search visits (1-5, 6-5); marks are never cleared](img/sb1/debug_vs_check.png) | Known; effect ★ New |
 | 17 | BGM NO. | `$00B5`, 00-41 | A plays track n (`$C3:002C`, Y = n via `$C6:0996`); verified Y = 3 for 03 | ★ New |
 | 18 | SE NO. | `$00B6`, 00-39 | A plays sound n (`$C3:0042`, via `$C6:096A`) | ★ New |
 
 REMOCON, WALL/BOMB PASS, BREAK THR., POWER and KICK were played on 1-1 (bits written as the menu's close routine
 writes them, real pad input; A drops a bomb, B sets off remote bombs). The item pickups make bomb pass and kick
 exclusive (`$C6:0E74` sets bit 5 and clears bit 0, `$C6:0F5E` the reverse); the menu ORs them, so both can be on.
-BREAK THR. off (left) and on (right), fire 3 into two soft blocks: ![](img/sb1/debug_break_thr.png)
+BREAK THR. off (left) and on (right), fire 3 into two soft blocks: ![BREAK THR. off (left) and on (right), fire 3 into two soft blocks](img/sb1/debug_break_thr.png)
 
 ## Secret items
 
@@ -341,14 +341,14 @@ at the same frame counts; EU runs at 50 Hz, so its shots fall at other moments):
 
 | Screen | Difference | Status |
 |---|---|---|
-| Title | JP: no ™ and only "©1993 HUDSON SOFT" (US/EU/beta: "TM & ©1993 HUDSON SOFT / Licensed by Nintendo"), other logo colours. Beta = US ![](img/sb1/region_title_us_eu_jp_beta.png) | Known |
+| Title | JP: no ™ and only "©1993 HUDSON SOFT" (US/EU/beta: "TM & ©1993 HUDSON SOFT / Licensed by Nintendo"), other logo colours. Beta = US ![Region title screen beta (US) (Europe) (Japan)](img/sb1/region_title_us_eu_jp_beta.png) | Known |
 | Prologue (`$33`) | Same scene in all four when reached; only JP's attract loop plays it | Known |
-| Normal Game, world 3 | JP Moguchan brown/red with a mouth, US/EU/beta green/purple (US left, JP right) ![](img/sb1/region_3-1_moguchan_us_jp.png) | Known |
+| Normal Game, world 3 | JP Moguchan brown/red with a mouth, US/EU/beta green/purple (US left, JP right) ![Normal Game, world 3](img/sb1/region_3-1_moguchan_us_jp.png) | Known |
 | Normal Game 1-1, 2-1, 6-1, 6-8, map, continue, password | no difference seen (apart from random codes and timing) | ★ New (checked) |
 | Battle setup, battle stages 1 and 8 | no difference seen | ★ New (checked) |
-| Battle victory | JP Bomberman yellow with red hands; US/EU/beta white ![](img/sb1/region_victory_us_eu_jp_beta.png) | Known |
+| Battle victory | JP Bomberman yellow with red hands; US/EU/beta white ![Battle victory](img/sb1/region_victory_us_eu_jp_beta.png) | Known |
 | Battle draw | not reached this way (the scene needs a finished battle) | not re-checked (Known) |
-| Ending credits | JP's heading reads **"game planner"**; US, EU and beta read "game planners" ![](img/sb1/region_credits_us_eu_jp_beta.png) | ★ New |
+| Ending credits | JP's heading reads **"game planner"**; US, EU and beta read "game planners" ![Ending credits](img/sb1/region_credits_us_eu_jp_beta.png) | ★ New |
 | Sound test | same | ★ New (checked) |
 | Text | Apart from the credits heading, no other text difference found: the only ASCII differences are the multitap library strings, and the debug text is identical | ★ New |
 | Timers | Only the battle timer constant differs (EU) | Known |
@@ -396,7 +396,7 @@ then the non-empty runs of the graphics banks `$C0-$C2` that were never read.
 
 | Address (all four dumps) | What | Status |
 |---|---|---|
-| `$C1:0E40-$C1:17BF` (74 tiles, 4bpp) | Right after the world-4 enemy sheet `$C1:0800-$C1:0E3F` (read by DMA in 4-1, 4-3, 4-6 and a demo); the DMA stops at `$C1:0E3F`. Small round faces with eyes and teeth (4 + 6 frames), a ring that shrinks to a dot over 7 frames and a larger ring. Never read in the sweep; identical in US, EU, JP and beta. Red boxes = never read; the right half uses 4-1's sprite palette 0, which may not be the intended one ![](img/sb1/unused/C10E40_unread_sprite_tiles_new.png) | ★ New (could be the known unnamed "strange graphic") |
+| `$C1:0E40-$C1:17BF` (74 tiles, 4bpp) | Right after the world-4 enemy sheet `$C1:0800-$C1:0E3F` (read by DMA in 4-1, 4-3, 4-6 and a demo); the DMA stops at `$C1:0E3F`. Small round faces with eyes and teeth (4 + 6 frames), a ring that shrinks to a dot over 7 frames and a larger ring. Never read in the sweep; identical in US, EU, JP and beta. Red boxes = never read; the right half uses 4-1's sprite palette 0, which may not be the intended one ![C10E40 unread sprite tiles new](img/sb1/unused/C10E40_unread_sprite_tiles_new.png) | ★ New (could be the known unnamed "strange graphic") |
 | `$C1:A1DA`, `$C1:AEA1`, `$C1:C193`, 32-192-byte pieces in `$C2:0100-$C2:2400`, `$C2:8E57` | never read, but they don't decode as 4bpp tiles (compressed or other data) | not graphics as far as checked |
 
 Not covered: palettes. The CPU copies palettes in blocks, so an unused colour set inside a used block counts as read,
@@ -488,7 +488,7 @@ branches on, but that no instruction writes, or only never-run code writes. With
 |---|---|---|---|
 | `$00B4` | `$C6:3A40` | VS CHECK: written only by the debug menu | Known (above) |
 | player +`$2E` (`$0D6E`) | (nothing) | NO DEATH: written by the debug menu, read by nothing | Known (above) |
-| `$0304` | `$C6:22E7` | a frame-skip mask for the palette fader: fade speed classes 6-14 skip a step whenever `$0304 AND $C6:2426[class]` ≠ 0. Written once, by the RAM clear at boot (`$C4:0211`), so class 6 (every stage and title fade-in) and class 7 run at full speed. Counted up each frame, the 1-1 fade-in takes 64 frames instead of 33; set to `$FF` the stage fade-ins never run and the game is played on a black field ![](img/sb1/fade_mask_black.png) | ★ New |
+| `$0304` | `$C6:22E7` | a frame-skip mask for the palette fader: fade speed classes 6-14 skip a step whenever `$0304 AND $C6:2426[class]` ≠ 0. Written once, by the RAM clear at boot (`$C4:0211`), so class 6 (every stage and title fade-in) and class 7 run at full speed. Counted up each frame, the 1-1 fade-in takes 64 frames instead of 33; set to `$FF` the stage fade-ins never run and the game is played on a black field ![Stages never fade in: you play on a black field, with only the HUD, the players and the enemies showing](img/sb1/fade_mask_black.png) | ★ New |
 | `$0D6F`, `$0CFB` | `$C4:091B`, `$C5:50D5` | written through `$2F,X` (1,450 writes in the watch) and the 16-bit pad store: false hits | |
 
 So beyond the debug menu's own variables nothing is tested that the game never sets.
@@ -531,10 +531,10 @@ versions; two are referenced by no stage:
 | `$C1:A62A` | all of world 5 (20 extra walls: the narrow top) | |
 | `$C1:AA52`, `$C1:A954` | 6-1 to 6-3, battle 12 / 6-4 to 6-8 | |
 | `$C1:AB70`, `$C1:AC5E`, `$C1:AD84`, `$C1:C28C` | battle 1 / battle 11 / battle 6 / battle 5 | |
-| **`$C1:A1DA`** | **none** | 23 extra walls: a block of walls filling the middle, so the field is a ring ![](img/sb1/maps/map_C1A1DA.png) | Known (the ring-shaped structure); address and render ★ New |
+| **`$C1:A1DA`** | **none** | 23 extra walls: a block of walls filling the middle, so the field is a ring ![Map C1A1DA](img/sb1/maps/map_C1A1DA.png) | Known (the ring-shaped structure); address and render ★ New |
 | **`$C1:AEA2`** | **none** | a plain grid with its own floor tiles | Known (the second known structure); address and render ★ New |
 
-These two were also the "never read, not 4bpp" blocks of the graphics sweep. ![](img/sb1/maps/sheet.png)
+These two were also the "never read, not 4bpp" blocks of the graphics sweep. ![These two were also the "never read, not 4bpp" blocks of the graphics sweep](img/sb1/maps/sheet.png)
 
 ## Cheat codes
 
@@ -555,9 +555,9 @@ those were not run there. All in `sb1_codes.json` (`section: "cheat"`).
 | `7E0C8F01` | next Normal Game starts with 9 lives (the prologue-X flag) | 9 lives at 1-1 | ★ New code (effect Known) | `DB98-7DB0` `DB9D-5D20` (JP `DB05-E495` `DB0A-E4B5`, beta `DB9C-7F20` `DB9E-74F0`): both start-lives `LDA #$05` → `#$09`; 9 lives at 1-1 |
 | `7E00A43C` | sound test | scene `$3C` from power-on | Known | `7A10-E4BD` (JP `7A17-572D`, beta `7A17-54BD`): the boot's title scene `$31` → `$3C` (`$C4:6349`); scene `$3C` from power-on |
 | `7E00A4xx` | go to scene xx (list under Debug menu, STAGE NO.); switch it off once the scene has loaded | `7E00A42F` loads 6-8 | Known | `xx10-E4BD` (JP `xx17-572D`, beta `xx17-54BD`), xx in Game Genie letters: power-on goes to scene xx; `4E10-E4BD` loads 6-8 |
-| `C30D63A2` `C30D64AE` | ROM codes: 1-1 is built from the unused map `$C1:AEA2` (US/EU/beta; the JP header table is elsewhere) | loads and plays ![](img/sb1/maps/unused_C1AEA2_in_1-1.png) | ★ New | `C4D1-5DAE` `C3D1-5FDE` (the same bytes): loads and plays (US, EU, beta) |
+| `C30D63A2` `C30D64AE` | ROM codes: 1-1 is built from the unused map `$C1:AEA2` (US/EU/beta; the JP header table is elsewhere) | loads and plays ![C30D63A2 C30D64AE](img/sb1/maps/unused_C1AEA2_in_1-1.png) | ★ New | `C4D1-5DAE` `C3D1-5FDE` (the same bytes): loads and plays (US, EU, beta) |
 | (`C30D63DA` `C30D64A1`) | the same for the ring map `$C1:A1DA` | hangs: Normal Game's soft-block placer (`$C6:1DC7`) needs 112 free cells reachable from the start (`$C6:1E93`), the ring has 90 | ★ New | not run |
-| `C32226DA` `C32227A1` + `7E00A43F` | battle 3 built from the ring map `$C1:A1DA` (battle mode skips that check, `$C6:1DC9`) | loads and plays; the floor tiles are wrong with battle 3's and battle 7's sets ![](img/sb1/maps/ring_C1A1DA_battle3.png) | ★ New | not run |
+| `C32226DA` `C32227A1` + `7E00A43F` | battle 3 built from the ring map `$C1:A1DA` (battle mode skips that check, `$C6:1DC9`) | loads and plays; the floor tiles are wrong with battle 3's and battle 7's sets ![The unused ring map $C1:A1DA as battle stage 3](img/sb1/maps/ring_C1A1DA_battle3.png) | ★ New | not run |
 
 The debug-menu ROM codes (90 per version) are listed under Debug menu. Their Game Genie forms (the same bytes, in
 `sb1_codes.json`) open the menu and change values in all four versions.

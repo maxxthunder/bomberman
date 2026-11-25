@@ -36,8 +36,8 @@ game's own text (the title menu is in English: NORMAL GAME / BATTLE GAME / PASSW
 ## The password
 
 Code: `$C2:A8C5` (START/A on the entry screen), `$C2:AE07` (read a digit), `$C2:AE1F` (digits to a number),
-`$C2:A916` (table search), `$C2:A9E3` (special codes). `tools/sb4/password.py` and `tools/sb4/password.mjs`
-(`encode`, `decode`, `validate`, `all`) reproduce it.
+`$C2:A916` (table search), `$C2:A9E3` (special codes). `tools/sb4/password.mjs`
+(`encode`, `decode`, `validate`, `all`) reproduces it.
 
 - **There is no algorithm and no checksum.** The four digits are read as an ordinary decimal number
   (`$C2:AE1F`: d0×1000 + d1×100 + d2×10 + d3) and searched for in a table of **50 words at `$C2:AE9A`**
@@ -126,7 +126,7 @@ and the RAM above read 700 frames later.
 | "with all powerups" 1019, 1222, 1107, 0827, 0107 | | OK. Start at x-1 of world 1-5; player 1 RAM after: `$0340` = `05 08 08 01 07 .. .. .. FF FF FF FF`, `$03D8` = `$FF` (a plain start is `00 01 01 00 00 ...`) |
 | View ending 1009 | | OK |
 | Battle sets A/B 0520, 0903 | "different stages" | OK, but they do not change the stages: they change the start positions and blocks of stages 1-10 (sets 2 and 3) |
-| Gold winner 7777 | | OK: round 2 of a COM battle, the round-1 winner (2P) is gold; without the code the round-1 winner keeps its colours ![](img/sb4/gold_winner.png) |
+| Gold winner 7777 | | OK: round 2 of a COM battle, the round-1 winner (2P) is gold; without the code the round-1 winner keeps its colours ![Battle: the last round's winner is gold](img/sb4/gold_winner.png) |
 | Super attacks without getting tired 5656 | | OK, played out (below) |
 
 ### Fuzz check against the real decoder
@@ -134,8 +134,7 @@ and the RAM above read 700 frames later.
 `tools/sb4/fuzz.lua` wrote every number 0000-9999 into `$7F:70A9-70AC` from one savestate of the password
 screen, pressed START, and let the game's own compare decide (exec hooks on the hit at `$C2:A9C9` and the miss
 at `$C2:A926`). **50 of 10,000 accepted**, exactly the table above with the same indices; the other 9,950
-were rejected. `password.py` and `password.mjs` accept the same 50 (`python tools/sb4/password.py <rom>`,
-`node tools/sb4/check.mjs <rom>` also check the table against the ROM).
+were rejected. `password.mjs` accepts the same 50 (`node tools/sb4/check.mjs <rom>` also checks the table against the ROM).
 
 ### 5656 in play
 

@@ -10,9 +10,9 @@ password below is ★ New (status `unchecked` in `pce93_codes.json`).
 
 | Dump | MD5 | Title logo |
 |---|---|---|
-| USA (TurboGrafx-16) | `795321485b7d58701cd5b661d6ad636a` | ![](img/logos/pce93_us.png) |
-| Japan | `17a08fca7468a24039f1a6c97015807f` | ![](img/logos/pce93_jp.png) |
-| Japan, Special Version | `8930d24e64be677b898423a295b2bde0` | ![](img/logos/pce93_sp.png) |
+| USA (TurboGrafx-16) | `795321485b7d58701cd5b661d6ad636a` | ![Bomberman '93 logo (US)](img/logos/pce93_us.png) |
+| Japan | `17a08fca7468a24039f1a6c97015807f` | ![Bomberman '93 logo (Japan)](img/logos/pce93_jp.png) |
+| Japan, Special Version | `8930d24e64be677b898423a295b2bde0` | ![Bomberman '93 logo](img/logos/pce93_sp.png) |
 
 All three are 512 KB (64 banks of 8 KB). See [Versions](#versions) for what differs.
 
@@ -105,7 +105,7 @@ and again in the stage. The same letter positions give the JP code (see [carry-o
 
 Special Version (through the patched menu, below): `BABBAACA` accepted, 1-1 with the same values.
 
-![](img/pce93/us_password_1-1.png) ![](img/pce93/us_planet_map.png) ![](img/pce93/jp_password_3-5.png) ![](img/pce93/us_3-5_stage.png) ![](img/pce93/jp_max_final_stage.png)
+![Password 1-1 (US)](img/pce93/us_password_1-1.png) ![Planet map (US)](img/pce93/us_planet_map.png) ![Password 3-5 (Japan)](img/pce93/jp_password_3-5.png) ![3-5 stage (US)](img/pce93/us_3-5_stage.png) ![Max final stage (Japan)](img/pce93/jp_max_final_stage.png)
 
 `docs/pce93_codes.json` lists the start code for every stage (default power-ups) in both versions; any other state
 comes from the generator (`python tools/pce93/password.py`, or `encode()` in `password.mjs`).
@@ -187,7 +187,7 @@ FIRE `$3898`, SHOES `$389A`, KICK and LINE BOMB `$3899`, the switches (RIMOCON `
 `$2203`, FREE FIRE `$2205`, REVIVE `$2206`) as bits of `$389B`, STOCK `$389F`, SE `$2204` (the sound test) and MUSIC
 `$389D`.
 
-![](img/pce93/config_jp.png) ![](img/pce93/config_jp_set.png) ![](img/pce93/config_jp_after.png) ![](img/pce93/config_us_patched.png)
+![CONFIGRATION screen after each planet map: stage, scene, bombs, fire, power-ups, lives, sound/music test](img/pce93/config_jp.png) ![Config set (Japan)](img/pce93/config_jp_set.png) ![Config after (Japan)](img/pce93/config_jp_after.png) ![Config patched (US)](img/pce93/config_us_patched.png)
 
 ### "Tap is not connected" screen (Known)
 
@@ -196,7 +196,7 @@ held on pad 5, which with no Multi Tap is the single pad), and if so shows the e
 In the US version the test and its branch are gone (`07:A6D8` goes on to the setup). Typed with the pad in Mesen on the JP ROM: with one pad and no Multi Tap the game fills all five pad bytes from that
 pad, so BATTLE GAME chosen with Run and then Up+I+II+Select+Run held shows the screen. Nothing in US.
 
-![](img/pce93/tap_error_jp.png)
+!['Tap is not connected' error screen](img/pce93/tap_error_jp.png)
 
 ### Searched, nothing else found
 
@@ -255,7 +255,7 @@ Verified in Mesen (`tools/pce93/test_passwords.sh sp`, which applies that patch 
 opens the password screen; JP code `BABBAACA` (1-1) is accepted and leads to the old configuration screen.
 Run on that screen starts stage 1-1 of the Normal Game, which plays normally (`$3898` = 2, the stage state).
 
-![](img/pce93/sp_battle_setup.png) ![](img/pce93/sp_password.png) ![](img/pce93/sp_config.png) ![](img/pce93/sp_normal_game.png)
+![Sp battle setup](img/pce93/sp_battle_setup.png) ![Leftover password screen; a valid code starts the leftover Normal Game through an old CONFIGRATION screen with a SOUND test](img/pce93/sp_password.png) ![Sp config](img/pce93/sp_config.png) ![Special Version: Run on the title opens the leftover password screen and Normal Game](img/pce93/sp_normal_game.png)
 
 ## ★ Items no stage gives you
 
@@ -355,7 +355,7 @@ addresses; JP and SP have the same groups):
 | Code | What it is | Class |
 |---|---|---|
 | `00:F445`-`F6xx`, `07:ACA9`-`AD2A` | COM-LINK / VS link: serial handshake through the pad port `$1000` after the "who pushes RUN is White" screen (world 9, set at `07:AC61`) | needs a second console and the cable; the screen itself was reached (below) |
-| `00:FA96`-`FE82`, `06:9320` (802 bytes), `06:9654` | backup-RAM file system and the SAVE / LOAD / DELETE / FORMAT screens (title item LOAD) | SAVE and LOAD were run on the US ROM with Mesen's CD backup RAM switched on for HuCards; DELETE and the memory-full screens were not ![](img/pce93/backup_save_load.png) |
+| `00:FA96`-`FE82`, `06:9320` (802 bytes), `06:9654` | backup-RAM file system and the SAVE / LOAD / DELETE / FORMAT screens (title item LOAD) | SAVE and LOAD were run on the US ROM with Mesen's CD backup RAM switched on for HuCards; DELETE and the memory-full screens were not ![00:FA96-FE82, 06:9320 (802 bytes), 06:9654](img/pce93/backup_save_load.png) |
 | `08:8620`, `08:86C3`, `08:87AF` | US: the CONFIGRATION screen | US: unreferenced (orphan, see above); JP: reached |
 | `08:8CBE` | CONGRATULATIONS! / CLEAR TIME / CLEAR SCORE page of the ending | ★ reachable only without passwords and continues (below) |
 | `08:8871` (317 bytes) | the lose-a-life path from state 6 with more than one life left | not covered (lives were kept up) |
@@ -375,7 +375,7 @@ There is no other button code in any version.
 
 The ending code was now played to with real presses (it was written directly before): the test runs **every frame**
 on the END screen (logged over 6,000 times), so holding I and pressing Run works any time there; `$3FFB` became 1 in
-US and JP. ![](img/pce93/ending_end_us.png)
+US and JP. ![The ending code was now played to with real presses (it was written directly before): the test runs every frame on the END screen (logged…](img/pce93/ending_end_us.png)
 
 ### Flags that are read but never set
 
@@ -392,7 +392,7 @@ plus the bits of the player's ability byte that no code sets. Each was set in Me
 
 ★ **The clear-time page.** The ending shows CONGRATULATIONS!, CLEAR TIME (counted from the start of a new game,
 `01:D93F`) and CLEAR SCORE only when the game was finished from a new game with no password and no continue. Shown
-in Mesen with `$38B1` = 0 at the ending (cheat `1F18B1:00` below): ![](img/pce93/clear_time.png)
+in Mesen with `$38B1` = 0 at the ending (cheat `1F18B1:00` below): ![The ending's clear-time page even after a password or continue](img/pce93/clear_time.png)
 
 ★ **The enemy wipe.** The enemy handler `04:80CE` (`LDA $CC` / `BNE $80D6`) removes the enemy and lowers the
 count `$3C5E` whenever `$20CC` is not 0. The game sets it with `INC $CC` in two places and clears it at every stage start (`09:A05B`; also `05:AEBE`,
@@ -416,7 +416,7 @@ finished with the cheat on. US and JP: ![Off (left), on (right), 300 frames into
 ![6-3 with two left, and the last boss arriving early in 7-8](img/pce93/wipe_6-3_7-8.png)
 
 The Special Version has the same flag at `$20D3` (`LDA $D3` at `04:80C5`, enemy count `$3C4A`): with the menu
-patched in and a password to 2-2, cheat `1F00D3:01` took 4 enemies to 0. ![](img/pce93/cheat_sp_1f00d3.png)
+patched in and a password to 2-2, cheat `1F00D3:01` took 4 enemies to 0. ![1F00D3:01: off and on](img/pce93/cheat_sp_1f00d3.png)
 
 ### Text
 
@@ -428,7 +428,7 @@ patched in and a password to 2-2, cheat `1F00D3:01` took 4 enemies to 0. ![](img
   TIME..., WHITE / BLACK BOMBER MAN PLAYER, RETRY..PUSH RUN BUTTON, GET READY!), the backup-RAM texts (WHICH FILE TO
   SAVE TO?, DATA ERROR!, FILE CABINET IS FULL, DELETE DATA?, FORMAT IT NOW?), CONGRATULATIONS! / CLEAR TIME /
   CLEAR SCORE. The link screen (title item 3) is reachable and waits for the other console:
-  ![](img/pce93/comlink_us.png) ![](img/pce93/vs_link_jp.png)
+  ![Comlink (US)](img/pce93/comlink_us.png) ![Vs link (Japan)](img/pce93/vs_link_jp.png)
 - The Japanese texts, translated:
 
 | Japanese | Translation |
@@ -479,11 +479,11 @@ differ, since each is drawn with the soft blocks and tiles of that cart's own VR
 - Records 56-63 ("world 8") are eight copies of battle stage 3's record: never used.
 - ★ **Unused chunk `$3E`** (US/JP, file `$17014`): the right half of a two-screen arena for the world 5 boss.
   Retail 5-8 uses one screen (`3D 3D 3D 3D 00`); the **Special Version's 5-8 uses the wide field**
-  (`3D 3E 3D 3E 04`): ![](img/pce93/maps/jp_39.png) ![](img/pce93/maps/sp_39.png) ![](img/pce93/maps/jp_chunk3E_unused.png)
+  (`3D 3E 3D 3E 04`): ![39 (Japan)](img/pce93/maps/jp_39.png) ![Sp 39](img/pce93/maps/sp_39.png) ![Chunk3E unused (Japan)](img/pce93/maps/jp_chunk3E_unused.png)
 - ★ **Unused chunk `$6C`** (US/JP, file `$17EA0`): an empty battle arena, outer walls only:
-  ![](img/pce93/maps/jp_chunk6C_unused.png)
+  ![Unused chunk $6C (US/JP, file $17EA0): an empty battle arena, outer walls only](img/pce93/maps/jp_chunk6C_unused.png)
 - ★ **Unused chunk `$68` in the Special Version** (file `$17C91`): a battle stage no record uses (tile set unknown,
-  drawn as cell values): ![](img/pce93/maps/sp_chunk68_unused.png)
+  drawn as cell values): ![Unused chunk $68 in the Special Version (file $17C91): a battle stage no record uses (tile set unknown, drawn as cell values)](img/pce93/maps/sp_chunk68_unused.png)
 - The Special Version's battle records differ: its stages 7 and 8 use chunks `$69`/`$6B` and stage 9 repeats stage 2
   with palette set 1.
 
@@ -506,7 +506,7 @@ shows) and no clear-time page.
 | `1F189F:09` | F8:189F | 9 lives in reserve | HUD shows 9 |
 | `1F189A:03` | F8:189A | speed 3 (above the skates' 2) | player `$9B` = `$30` in the stage |
 | `1F1895:0w` + `1F1896:0s` | F8:1895, F8:1896 | every Normal Game stage is world w+1, stage s+1 | `03` + `04`: a new game loaded record 28 (4-5) |
-| `1F1FFB:01` | F8:1FFB | JP: CONFIGRATION screen after every planet map | screen shown ![](img/pce93/config_jp_cheat.png) |
+| `1F1FFB:01` | F8:1FFB | JP: CONFIGRATION screen after every planet map | screen shown ![CONFIGRATION screen after every planet map (stage, scene, power-ups, lives, sound)](img/pce93/config_jp_cheat.png) |
 | `1F18B1:00` | F8:18B1 | the ending shows the clear page even after a password or continue | page shown (RAM written as the ending reads it) |
 | `1F00CC:01` | F8:00CC | every enemy on the stage vanishes | enemies gone on planets 1 to 5 and 7, US and JP; one or two stay on five planet 6 stages; bosses stay; 2-2 cleared through its exit. ROM equivalent `0080D0:80` (`BNE` → `BRA` at `04:80D0`) gave the same counts on the stages tried, but it is only one of the game's 23 enemy checks |
 | `1F00D3:01` | F8:00D3 | Special Version: every enemy on the stage vanishes | 4 → 0 in 2-2, through the patched-in menu |
@@ -514,7 +514,7 @@ shows) and no clear-time page.
 Patches (IPS, built and checked against the ROM by `tools/pce93/mkpatch.py`):
 
 - `patches/pce93_configration_us.ips` (USA): file `$4432` `08 20 E7 EA 9A AB 06` → `00 20 E7 EA 20 86 08`, the
-  CONFIGRATION screen after every planet map. Verified on the patched file: ![](img/pce93/config_us_ips.png)
+  CONFIGRATION screen after every planet map. Verified on the patched file: ![US: CONFIGRATION screen after every planet map](img/pce93/config_us_ips.png)
 - `patches/pce93_normal_game_sp.ips` (Special Version): file `$D84C` `4E A3` → `A0 94`; Run on the title opens the
   leftover password screen and the Normal Game (the bytes of the in-memory test above; the IPS file itself was not run).
 

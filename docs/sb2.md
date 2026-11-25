@@ -1,7 +1,7 @@
 # Super Bomberman 2 (SNES): passwords and secrets
 
 Everything here comes from disassembling the ROM (`tools/disasm.py`, coverage grown from Mesen 2 code/data
-logs via `tools/sb2/cdl2entries_hirom.py`) and checking the results in Mesen 2. Addresses are for the USA ROM
+logs via `tools/cdl2entries.py --hirom --targets`) and checking the results in Mesen 2. Addresses are for the USA ROM
 (HiROM, banks `$C0-$CF`) unless noted. The other dumps share banks `$C0`/`$C1` byte for byte where it matters;
 bank `$CC` code sits at a different offset in each (Europe +`$5B`, Japan -`$11`, Caravan +`$198`), so the
 tools find routines by their bytes instead of by address.
@@ -518,4 +518,3 @@ All Mesen runs use a portable copy (its own `settings.json` next to `Mesen.exe`,
 own); `MESEN` points at it. The multitap runs need `Snes.Port2.Type = "Multitap"` in that `settings.json`
 (or `--snes.port2.type=Multitap` on the command line).
 | `logo.py`, `bgrender.py` | logo rip; mode-1 BG layer renderer |
-| `cdl2entries_hirom.py` | HiROM version of `tools/cdl2entries.py`, also seeds jump targets and sub entries |

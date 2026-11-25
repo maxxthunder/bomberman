@@ -6,7 +6,7 @@ scripts in `tools/mega/` (`run.sh script.lua us|eu`; run `mkstates.lua` first). 
 named; RAM addresses are short `$xxxx.w` forms of `$FFxxxx`. Prior art: the GameFAQs codes page and a published article on the game
 in `res/`. Marks: ★ **New** (in neither), **Fixed** (prior art is wrong or misfiled), **Known** (prior art has it).
 
-![](img/logos/mega_us.png)
+![Mega Bomberman logo (US)](img/logos/mega_us.png)
 
 | Dump | MD5 | vs USA |
 |---|---|---|
@@ -39,8 +39,8 @@ have stages plus a boss, area 6 is the final area.
 ## The password
 
 Code: `$1BD36` (entry screen input), `$1C024` (digits to number), `$1BE32` (check and load), `$1BA3C` (encode,
-called by the game-over screen `$1B906`), `$1BB2C` (number to digits). `tools/mega/password.py` and
-`tools/mega/password.mjs` reproduce both directions.
+called by the game-over screen `$1B906`), `$1BB2C` (number to digits).
+`tools/mega/password.mjs` reproduces both directions.
 
 - 4 digits 0-9. Up/Down change the digit under the cursor (tables `$1BE00` / `$1BE0A`), Left/Right move the cursor
   (wraps), A, C or Start submit, B goes back to the title. Details under [Entering a password](#entering-a-password).
@@ -68,14 +68,14 @@ called by the game-over screen `$1B906`), `$1BB2C` (number to digits). `tools/me
   - area 1: 7 partial clear sets + 3 boss codes; areas 2-5: 15 + 4 each; final area: 1 → **87 game states**;
   - ★ **New:** plus 24 alias codes with bit 13 set (N + 8192 ≤ 9999) → **111 valid codes** out of 10,000.
 - Verified in BizHawk, both regions: all 10,000 codes put through the game's own checker (`fuzz.lua`, digits
-  written to `$9564`, Start pressed) accept exactly the 111 codes `password.py` lists, with the same `$953B`/`$953D`
+  written to `$9564`, Start pressed) accept exactly the 111 codes `password.mjs` lists, with the same `$953B`/`$953D`
   for every one. 35 codes were also typed in with the pad and the area started (`codes.lua`); the AREA/STAGE intro
-  showed the stage the codec predicts (`5120`: ![](img/mega/stage_intro_5120.png)), and the seal in the middle of the area hub shows one piece per stage cleared
-  in a row from stage 1 (`$BF54`): ![](img/mega/seal_w1.png) (2200, 6800, 5120, 7420)
-- A wrong code shows the rabbit's X card and stays on the screen: ![](img/mega/password_reject.png)
+  showed the stage the codec predicts (`5120`: ![Verified in BizHawk, both regions: all 10,000 codes put through the game's own checker (fuzz.lua, digits written to $9564, Start pressed)…](img/mega/stage_intro_5120.png)), and the seal in the middle of the area hub shows one piece per stage cleared
+  in a row from stage 1 (`$BF54`): ![Verified in BizHawk, both regions: all 10,000 codes put through the game's own checker (fuzz.lua, digits written to $9564, Start pressed)…](img/mega/seal_w1.png) (2200, 6800, 5120, 7420)
+- A wrong code shows the rabbit's X card and stays on the screen: ![A wrong code shows the rabbit's X card and stays on the screen](img/mega/password_reject.png)
 - The encoder was checked too (`gameover.lua`): starting from 14 codes, lives set to 0 and dying, the GAME OVER
   screen gave back the entered code for all 12 non-alias ones (in-order, out-of-order and every boss variant tried),
-  and `8031` after `0059`, `2200` after `4128` (aliases come back in the game's own form): ![](img/mega/gameover_alias.png)
+  and `8031` after `0059`, `2200` after `4128` (aliases come back in the game's own form): ![The encoder was checked too (gameover.lua): starting from 14 codes, lives set to 0 and dying, the GAME OVER screen gave back the entered…](img/mega/gameover_alias.png)
 
 ### Entering a password
 
@@ -90,7 +90,7 @@ Checked in BizHawk, both regions (`pwentry.lua`), and in the code (`$1BD36`, scr
   jumps to the last).
 - Digit *k* on screen (left to right) is `$9564+k`, and `$1C024` weighs them 1, 10, 100, 1000. So the screen reads
   left to right like any number, but the value is the digits **reversed**: typing `1-5-0-3` gives N = 3051:
-  ![](img/mega/password_typing.png)
+  ![So the screen reads left to right like any number, but the value is the digits reversed: typing 1-5-0-3 gives N = 3051](img/mega/password_typing.png)
   Codes on this page and in the JSON are written as shown on screen, so type them left to right as printed; only the
   bit maths above uses the reversed value.
 
@@ -110,7 +110,7 @@ working Genesis code (**Fixed**: misfiled, not wrong).
 | 6 | `0515` final area | | | | |
 
 "Boss" codes open the boss in the area hub straight away (the intro is skipped and the boss is in the arena):
-![](img/mega/boss_2730.png)
+!["Boss" codes open the boss in the area hub straight away (the intro is skipped and the boss is in the arena)](img/mega/boss_2730.png)
 
 ### ★ New: the other codes
 
@@ -128,7 +128,7 @@ boss; the only difference is which seal piece the map counts as "not yet shown".
 **Out-of-order clears (stage skips).** The game never produces these, but it accepts them: the next stage is the
 lowest one not cleared (`$189B4`) and the boss opens once every stage bit is set (`$17952`), so the stages marked
 cleared are skipped. For example `5491` (area 2, stages 2-4 cleared) starts at AREA 2 STAGE 1, and `0881`
-(stages 1, 3, 4) at STAGE 2: ![](img/mega/skip_0881.png)
+(stages 1, 3, 4) at STAGE 2: ![For example 5491 (area 2, stages 2-4 cleared) starts at AREA 2 STAGE 1, and 0881 (stages 1, 3, 4) at STAGE 2](img/mega/skip_0881.png)
 
 | Area | Cleared stages → code |
 |---|---|
@@ -143,7 +143,7 @@ Stage 2 was finished with the game's own clear routine (an idle task pointed at 
 That set `$953D` = `$DF`, the hub's seal filled in completely and the boss came down straight away. The boss fight was
 then ended through the hub's own area-complete sequence (`$18DDC`), which advanced `$953B` to 2, cleared `$953D` and
 showed the AREA 3 planet. Area 3 then started normally at stage 1. Left to right: hub on arrival (one seal piece),
-boss after the clear, AREA 3 planet, Area 3 hub: ![](img/mega/skip_0881_through.png)
+boss after the clear, AREA 3 planet, Area 3 hub: ![Left to right: hub on arrival (one seal piece), boss after the clear, AREA 3 planet, Area 3 hub](img/mega/skip_0881_through.png)
 The boss itself was not beaten with bombs. Its first form takes 2 hits (`$A5D8`, routine `$15334`); forcing its
 "hits = 0" branch (`$15368`) made it turn into its second form as normal, which was not followed further.
 
@@ -191,7 +191,7 @@ order as N) and `6429` `0139` `5739` `9349` `0059` `4659` `9269` `3969` `5279` `
   VRAM tile`) names the 128-byte 16x16 pieces it copies. None of the 567 lists names the crying bodies, and no other
   long or 24-bit value in the ROM points at them (the few byte matches are inside compressed data), so nothing can
   play them. Found by matching the published GIFs against every piece in `$BD000`-`$D8000`, and drawn from the ROM by
-  `tools/mega/cry.py`. All 9 match the published frames, apart from 1-5 pixels on 3 of them: ![](img/mega/unused/cry.png)
+  `tools/mega/cry.py`. All 9 match the published frames, apart from 1-5 pixels on 3 of them: ![All 9 match the published frames, apart from 1-5 pixels on 3 of them](img/mega/unused/cry.png)
 
 | # | Character | Head piece | Crying body, frame 1 / frame 2 |
 |---|---|---|---|
@@ -210,7 +210,7 @@ order as N) and `6429` `0139` `5739` `9349` `0059` `4659` `9269` `3969` `5279` `
   down), `$BFB00` `$BFB80` (white Bomberman's upper body with arms up), `$C0680`-`$C0780` (an egg-like shape with the
   same stick), `$C1D00`, `$C4180` (an orange arrow), `$C8180`, `$C9B80`, `$D1F00` `$D2080` (body pieces), `$D2B80`,
   `$D5B00`-`$D5D00` (sticks or legs). Most look like parts of other frames; what they were for is not known:
-  ![](img/mega/unused/pieces.png)
+  ![Most look like parts of other frames; what they were for is not known](img/mega/unused/pieces.png)
   Only the player sheets were swept. The rest of the graphics are compressed or loaded in bulk, and which of their
   tiles reach the screen was not tracked, so unused tiles and palettes there are still unchecked.
 - ★ **New:** white Bomberman's animation block `$EC9E4`-`$ECAA4` (scripts are `duration, frame` pairs ending
@@ -220,7 +220,7 @@ order as N) and `6429` `0139` `5739` `9349` `0059` `4659` `9269` `3969` `5279` `
   skipping frames `$34` and `$37`). Frames `$15`-`$18` are in no script at all. Shown in battle by writing the frame
   number to the sprite object and setting its "load tiles" bit (`+5` bit 4, which makes `$A1E` DMA the frame,
   `anims.lua`): a striped-shirt pose, sitting poses, sitting with a blue bubble, and back views:
-  ![](img/mega/unused_frames_white.png) (`$2F` `$30` `$31` `$32` `$33` `$3D`-`$42`). What they were meant for is a
+  ![Shown in battle by writing the frame number to the sprite object and setting its "load tiles" bit (+5 bit 4, which makes $A1E DMA the…](img/mega/unused_frames_white.png) (`$2F` `$30` `$31` `$32` `$33` `$3D`-`$42`). What they were meant for is a
   guess; the other 8 characters' sets (`$B5D4`-`$B7B0`) have the same layout.
 
 - ★ **An unused continue screen.** Graphics load through the list reader `$94D8` (directories at `$9554`). Its 63
@@ -393,7 +393,7 @@ widened by the operand size; `lea`/`move.l #` bases count as records written thr
   a life is lost in the final area (`$3260`), but in play the room restarted straight away. Drawn as a schematic.
 
 Every map, drawn with the game's own tiles from VRAM dumps of each tileset (`mapdump.lua`), file name = map id,
-title = id, data address, size and use: `img/mega/maps/map_XX.png`; all on one sheet: ![](img/mega/maps_all.png)
+title = id, data address, size and use: `img/mega/maps/map_XX.png`; all on one sheet: ![Every map, drawn with the game's own tiles from VRAM dumps of each tileset (mapdump.lua), file name = map id, title = id, data address…](img/mega/maps_all.png)
 
 ## Cheat codes
 

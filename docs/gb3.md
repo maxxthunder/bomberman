@@ -64,11 +64,11 @@ Code: `$0D:6AFC` (entry), `$0D:68EC` (check), `$02:7C41` (the code the game show
 
 | Bit | Icon | Item | Price | File |
 |---|---|---|---|---|
-| 0 | ![](img/items/gb3/kick.png) | K kick | 1 | `kick.png` |
-| 1 | ![](img/items/gb3/dash.png) | D dash | 1 | `dash.png` |
-| 2 | ![](img/items/gb3/line.png) | L line bomb | 1 | `line.png` |
-| 3 | ![](img/items/gb3/full.png) | F フルパワー (full power: always at full power; **Fixed**, GameFAQs: full bombs) | 7 | `full.png` |
-| 4-7 | ![](img/items/gb3/moto1.png) ![](img/items/gb3/moto2.png) ![](img/items/gb3/moto3.png) ![](img/items/gb3/moto4.png) | M1-M4 モトボンバー1-4ごう: 1 takes one hit; 2 also hops one low hard block; 3 also breaks soft blocks when ridden into with B; 4 runs faster than dash and takes two hits | 1, 2, 2, 3 | `moto1.png`-`moto4.png` |
+| 0 | ![Kick](img/items/gb3/kick.png) | K kick | 1 | `kick.png` |
+| 1 | ![Dash](img/items/gb3/dash.png) | D dash | 1 | `dash.png` |
+| 2 | ![Line](img/items/gb3/line.png) | L line bomb | 1 | `line.png` |
+| 3 | ![Full](img/items/gb3/full.png) | F フルパワー (full power: always at full power; **Fixed**, GameFAQs: full bombs) | 7 | `full.png` |
+| 4-7 | ![Moto1](img/items/gb3/moto1.png) ![Moto2](img/items/gb3/moto2.png) ![Moto3](img/items/gb3/moto3.png) ![Moto4](img/items/gb3/moto4.png) | M1-M4 モトボンバー1-4ごう: 1 takes one hit; 2 also hops one low hard block; 3 also breaks soft blocks when ridden into with B; 4 runs faster than dash and takes two hits | 1, 2, 2, 3 | `moto1.png`-`moto4.png` |
 
 ![The shop (after an area's 6th stage)](img/gb3/shop.png)
 

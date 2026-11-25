@@ -10,7 +10,7 @@ No reference pages were saved for this game, so nothing here is marked Known or 
 | Saturn Bomberman Fight!! (Japan) | `T-14321G` V1.000 1997-10-27 |
 | Saturn Bomberman Fight!! (Japan) (Demo) | `6106801` V0.300 1997-10-30 (体験版) |
 
-![](img/ssbf/title.png) ![](img/ssbf/title_demo.png)
+![Title screen](img/ssbf/title.png) ![Title screen (demo)](img/ssbf/title_demo.png)
 
 ## How the game is laid out
 
@@ -20,22 +20,31 @@ No reference pages were saved for this game, so nothing here is marked Known or 
   analog pad and the mouse are not accepted.
 - Save block `06041FD0` (demo `06041F30`): `+1` Deral, `+2` the costumes (high nibble Mami, low nibble Lewisia), `+3` the
   Survival reward.
+- Streams: `S00` (boot) and `S01` (title), `S03` (the Battle win screen, read from `P_P` because the voices loaded
+  just before leave that folder current), `S04`-`S15` in the reward scenes, `S16`-`S30` one ending per fighter, `S43`
+  the staff roll, movies `M00`-`M04`. `S02` and `S31`-`S42` are named but neither on the disc nor asked for.
 - Fighters: Shirobon, Kurobon, Hany, Kotetsu, Bagura, 12-go, G.Bomber, Pegy, Rajibon, Puipui, Mami, Lewisia, Denta, Pump,
   and Deral once unlocked.
 
 ## Secrets
 
 - Mami's and Lewisia's alternate costumes: hold X+Y+Z while confirming their handicap. Earned by finishing Story Mode
-  with that character on RANK HARD, TIME 60, no continue. ![](img/ssbf/costumes.png)
+  with that character on RANK HARD, TIME 60, no continue. ![Hold X+Y+Z while confirming Mami's or Lewisia's handicap: Mami and Lewisia, as normal and with X+Y+Z](img/ssbf/costumes.png)
+  Earned by play with each: after the clear, X+Y+Z on the Battle select. ![Earned by play with each: after the clear, X+Y+Z on the Battle select](img/ssbf/costume_earned.png)
 - A hidden picture menu: hold Up+Left+R+X as Puipui's reward scene loads (every second straight Battle win with
-  Puipui). MAMI, LEWICIA and TWO SHOT, full-screen pictures. ![](img/ssbf/puipui_gallery.png)
+  Puipui). MAMI, LEWICIA and TWO SHOT, full-screen pictures. ![Hold Up+Left+R+X as Puipui's reward scene loads: the menu and the two-shot picture](img/ssbf/puipui_gallery.png)
 - Win streaks: the same character winning in a row plays a reward every one to three wins: Puipui's forest game,
-  Kotetsu's and Deral's movies, scenes for Rajibon and Denta, a shared one for the rest. ![](img/ssbf/puipui_forest.png)
-- Deral: clear Story Mode on NORMAL or HARD. ![](img/ssbf/deral.png)
-- Survival: more than 49 wins with the handicap lowered sets a flag for an L+R power boost; no effect was seen.
+  Kotetsu's and Deral's movies, scenes for Rajibon and Denta, a shared one for the rest. ![Win Battle matches in a row with one character: Puipui's forest game](img/ssbf/puipui_forest.png)
+- Deral: clear Story Mode on NORMAL or HARD. ![Clear Story Mode on NORMAL or HARD: the select screen without and with Deral](img/ssbf/deral.png) Each fighter's clear ends on a picture of
+  their own and the staff roll. ![Finish Story Mode: Shirobon's and Mami's endings](img/ssbf/story_endings.png)
+- Survival: 50 straight wins with the handicap at 1 or lower end the run on a 50人抜き result and a picture of Mami
+  and Lewisia, and set a flag. ![Survival: 50 straight wins with the handicap at 1 or lower end the run on a 50人抜き result and a picture of Mami and Lewisia, and set a flag](img/ssbf/survival_50.png) From then on, C pressed with L+R held fills the special
+  gauge at once (`060802BC`) and the fighter lifts a giant bomb; how to throw it was not found.
+  ![Win 50 Survival matches in a row with the handicap lowered: C alone, and C with L+R held](img/ssbf/survival_giant_bomb.png)
 - The save file's comment follows progress: ﾌｧｲﾄｫ---!! at first, then ﾃﾞﾗﾙOKﾖﾝ!!, ｻﾊﾞｲﾊﾞﾙﾏﾝ!, ｵｸｻﾏﾊﾚｳｨｼｱ, ｵｺﾁｬﾏﾏﾐｯﾁｭ, and
   ﾏﾐﾄﾚｳｨﾅｶﾖｼ with both costumes.
-- A+B+C+Start resets. Up+Right+X+Z held at the end of a movie sends two sound commands; what they do was not seen.
+- A+B+C+Start resets. Up+Right+X+Z held at the end of a movie sends two sound commands that reload
+  sound effect 0 and mixer 0, which the title already uses: the title's picture and sound came out identical.
 
 The title screen has no button codes, and no debug or test mode was found: no flag the program only ever clears gates
 anything, and no debug text is on the disc. The Saturn's clock is read only to date the save file.
@@ -44,16 +53,16 @@ anything, and no debug text is on the disc. The Saturn's clock is read only to d
 
 The 体験版 disc boots to the same title with a 体験版 tag. Its menu lets only BATTLE MODE and HOW TO PLAY be chosen, but
 Story Mode, Survival and Option are all there and run when the cursor is set in memory. It never loads or saves, always
-plays battle music 4 after a match, and has 5 music tracks against 16. ![](img/ssbf/demo_menu.png)
+plays battle music 4 after a match, and has 5 music tracks against 16. ![Title menu (demo): the demo's menu, and its Story Mode running](img/ssbf/demo_menu.png)
 
 ## Unused
 
 - `VIMCHR.BIN`, `VIMMDL.BIN`, `VIMMOR.BIN`: a model set nothing loads (monitor screens, a visor stripe, a yellow B
-  emblem), the oldest files on the discs (1997-06-30). ![](img/ssbf/vim_textures.png)
-- `MP00CHR.BIN`: grass textures nothing loads. ![](img/ssbf/mp00_textures.png)
-- `P_P\S03.DAT`: a 7-second stream in the wrong folder; the stream list wants it in the root.
+  emblem), the oldest files on the discs (1997-06-30). ![VIMCHR.BIN, VIMMDL.BIN, VIMMOR.BIN: the texture file read as raw 32-pixel-wide images, not the model as drawn](img/ssbf/vim_textures.png)
+- `MP00CHR.BIN`: grass textures nothing loads. ![MP00CHR.BIN: the file read as raw images](img/ssbf/mp00_textures.png)
 - `NUKI.BIN` holds 50 seven-letter Mac and PC words (POWERPC, COPLAND, MKLINUX, STVJOBS, GERBILS, MENUBAR...) read one
-  letter at a time; where they are drawn was not seen.
+  letter at a time by scene 7 (NUKI), which follows each Survival win with 継続中! N人抜き over a picture. That scene
+  picks a word at random and starts its letters below the screen; over 50 wins no word was seen.
 - The sound files are archives that keep their build times, 1997-08-16 to 1997-10-04.
 
 ## Cheats
@@ -67,6 +76,4 @@ Held every frame in BizHawk on the full game; not run on an Action Replay. No li
 
 ## Open
 
-- The unlocks earned in play, rather than with their flags set.
-- The Survival L+R reward, the movie-end Up+Right+X+Z, and where the NUKI words appear.
-- What the VIM model is; which streams the program asks for.
+- Whether the NUKI words ever come on screen; how the Survival giant bomb is thrown.

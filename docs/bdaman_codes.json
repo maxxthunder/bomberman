@@ -89,7 +89,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "It appears when the count of certificates ever awarded ($30:6347, across all files) reaches 100. It opens a B-Daman select, a level select with ten level scores, then a 10-stage level, saved to a fourth record. How it differs from Normal was not worked out. Shown by writing the count. Picture: the menu with ????, and its level select.",
+  "note": "It appears when the count of certificates ever awarded ($30:6347, across all files) reaches 100. It uses the same 100 stages with a save record, level select and score sheet of its own, and a faster marble: the shot-speed table ($C1:ACC0) gives it 32/64/1024 against Normal's 24/32/512, and from the same stage and firing frame the marble reached the bombs 8 frames sooner. Its end (scene $A2) gives the score speech, then its level sheet. Shown by writing the count. Picture: the menu with ????, and its level select.",
   "section": "Secrets",
   "img": "menu_entries.png"
  },
@@ -104,6 +104,18 @@
   "note": "Survival plays stages 1 to 100 in order with one try each and keeps the best run ($30:6346). At 100 the end screen reads マスター攻略王, \"すごいぞっ！キミも攻略王だっ！おめでとう！\", and the menu cursor becomes a gold ball. Shown by writing the count; the end screen was reached by jumping to it, not by playing 100 stages.",
   "section": "Secrets",
   "img": "gold_cursor.png"
+ },
+ {
+  "code": "A certificate of rank 8 or 9, or the first of rank 7",
+  "effect": "The ending: お し ま い bombs, THANK YOU FOR PLAYING!, a giant bomb and the staff roll",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "After a level's certificate ($C2:BED4), rank 9 (10000) always plays the ending; rank 7 (9500) or 8 (9800) plays it when that rank beats the best ending rank already seen, kept in one save byte for all files ($30:6345). The ending is scene $9A, a brick stage with four hiragana bombs reading おしまい (\"the end\") and BGM 15, then the staff roll (scene $9B) and a soft reset to the Hudson logo. Reached in Mesen by playing level 1's last stage with the controller after writing the other 99 best scores to 100; the certificate (9900, ドクター多摩野), name entry, ending and save were all the game's own. GameFAQs mentions the ending but not when it plays. Picture: the 9900 certificate, the おしまい bombs, THANK YOU FOR PLAYING! and the staff roll.",
+  "section": "Secrets",
+  "img": "ending.png"
  },
  {
   "code": "DF65-4FAD, then Start + Select on the Hudson logo, then Start + Select again",
@@ -194,6 +206,21 @@
   "img": "cheat_7e1f4e01.png"
  },
  {
+  "code": "7E1F50:01",
+  "devices": {
+   "Pro Action Replay": "7E1F50:01"
+  },
+  "effect": "Battle is fought in the unused second arena, Battle Stage 2",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "FLAG2 of the debug data page. Written once in Mesen on the Battle character select, not through the cheat engine: the Battle started from the title menu with both pads loaded scene $17, played out to the scoreboard and victory screen, and the next Battle loaded it again, because the byte stays set. Without the write the same inputs give the normal arena. Picture: the same Battle without and with the code.",
+  "section": "cheat",
+  "img": "cheat_7e1f5001.png"
+ },
+ {
   "code": "Battle Stage 2 (scene $17)",
   "effect": "A second battle arena, バトル ステージ ソノ2, that the game never picks",
   "versions": [
@@ -201,9 +228,32 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Battle loads scene $17 instead of $13 only when bit 0 of $1F50 is set ($C1:D9A9, $C1:F4BF, $C2:DCF1), and nothing but the debug data page writes that byte: the rules screen changed none of the flag bytes with every row toggled. The arena was seen through the scene select; the flag wasn't watched working in a real Battle. Picture: the normal arena and Battle Stage 2.",
+  "note": "Battle loads scene $17 instead of $13 only when bit 0 of $1F50 is set ($C1:D9A9, $C1:F4BF, $C2:DCF1), and nothing but the debug data page writes that byte: a write watch over a real Battle saw the game never write it. Played with the flag set in a real Battle (see 7E1F50:01). Picture: the normal arena and Battle Stage 2, through the scene select.",
   "section": "unused",
   "img": "battle_stage_2.png"
+ },
+ {
+  "code": "Screen set 4",
+  "effect": "Wooden border graphics, a background layout and a palette no scene uses",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "static",
+  "note": "The resource directory at $CD:0000 gives each of the 164 scenes a background, a graphics entry and a palette; no scene uses the value 4 in any of the three, and a log of every byte read over the attract loop, all 100 stages, every debug scene, the sound tests, a Battle and the ending never touched layout 4 ($CA:1CA6, $CA:23AD), graphics 4 ($CD:3F17, about 23 tiles) or palette 4 ($CD:DE48). Background layout 13 ($CA:70C9) is unused the same way. The layouts could not be drawn correctly. Picture: graphics 4 in palette 4, decoded from the ROM.",
+  "section": "unused",
+  "img": "unused_gfx_4.png"
+ },
+ {
+  "code": "Songs $0F-$14",
+  "effect": "Six short songs nothing in the game asks for",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "static",
+  "note": "No code requests songs $0F to $14 and none was loaded in any logged run; only the debug sound test can play them. They are jingle-sized, and $11, $12 and $13 are byte-identical. The game uses $01-$0E, $15 (the ending) and $16 (the title from rank 4). Not listened to.",
+  "section": "unused"
  },
  {
   "code": "PAL console",

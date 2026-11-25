@@ -20,7 +20,7 @@ def main():
     small = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 30)
     d.text((60, 44), "Bomberman", font=big, fill=INK)
     d.text((60 + d.textlength("Bomberman ", font=big), 44), "Codes", font=big, fill=PINK)
-    d.text((62, 160), "Every password and secret for 31 games, read from their code", font=small, fill=MUTED)
+    d.text((62, 160), "Every password and secret for 32 games, read from their code", font=small, fill=MUTED)
     cols, cw, ch, top = 7, 156, 92, 236   # the logos, scaled by whole steps so their pixels stay square
     for i, name in enumerate(LOGOS):
         logo = Image.open(ROOT / "docs/img/logos" / (name + ".png")).convert("RGBA")

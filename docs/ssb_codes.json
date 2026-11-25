@@ -313,7 +313,7 @@
   ],
   "status": "new",
   "verified": "emu",
-  "note": "With the debug word set, C on that pad opens OKEYA ROOM: A/X turn EDIT on and off, B/Y SAVE, C/Z LOAD; Left/Right pick MAIN UNIT or CURTRIDGE and Up/Down the file, BOMBERMANSS, BOMBER_NRM or BOMBER_MST. With EDIT on, every area that is not a boss area starts in the editor: a readout of stage, area, cursor, frame and the selected enemy (NO 1 : SP 0.500 HP 1 SC 0200, ENTRY 4), the d-pad moves the cursor, A places that enemy, R and L step the enemy type, X+Y+Z clears the entries, B steps EDIT MODE, UNIT MODE and ITEM MODE (three item slots such as FIRE/THIRA) and Start plays the area. SAVE writes the 0x2068-byte edit buffer to backup memory as BOMBER_NRM or BOMBER_MST when the area ends, and LOAD reads it back when one starts; neither was played. Played in world 1-1 with the pad's reads pointed at pad 1. Picture: OKEYA ROOM, EDIT MODE and ITEM MODE.",
+  "note": "With the debug word set, C on that pad opens OKEYA ROOM: A/X turn EDIT on and off, B/Y SAVE, C/Z LOAD; Left/Right pick MAIN UNIT or CURTRIDGE and Up/Down the file, BOMBERMANSS, BOMBER_NRM or BOMBER_MST. With EDIT on, every area that is not a boss area starts in the editor: a readout of stage, area, cursor, frame and the selected enemy (NO 1 : SP 0.500 HP 1 SC 0200, ENTRY 4), the d-pad moves the cursor, A places that enemy, R and L step the enemy type, X+Y+Z clears the entries, B steps EDIT MODE, UNIT MODE and ITEM MODE (three item slots such as FIRE/THIRA) and Start plays the area. SAVE writes the 0x2068-byte edit buffer, the entries for every area, to backup memory as BOMBER_NRM or BOMBER_MST when the area ends, and LOAD reads it back when one starts; each works once and then switches itself off. Played: four enemies placed in 1-1 and saved when the area ended, then after a fresh boot with that backup memory, LOAD put the same four at 1-1's start, where the plain game has none. Master Game stages open in their own editor too (MASTER STAGE n, TOTAL ENTRY n / 16), and Start plays the stage with the placed judges. The switches were set in memory (060C5403 SAVE, 060C5401 LOAD, 060C5400 EDIT) in place of OKEYA ROOM. Played in world 1-1 with the pad's reads pointed at pad 1. Picture: OKEYA ROOM, EDIT MODE and ITEM MODE.",
   "section": "debug",
   "img": "ss_editor.png",
   "video": "ss_editor.mp4"
@@ -326,7 +326,7 @@
   ],
   "status": "new",
   "verified": "emu",
-  "note": "DATA SAVE writes the file BOMBERMANSS (ﾎﾞﾝﾊﾞｰﾏﾝSS, 0x2068 bytes) headed BOMBERMAN_SS ENTRY DATA with the console clock's date and time. DUMMY FILL fills backup memory with a DUMMY_DATA file. DUMP ADR shows ADDRESS [060F6A20] SIZE [2068] and a line ready for the debugger, SV 060F6A20 @2068, to copy the edit buffer to a PC. DATA LOAD changed nothing visible. Played with backup memory read before and after. Picture: BACKUP DATA and DUMP ADR.",
+  "note": "DATA SAVE writes the file BOMBERMANSS (ﾎﾞﾝﾊﾞｰﾏﾝSS, 0x2068 bytes) headed BOMBERMAN_SS ENTRY DATA with the console clock's date and time. DUMMY FILL fills backup memory with a DUMMY_DATA file. DUMP ADR shows ADDRESS [060F6A20] SIZE [2068] and a line ready for the debugger, SV 060F6A20 @2068, to copy the edit buffer to a PC. DATA LOAD reads the chosen file (TARGET FILE) into the editor's tables in memory, so nothing changes on screen; with BOMBER_NRM loaded, a Normal game then started 1-1 with the saved layout. Played with backup memory read before and after. Picture: BACKUP DATA and DUMP ADR.",
   "section": "debug",
   "img": "ss_backup.png"
  },
@@ -447,7 +447,7 @@
   ],
   "status": "known",
   "verified": "static",
-  "note": "During normal play the game loads its 32 item panels into sprite memory, and the first four slots hold the same 16x16 panel reading スカ. It comes from four identical records in PROGRAM.BIN, in every version. A field item shows the panel of its own kind, so スカ belongs to item kinds 1D to 20. No stage's item list holds them: the lists use kinds 01 to 0E, 11 to 15, 18, 19 and 1C, the same in Japan and the US. Shown in world 1-1 on the Japanese disc by setting an item's kind to 1D in memory and bombing the block over it; what picking it up does was not checked. Picture: the panel uncovered, and closer.",
+  "note": "During normal play the game loads its 32 item panels into sprite memory, and the first four slots hold the same 16x16 panel reading スカ. It comes from four identical records in PROGRAM.BIN, in every version. A field item shows the panel of its own kind, so スカ belongs to item kinds 1D to 20. No stage's item list holds them: the lists use kinds 01 to 0E, 11 to 15, 18, 19 and 1C, the same in Japan and the US. Shown in world 1-1 on the Japanese disc by setting an item's kind to 1D in memory and bombing the block over it; picking it up does nothing but remove it: fire, bombs, abilities and lives stay the same. The pick-up routine (06025634) gives an effect only to kinds 01 to 1C from a 28-entry table, so kinds 1D to 20 get none; its sound lookup reads past the end of a 29-entry table. Picture: the panel uncovered, and closer.",
   "section": "unused",
   "img": "suka_play.png",
   "video": "suka_panel.mp4"
@@ -525,6 +525,19 @@
   "section": "region"
  },
  {
+  "code": "Area map: past area 1, in world 2 or later",
+  "effect": "A world select that takes you back to any world already reached",
+  "versions": [
+   "jp",
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "After an area, the area map (06063A86) lets the cursor go one step before area 1, to a Bomberman-head node labelled with the world's name. Confirming opens どのステージに いどうする? (US Enter which world?), listing worlds 1 to the current one by name (0606467A); picking one plays from that world. Played on both discs from world 3, the area's exit set in memory and the rest with the pad; from the world 5 map Left and Right only moved between 5-1 and 5-2. Picture: worlds 3, 2 and 1 in the select, Japan above US.",
+  "section": "Secrets",
+  "img": "world_select.png"
+ },
+ {
   "code": "World and boss names",
   "effect": "The renamed names are pictures: ヒゲヒゲワールド becomes Amusement World, ムジョー becomes Mr. MEANIE",
   "versions": [
@@ -532,8 +545,8 @@
    "us"
   ],
   "status": "known",
-  "verified": "static",
-  "note": "The world and boss names are 16-pixel-high graphics in PROGRAM.BIN, not text. Japan has ヒゲヒゲワールド, マゲマゲワールド, ティラノ ワールド, ムジョー ワールド and the bosses キャッスルジョー, コワガイガー, 神 and ムジョー; the US disc has Amusement World, Dino World, Mr.Meanie's Future World, CASTLE JOE, RODEON, EGG BIRDON, CRATOR, Mr.MEANIE and Dr.MECHADO. They sit beside the ステージ, スタート, クリアー and ボス pictures of the stage banners. The boss-area start banner puts ボス before a boss name taken from a table, and the world names are loaded for a screen the area map opens when it returns -1, which looks like moving back past the first area in world 2 or later. Neither was reached in play; the names were never seen in sprite memory on the stage banners, pause, game over or save screens. Europe's pictures are the US ones byte for byte. Decoded from both discs. Picture: world 1, world 5 and the last boss, Japan above US.",
+  "verified": "emu",
+  "note": "The world and boss names are 16-pixel-high graphics in PROGRAM.BIN, not text. Japan has ヒゲヒゲワールド, マゲマゲワールド, ティラノ ワールド, ムジョー ワールド and the bosses キャッスルジョー, コワガイガー, 神 and ムジョー; the US disc has Amusement World, Dino World, Mr.Meanie's Future World, CASTLE JOE, RODEON, EGG BIRDON, CRATOR, Mr.MEANIE and Dr.MECHADO. They sit beside the ステージ, スタート, クリアー and ボス pictures of the stage banners. They show in play in two places: the world select reached by moving past area 1 on the area map (see that card), and the banner that opens a boss area, ボス キャッスルジョー スタート, after the area map's ボス ステージ node. Europe's pictures are the US ones byte for byte. Decoded from both discs; the world select played on both and the boss banner on the Japanese disc. Picture: world 1, world 5 and the last boss, Japan above US.",
   "section": "region",
   "img": "name_banners.png"
  },

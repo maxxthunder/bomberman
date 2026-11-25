@@ -1,8 +1,8 @@
 # Bomberman Codes: NES, Game Boy, Game Boy Advance, Super Nintendo, Nintendo 64, Genesis, Saturn, PC Engine, Virtual Boy and PC-98
 
-**[Open the codes page and password generator →](https://maxxthunder.github.io/bomberman/)** &nbsp;[![v2.13.0](https://img.shields.io/badge/version-2.13.0-ff4f9a)](CHANGELOG.md)
+**[Open the codes page and password generator →](https://maxxthunder.github.io/bomberman/)** &nbsp;[![v2.14.0](https://img.shields.io/badge/version-2.14.0-ff4f9a)](CHANGELOG.md)
 
-Every password and secret code for 31 Bomberman games, read from each game's own code and tested in emulators, with a
+Every password and secret code for 32 Bomberman games, read from each game's own code and tested in emulators, with a
 password checker for every game and a generator wherever a code holds items or progress. Each game also has its
 unused music and sounds, which you can play, and cut graphics shown in the game.
 
@@ -71,6 +71,8 @@ bar); the games you've looked at keep their screenshots.
 | **Sega Saturn** | | | |
 | <img src="docs/img/logos/ssb.png" alt="" height="28"> | [Saturn Bomberman](https://maxxthunder.github.io/bomberman/#ssb) | 1996 | debug mode with sound and movie test and stage selects, title and Battle codes, cheats, an earlier Bomberman SS build with a stage editor |
 | <img src="docs/img/logos/ssbf.png" alt="" height="28"> | [Saturn Bomberman Fight!!](https://maxxthunder.github.io/bomberman/#ssbf) | 1997 | alternate costumes and a hidden picture menu by button code, Story Mode unlocks, the demo's locked modes, cheats |
+| **PlayStation** | | | |
+| <img src="docs/img/logos/bfr.png" alt="" height="28"> | [Bomberman Fantasy Race](https://maxxthunder.github.io/bomberman/#bfr) | 1998 | pause codes and five cut ones, a hidden course, a debug item picker and free camera, cheats |
 | **Virtual Boy** | | | |
 | <img src="docs/img/logos/pbvb.png" alt="" height="28"> | [Panic Bomber](https://maxxthunder.github.io/bomberman/#pbvb) | 1995 | every password, special codes, debug menu, developer menu patch |
 | **PC-98** | | | |
@@ -227,6 +229,7 @@ What each patch does, and how it was tested, is on the game's page under Patches
 - NES: [Bomberman](docs/nes1.md), [Bomberman II](docs/nes2.md)
 - Genesis: [Mega Bomberman](docs/mega.md) and its [8-player demo](docs/mega8.md)
 - Sega Saturn: [Saturn Bomberman](docs/ssb.md), [Saturn Bomberman Fight!!](docs/ssbf.md)
+- PlayStation: [Bomberman Fantasy Race](docs/bfr.md)
 - Virtual Boy: [Panic Bomber](docs/pbvb.md)
 - PC-98: [Panic Bomber](docs/pb98.md)
 
@@ -237,6 +240,7 @@ Each code list is also in `docs/<game>_codes.json`, and the screenshots that pro
 Building the page needs Python 3.8 or newer and nothing else; Node is optional and only runs the checks.
 
 ```
+python tools/pipeline.py       # all of the below in order, stopping at the first failure
 python tools/webp.py           # WebP copies of new or changed pictures
 python tools/build_page.py     # writes index.html
 node tools/check_page.mjs      # checks every code on it against the codecs
@@ -244,7 +248,7 @@ node tools/check_page.mjs      # checks every code on it against the codecs
 
 The page is one file and opens straight from disk; it pulls its fonts and icons from a CDN the first time.
 
-- `tools/<game>/password.py` and `password.mjs`: each game's password codec (the page uses the `.mjs` one).
+- `tools/<game>/password.mjs`: each game's password codec, used by the page; some games also keep a `password.py` for their fuzz scripts.
 - `tools/build_page.py`: builds `index.html` from `tools/page_template.html`, the codecs and the code lists.
   `node tools/check_page.mjs` checks the result. `tools/webp.py` makes the lossless WebP copies the page loads
   (the PNGs stay for these notes), and `tools/og_image.py` the link-preview picture `docs/img/og.png`.

@@ -7,7 +7,7 @@ Prior art: the GameFAQs "Bomberman B-Daman" cheats page and a second page on the
 Action Replay code, its scene select and five tools, and the move-type flag; GameFAQs lists the Special and Survival
 modes and the title changes). Marks: ★ **New** (in neither), **Known**.
 
-![](img/bdaman/title.png) ![](img/bdaman/title_menu.png)
+![Title screen](img/bdaman/title.png) ![Title screen menu](img/bdaman/title_menu.png)
 
 | Dump | Header | |
 |---|---|---|
@@ -20,7 +20,9 @@ BATTLE, MY B-DAMAN, EDIT, RANKING and OPTION.
 
 - **NEW GAME**: pick one of three save files, a B-Daman and a level. 10 levels of 10 stages; in each you slide left
   and right and fire one marble to blow up every bomb by chain reaction. All ten levels can be picked on a fresh
-  save. A level ends with a score sheet, a save prompt, a rank certificate (認定証) and a ranking.
+  save. A level ends with a score sheet, a save prompt, a rank certificate (認定証) and a ranking. Level 1 plays its
+  stages in order; levels 2-10 draw a random order when they start (`$C1:C581`). The random generator starts at zero at
+  power-on and moves only when called, so the first shuffled level after power-on is always 9, 3, 10, 8, 6, 1, 5, 7, 4, 2.
 - **BATTLE**: 1 to 4 players, each MAN or COM, on a four-sided arena; pads 3-5 are read through a multitap on port 2
   (`$C0:8FFA`).
 - **EDIT**: a stage editor (ORIGINAL STAGE 01: EDIT / 1P PLAY / 1P vs 2P / EXIT).
@@ -37,12 +39,12 @@ starts with `00 01 .. 0F` and `B_DAMAN Ver 0.1 ` and ends with `0F 0E .. 00` at 
 
 One ROM byte switches it off: `$80:8077` = 00 (file `$8077`). Game Genie **`DF65-4FAD`** sets it to 01. (`DF65-7FAD`,
 the same byte in bank `$C0`, does not work: the reads go through bank `$80`.) Same inputs and frame in Mesen, without
-and with the code: ![](img/bdaman/cheat_df65-4fad.png)
+and with the code: ![Turns on the debug mode left in the game: a scene select, five debug tools and a Select pause](img/bdaman/cheat_df65-4fad.png)
 
 **Scene select.** Hold Start + Select on the Hudson logo, which sets `$1F5A` (`$C1:B4CD`; the game as sold does this
 too, but nothing reads it). Then Start + Select held in any scene opens a list, "STAGE xx name" (`$83:8000`). A +1,
 B -1, X +`$10`, Y -`$10`, Start runs the scene, L and R open two of the tools. Start + Select inside a scene comes back.
-![](img/bdaman/debug_scene_select.png)
+![Scene select: STAGE xx and the name of every scene in the game, 100 normal stages included](img/bdaman/debug_scene_select.png)
 
 Scene names (table `$83:B19B`, half-width kana in the ROM):
 
@@ -60,18 +62,18 @@ Scene names (table `$83:B19B`, half-width kana in the ROM):
 | `13`, `17` | バトル ステージ, **バトル ステージ ソノ2** |
 | `1A`, `1B`, `1E`, `1F` | ネーム エントリー, マイ ビーダマン, タイトル, カスタムパーツ セレクト |
 | `20`-`83` | ノーマル ステージ 1-100 |
-| `84`-`A3` | unnamed: attract demo stages (`84`-`88`), tutorial lessons (`92`, `94`-`98`), the intro (`93`), the mouse warning (`9C`) and others |
+| `84`-`A3` | unnamed: attract demo stages (`84`-`88`), empty slots (`89`-`8F`), tutorial lessons (`92`, `94`-`98`), the intro (`93`), the ending and staff roll (`9A`, `9B`), the mouse warning (`9C`), the Special and ???? ends (`9D`, `A2`), the Survival select (`9E`) and others |
 | `FB`-`FF` | the five tools below |
 
 **The tools.**
 
 | Scene | Tool | |
 |---|---|---|
-| `FB` (L) | BOMB ENTRY EDIT (`$83:A0AC`): a stage's bomb list | ![](img/bdaman/debug_bomb_entry_edit.png) |
-| `FC` (R) | MOVE TYPE EDIT (`$83:994A`): bomb movement scripts | ![](img/bdaman/debug_move_type_edit.png) |
-| `FD` | DEBUG MODE DATA SET (`$83:8571`): FLAG0-7 = `$1F4E-$1F55` as bits, DATAnn = the word at `$1F56 + 2n` | ![](img/bdaman/debug_mode_data.png) |
-| `FE` | SOUND TEST (`$83:828B`): BGM NO, SE NO | ![](img/bdaman/debug_sound_test.png) |
-| `FF` | EXPLOSIOIN PARAM. SET (sic, `$83:844B`): INIT, END, ADD, KEEP, SUB, HOLD, H ADD for small, middle and large blasts | ![](img/bdaman/debug_explosion_param.png) |
+| `FB` (L) | BOMB ENTRY EDIT (`$83:A0AC`): a stage's bomb list | ![BOMB ENTRY EDIT: a stage's bomb list, one row a bomb](img/bdaman/debug_bomb_entry_edit.png) |
+| `FC` (R) | MOVE TYPE EDIT (`$83:994A`): bomb movement scripts | ![MOVE TYPE EDIT: the bombs' movement scripts](img/bdaman/debug_move_type_edit.png) |
+| `FD` | DEBUG MODE DATA SET (`$83:8571`): FLAG0-7 = `$1F4E-$1F55` as bits, DATAnn = the word at `$1F56 + 2n` | ![DEBUG MODE DATA SET: eight flag bytes as bits and 32 data words](img/bdaman/debug_mode_data.png) |
+| `FE` | SOUND TEST (`$83:828B`): BGM NO, SE NO | ![SOUND TEST: BGM NO and SE NO](img/bdaman/debug_sound_test.png) |
+| `FF` | EXPLOSIOIN PARAM. SET (sic, `$83:844B`): INIT, END, ADD, KEEP, SUB, HOLD, H ADD for small, middle and large blasts | ![EXPLOSIOIN PARAM. SET (sic): the size and timing of small, middle and large blasts](img/bdaman/debug_explosion_param.png) |
 
 **Also behind the byte.** A new press of Select freezes the menu-type scenes listed at `$C0:84CA` until Start or
 Select (`$C0:8493`; seen on the title). L + R + Select + Start jumps to the reset code (`$C0:8FDE`; read only).
@@ -80,15 +82,17 @@ Select (`$C0:8493`; seen on the title). L + R + Select + Start jumps to the rese
 
 | Flag | Read at | Effect |
 |---|---|---|
-| `$1F4E` bit 0 (FLAG0) | `$C2:8F94`, `$C2:994A` | the stage editor shows a MOVE TYPE nn readout ![](img/bdaman/cheat_7e1f4e01.png) |
-| `$1F50` bit 0 (FLAG2) | `$C1:D9A9`, `$C1:F4BF`, `$C2:DCF1` | Battle uses scene `$17`, Battle Stage 2, instead of `$13` (read; not watched in a real Battle) |
+| `$1F4E` bit 0 (FLAG0) | `$C2:8F94`, `$C2:994A` | the stage editor shows a MOVE TYPE nn readout ![The stage editor shows a MOVE TYPE nn readout](img/bdaman/cheat_7e1f4e01.png) |
+| `$1F50` bit 0 (FLAG2) | `$C1:D9A9`, `$C1:F4BF`, `$C2:DCF1` | Battle uses scene `$17`, Battle Stage 2, instead of `$13` (played in a real Battle) |
 
 ## ★ Battle Stage 2
 
 バトル ステージ ソノ2 (scene `$17`) is a second battle arena: a grey cloudy floor with four coloured rails. The only
 three stores of `$17` sit behind the `$1F50` test, and no code but the debug data page writes `$1F50`: with every row
-of the Battle rules screen toggled, nothing wrote the flag bytes. So the game as sold never picks it. Seen through
-the scene select. ![The normal arena (left) and Battle Stage 2 (right)](img/bdaman/battle_stage_2.png)
+of the Battle rules screen toggled, nothing wrote the flag bytes, and a write watch over a real Battle saw the game
+never write `$1F50`. So the game as sold never picks it. With `$1F50` = 01 written on the character select, a Battle
+started from the title menu loads it, plays out to the scoreboard and victory screen, and the next Battle loads it
+again. ![The normal arena (left) and Battle Stage 2 (right)](img/bdaman/battle_stage_2.png)
 
 ## ★ トライ ∞
 
@@ -123,37 +127,53 @@ Survival run `$30:6346`.
 
 Shown by writing the save and resetting (ranks 0, 4, 5, 6 and 9), and by writing the stage scores before a
 certificate: 8499 gave rank 3 and 8500 rank 4; all 100 at 100 gave rank 9 and, after a reset, the gold Bomberman with
-SPECIAL and SURVIVAL. Nothing was unlocked by play.
+SPECIAL and SURVIVAL. Played through: the last stage of level 1, with the other 99 best scores written to 100, gave
+a 9900 certificate (rank 8) and the ending, and after a reset the silver Bomberman with a red ball, the title music
+`16`, and SPECIAL and SURVIVAL. ![Played through: the last stage of level 1, with the other 99 best scores written to 100, gave a 9900 certificate (rank 8) and the ending…](img/bdaman/title_after_ending.png)
 ![Ranks 0, 4 and 5](img/bdaman/title_ranks_1.png) ![Ranks 6 and 9](img/bdaman/title_ranks_2.png)
 ![Certificates for 8499 and 8500](img/bdaman/certificate_edge.png) ![Rank 9, and the ranking](img/bdaman/certificate_ranks.png)
 
 - **SPECIAL** (rank 4): pick a custom part, then a course of 10 stages drawn at random, never repeating; a failed
-  stage is retried while tries remain. 45 stages are never picked (`$C2:AA91`). ![](img/bdaman/special_mode.png)
+  stage is retried while tries remain. 45 stages are never picked (`$C2:AA91`). At the end (scene `$9D`) マスター攻略王
+  gives the score and says パーツチェンジだ！ ("change parts!"), and the parts select opens on a new course: Special loops
+  and has no ending. ![At the end (scene $9D) マスター攻略王 gives the score and says パーツチェンジだ！ ("change parts!"), and the parts select opens on a new course: Special…](img/bdaman/special_mode.png)
 - **SURVIVAL** (rank 5): pick one of six B-Daman, then stages 1 to 100 in order, one try each; the best run is saved.
   At 100 the end screen reads マスター攻略王 and the menu cursor turns gold (shown by writing the count; the end screen
-  was reached by a scene jump). ![](img/bdaman/survival_mode.png) ![](img/bdaman/gold_cursor.png)
-- **????** (100 certificates ever): ten 10-stage levels with their own scores, saved to a fourth record. How it
-  differs from Normal was not worked out. ![The menu at rank 0, at rank 5, and with ????](img/bdaman/menu_entries.png)
-  ![](img/bdaman/question_mode.png)
+  was reached by a scene jump). ![Survival mode](img/bdaman/survival_mode.png) ![The menu's cursor ball turns gold](img/bdaman/gold_cursor.png)
+- **????** (100 certificates ever): the same 100 stages in ten levels, with their own scores, level select, score
+  sheet and a fourth save record, and a faster marble (shot-speed table `$C1:ACC0`: 32/64/1024 against Normal's
+  24/32/512). From the same stage and firing frame the marble reached the bombs 8 frames sooner. Its end (scene
+  `$A2`) gives the score, then its level sheet. ![The menu at rank 0, at rank 5, and with ????](img/bdaman/menu_entries.png)
+  ![Its end (scene $A2) gives the score, then its level sheet](img/bdaman/question_mode.png) ![Normal (left) and ???? (right) at the same frame](img/bdaman/question_shot.png)
+  ![The ends of Special and ????](img/bdaman/mode_ends.png)
 
 GameFAQs gives the music and Special for over 800 on each of the 10 levels (8000, rank 3, which changes nothing),
-silver, Special and Survival for clearing all 100 levels, and gold for 10000. No Normal ending scene was found: a
-certificate goes to the ranking; what follows it was not traced.
+silver, Special and Survival for clearing all 100 levels, and gold for 10000.
+
+## ★ The ending
+
+GameFAQs mentions an ending; when it plays is set at `$C2:BED4`. After a level's certificate, rank 9 always plays it,
+and rank 7 or 8 plays it when that rank beats the best ending rank already seen (`$0D84`, saved at `$30:6345`, one
+byte for all files). Scene `$9A` is a brick stage with four hiragana bombs, お し ま い ("the end"), then THANK YOU
+FOR PLAYING!, a giant bomb and BGM `15`; the staff roll (`$9B`) follows, then a soft reset to the Hudson logo. Reached by
+playing level 1's last stage with the controller after writing the other 99 best scores to 100.
+![The 9900 certificate, おしまい, THANK YOU FOR PLAYING!, the staff roll](img/bdaman/ending.png)
 
 ## Region and mouse checks
 
-- A PAL console boots into scene `$00`, an empty stage with nothing to hit (`$C0:80E8`). ![](img/bdaman/pal_boot.png)
+- A PAL console boots into scene `$00`, an empty stage with nothing to hit (`$C0:80E8`). ![The game boots into an empty wooden stage with nothing to hit](img/bdaman/pal_boot.png)
 - With a SNES Mouse plugged in, the game stops on "You can not use a mouse with this game." after the JBA logo.
-  ![](img/bdaman/mouse_warning.png)
+  !["You can not use a mouse with this game."](img/bdaman/mouse_warning.png)
 
 ## Cheat codes
 
 | Code | Effect | Check |
 |---|---|---|
 | Game Genie `DF65-4FAD` | the debug mode | Mesen cheat engine, off/on pair |
-| PAR `7E0D85:03` | トライ ∞ | Mesen cheat engine: the Option screen reads ∞ ![](img/bdaman/cheat_7e0d8503.png) |
+| PAR `7E0D85:03` | トライ ∞ | Mesen cheat engine: the Option screen reads ∞ ![トライ ∞: a failed stage is retried until you clear it](img/bdaman/cheat_7e0d8503.png) |
 | PAR `7E0D83:06` | ∞ can be picked on the Option screen | RAM write in Mesen |
 | PAR `7E1F4E:01` | MOVE TYPE readout in the stage editor | RAM write in Mesen |
+| PAR `7E1F50:01` | Battle Stage 2 | RAM write in Mesen, a real Battle ![7E1F50:01: the same Battle without and with the code](img/bdaman/cheat_7e1f5001.png) |
 
 Variables: `$117B` scene, `$0D80` level (0-9), `$0D99` position in the level, `$0D9A-$0DA3` the level's ten stage
 numbers, `$0DA4-$0DAD` results, `$0D87` tries used, `$0D85` tries setting.
@@ -161,14 +181,27 @@ numbers, `$0DA4-$0DAD` results, `$0D87` tries used, `$0D85` tries setting.
 ## Unused content
 
 - The debug suite above, and Battle Stage 2.
+- Screen set 4: background layout 4 (`$CA:1CA6`), graphics 4 (`$CD:3F17`, about 23 tiles of wooden border) and
+  palette 4 (`$CD:DE48`). The resource directory at `$CD:0000` gives each of the 164 scenes a background, graphics
+  and palette, and none uses 4. Background layout 13 (`$CA:70C9`) is unused too. The layouts could not be drawn
+  correctly. ![Graphics 4 in palette 4](img/bdaman/unused_gfx_4.png)
+- Songs `$0F`-`$14`: nothing requests them, only the debug sound test plays them; short jingles, and `$11`, `$12`
+  and `$13` are identical.
+- Scenes `$89`-`$8F`: empty slots with the stage descriptor but no bomb list; they show whatever the last scene left.
+- Never read in any run, purpose unknown (probably animation frames): sprite tiles `$CB:1913-2612` and
+  `$CB:8D93-D612`, a smoke-ring graphic at `$CB:DC47` that nothing points to, `$CC:3AC1-4A2C`, `$C8:F995-$C9:23FF`.
+  A log of every byte read over the attract loop, all 100 stages, every debug scene, the sound tests, a Battle and
+  the ending covered 755,199 of the 1,048,576 bytes.
+
+## No button codes
+
+Every read of the pad bytes in banks `C0`-`C4` was checked: the only compares of several buttons at once are Start +
+Select (`$C0:820B`, `$C1:B4CD`) and L + R + Select + Start (`$C0:8FE0`). No input is compared against a table and
+nothing counts presses, so there is no hidden title, menu or boot code.
 - Sound driver credits at file `$4D58A`, never shown: "SFX SOUND DRIVER Ver 2.32 / 1993-96 Hudson Soft /
   Program : LU.Iwabuchi / Driver : Kazumi-TYPE / Note :".
 
 ## Open
 
-- Battle Stage 2 in a real Battle with `7E1F50:01`; scenes `$89-$8F` and `$9E`, which have no constant store.
-- Unused graphics, music and stage data: no coverage sweep was run, and the button-code search covered only
-  held-pad compares, so a hidden title or menu code isn't ruled out.
-- Level 10 on a fresh save played its stages in a shuffled order; not traced.
-- Any unlock earned by play; the ends of Special and ???? (scenes `$9D`, `$A2`); what ???? changes from Normal; BGM `16`
-  by ear.
+- BGM `16` and songs `$0F`-`$14` by ear.
+- Background layouts 4 and 13 drawn as they would look; what the never-read sprite data is for.

@@ -73,18 +73,18 @@ pad and Left on the left pad (`$0702_00F0`). The handlers start at `$0702_01EC`.
 
 | Code | Hold | Effect |
 |---|---|---|
-| ★ `1298` | | pick a level, then a boss run: **Zach the Were-Bomberman** in THE SCARY RUINS instead of Drifty, then Partz, Rahtut, Count Dracu-boom and Ms. Flashy, one match each, and the ending ![](img/pbvb/zach_1298.png) |
-| ★ `9782` | | sets `$0500_24F4`: every game uses piece set (TUBU) 5 ![](img/pbvb/other_pieces_9782.png) |
+| ★ `1298` | | pick a level, then a boss run: **Zach the Were-Bomberman** in THE SCARY RUINS instead of Drifty, then Partz, Rahtut, Count Dracu-boom and Ms. Flashy, one match each, and the ending ![Zach 1298](img/pbvb/zach_1298.png) |
+| ★ `9782` | | sets `$0500_24F4`: every game uses piece set (TUBU) 5 ![Other block pieces in every game](img/pbvb/other_pieces_9782.png) |
 | `0130` | L R | auto play (Known) |
 | `1001` | L R | sound test (Known) |
 | `0720` | L R | stage select (Known) |
 | `0716` | L R | the ending (Known) |
-| ★ `4476` | L R | sets `$0500_24E8`: the opponent's control word becomes 1 (`$0700_6DDE`), so **your pad moves both fields** and the CPU never moves ![](img/pbvb/one_pad_both_sides_4476.png) |
-| ★ `0911` | L R | sets `$0500_24E0`: a **RESULT** screen (`$0700_7E46`: level, chains, giant bombs, stage times) after every round, normally only after the ending ![](img/pbvb/result_screen_0911.png) |
-| ★ `0704` | L R | sets `$0500_24E4`: DOKURO on at every stage, so attack rows are brick blocks (kind `$B`), which drop items when cleared ![](img/pbvb/dokuro_rows_0704.png) |
+| ★ `4476` | L R | sets `$0500_24E8`: the opponent's control word becomes 1 (`$0700_6DDE`), so **your pad moves both fields** and the CPU never moves ![Your pad moves both sides: the opponent's field follows your Left and Right (hold L and R while entering)](img/pbvb/one_pad_both_sides_4476.png) |
+| ★ `0911` | L R | sets `$0500_24E0`: a **RESULT** screen (`$0700_7E46`: level, chains, giant bombs, stage times) after every round, normally only after the ending ![A RESULT screen after every round: level, chains, giant bombs, stage times (hold L and R while entering)](img/pbvb/result_screen_0911.png) |
+| ★ `0704` | L R | sets `$0500_24E4`: DOKURO on at every stage, so attack rows are brick blocks (kind `$B`), which drop items when cleared ![DOKURO blocks in every game: the attack rows you get are brick blocks instead of Bomberman heads (hold L and R while entering)](img/pbvb/dokuro_rows_0704.png) |
 | ★ `0612` | L R | clears `$0500_2500`: ANIMATION 0 in every game, so blocks start their idle animations on every 4th frame instead of every 2nd (counted over 5,000 frames) |
-| ★ `0825` | L R, right Up, left Left | the **[ DEBUG MENU ]**, then a game with its settings ![](img/pbvb/debug_menu_0825.png) |
-| ★ `0513` | L R, right Up, left Left | the DEBUG MENU, then a game where the CPU plays **both** sides (`$0700_6D64`) and the round replays ![](img/pbvb/cpu_vs_cpu_0513.png) |
+| ★ `0825` | L R, right Up, left Left | the **[ DEBUG MENU ]**, then a game with its settings ![DEBUG MENU (13 game settings), then a game with them (hold L, R, Up on the right pad and Left on the left pad while pressing A)](img/pbvb/debug_menu_0825.png) |
+| ★ `0513` | L R, right Up, left Left | the DEBUG MENU, then a game where the CPU plays **both** sides (`$0700_6D64`) and the round replays ![DEBUG MENU, then a game where the CPU plays both sides (hold L, R, Up on the right pad and Left on the left pad while pressing A)](img/pbvb/cpu_vs_cpu_0513.png) |
 
 ## The DEBUG MENU
 
@@ -103,8 +103,8 @@ defaults `$0700_6B46`) lets you set them by hand.
 | SPEED | `$0500_2536` | 0-5 | drop speed (seen) |
 | COLOR | `$0500_2532` | 1-5 | how many kinds of block (seen: 1 = all the same face) |
 | ERASE | `$0500_2534` | 1-6 | blocks in a row to clear (seen) |
-| ITEM | `$0500_26E3` | 0-16 | n > 0 makes every item type n-1 (`$0701_5FEC`, normally random & 15); items come only from DOKURO blocks. Effects (switch `$0701_6632`), each icon seen: 1 bricks → bombs, 2 left/right swapped, 3 full drop speed, 4 blast level 0 (code), 5 bombs → rocks, 6 all bombs explode, 7 next piece a giant bomb, 8 a big Bomberman hides your field, 9 a brick row pushed up, 10 four rocks pushed up, 11 STOP countdown, 12 bricks dropped in the outer columns, 13 next piece rocks, 14 face blocks cleared, 15 a bomb row pushed up, 16 bombs removed; 2-4 last about 500 frames ![](img/pbvb/debug_items.png) |
-| EVENT | `$0500_26E4` | 0-4 | n > 0 forces event n-1 on a 2-chain (thresholds `$254A`/`$254C` 1 and 2, normally 4 and 5), for the left player only (struct `$5954`), so use `0513` to see it: a giant spiked robot, rolling explosions, a vortex, a red flood (seen) ![](img/pbvb/debug_events.png) |
+| ITEM | `$0500_26E3` | 0-16 | n > 0 makes every item type n-1 (`$0701_5FEC`, normally random & 15); items come only from DOKURO blocks. Effects (switch `$0701_6632`), each icon seen: 1 bricks → bombs, 2 left/right swapped, 3 full drop speed, 4 blast level 0 (code), 5 bombs → rocks, 6 all bombs explode, 7 next piece a giant bomb, 8 a big Bomberman hides your field, 9 a brick row pushed up, 10 four rocks pushed up, 11 STOP countdown, 12 bricks dropped in the outer columns, 13 next piece rocks, 14 face blocks cleared, 15 a bomb row pushed up, 16 bombs removed; 2-4 last about 500 frames ![Every item is one type: ITEM n gives type n-1, 16 items in all](img/pbvb/debug_items.png) |
+| EVENT | `$0500_26E4` | 0-4 | n > 0 forces event n-1 on a 2-chain (thresholds `$254A`/`$254C` 1 and 2, normally 4 and 5), for the left player only (struct `$5954`), so use `0513` to see it: a giant spiked robot, rolling explosions, a vortex, a red flood (seen) ![A forced event on your first 2-chain: a giant spiked robot, rolling explosions, a vortex, or a red flood that refills the field](img/pbvb/debug_events.png) |
 | WIN | `$0500_2538` | 1-2 | round wins that end a match (`$0700_6EBC` compares each side's win count): with 1 (the default) one win ends it, with 2 a 1-0 round goes on and 2-1 ends it (seen with `0513`) |
 | CPU | `$0500_253C`, `$253A` | 0-15 | CPU level: at 15 the opponent drops fast and chains, at 0 it only clears (seen); your side stays yours unless `0513` |
 

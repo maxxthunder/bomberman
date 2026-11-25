@@ -8,7 +8,7 @@ Prior art: the GameFAQs "Bomberman Hero" cheats page and a second page on the ga
 planet and the Start presses for the bonus stages; the debug-flag code with its action menu and in-game menu, and the
 checkerboard test maps). Marks: ★ **New** (in neither), **Known**.
 
-![](img/hero/title.png) ![](img/hero/title_jp.png)
+![Title screen](img/hero/title.png) ![Title screen (Japan)](img/hero/title_jp.png)
 
 | Dump | Game code | Debug menu tag |
 |---|---|---|
@@ -42,27 +42,27 @@ a Start code, but it sets the Bonus entry below, not this flag.
 
 | Line | What it does | |
 |---|---|---|
-| GAME START 0-7 | restarts with a ready-made save in file 4: 1-4 Planets 2-5, 5 Garaden map 7 of 7, 6 Gossick with everything, 7 Garaden with 23 of 24; 0 a normal boot | ![](img/hero/game_start.png) |
+| GAME START 0-7 | restarts with a ready-made save in file 4: 1-4 Planets 2-5, 5 Garaden map 7 of 7, 6 Gossick with everything, 7 Garaden with 23 of 24; 0 a normal boot | ![Action menu: GAME START 1-7: the file select after GAME START 6, and its boss stage](img/hero/game_start.png) |
 | MAP NUMBER 00-BF | loads that map | ![Map B3](img/hero/map_b3.png) |
 | MAP TEST | loads the map without its collision and floor data: HUD on black | |
 | CAMERA TYPE 0-10 | the camera number: 2 the map's own, 4 close from the far side, 6 high side view, 7 low from outside | ![4 and 6](img/hero/camera.png) |
 | TITLE TEST | an empty case | |
-| ENTRY EDIT | an object editor; its SAVE MODE prints to a routine that is empty in the released game | ![](img/hero/entry_edit.png) |
+| ENTRY EDIT | an object editor; its SAVE MODE prints to a routine that is empty in the released game | ![An object-placement editor running on the chosen map](img/hero/entry_edit.png) |
 | MUSIC NUMBER, SOUND NUMBER | play 0-100 hex | |
 | DEMO 0-9 | cutscenes | ![1 and 2](img/hero/demo.png) |
-| SHOCK TEST | Rumble Pak test | ![](img/hero/shock_test.png) |
+| SHOCK TEST | Rumble Pak test | ![A Rumble Pak test: TOTAL TIME, ON TIME, OFF TIME](img/hero/shock_test.png) |
 
 ### The in-game menu: pause, then L
 
-![](img/hero/ingame_menu.png) ![LIGHT EDIT and FOG EDIT](img/hero/light_fog.png)
+![(MAIN MENU): TIMER BAR, DEBUG DISPLAY MODE, NO DAMAGE, NO ATTRIBUTE, G BUTTON DEBUG, BOM, FIRE, DISPTYPE](img/hero/ingame_menu.png) ![LIGHT EDIT and FOG EDIT](img/hero/light_fog.png)
 
 | Line | Address | Effect |
 |---|---|---|
-| TIMER BAR | `8016E3E4` | a frame-time bar ![](img/hero/timer_bar.png) |
-| DEBUG DISPLAY MODE | `8016E3F7` | 1 position and STAGE/AREA/MAP/CLEAR, 2 player and camera ![](img/hero/display_modes.png) |
+| TIMER BAR | `8016E3E4` | a frame-time bar ![A frame-time bar with three counters along the bottom of the screen](img/hero/timer_bar.png) |
+| DEBUG DISPLAY MODE | `8016E3F7` | 1 position and STAGE/AREA/MAP/CLEAR, 2 player and camera ![In-game debug menu: DEBUG DISPLAY MODE: mode 1 with the timer bar, and mode 2](img/hero/display_modes.png) |
 | NO DAMAGE | `8016E3FC` (Japan `8016E404`) | no damage; works without the debug flag ![Enemy contact without and with](img/hero/no_damage_enemy.png) |
-| NO ATTRIBUTE | `8016E404` (Japan `8016E406`) | floor types stop working: exits, currents and lifts; spikes and hot plates still hurt ![](img/hero/no_attribute.png) ![Spikes, off and on](img/hero/no_attribute_spikes.png) |
-| G BUTTON DEBUG | `8016E40C` | hold Z to fly, A up, B down; Z + L ends the map; works without the debug flag ![](img/hero/g_button.png) |
+| NO ATTRIBUTE | `8016E404` (Japan `8016E406`) | floor types stop working: exits, currents and lifts; spikes and hot plates still hurt ![Floor types stop working: an exit floor no longer ends the stage](img/hero/no_attribute.png) ![Spikes, off and on](img/hero/no_attribute_spikes.png) |
+| G BUTTON DEBUG | `8016E40C` | hold Z to fly, A up, B down; Z + L ends the map; works without the debug flag ![G BUTTON DEBUG](img/hero/g_button.png) |
 | BOM, FIRE | `8016523F`, `80165240` | extra bombs and fire, 0-3; fire scales the blast 0.60-1.50 ![Fire 0 and 3](img/hero/fire_byte.png) |
 | DISPTYPE | `80177974` | what is drawn in the distance on some maps ![Map 2B at 0 and 3](img/hero/disptype.png) |
 
@@ -77,9 +77,9 @@ Held RAM writes in BizHawk, written in GameShark form; none was run on a GameSha
 | Fire 3 | `80165240 0002` | `8016523A 0002` | ![Japan](img/hero/gs_stats_jp.png) |
 | 50 gems | `80165241 0032` | `8016523B 0032` | |
 | Health 2 bars | `80165244 0002` | `8016523E 0002` | |
-| 7 lives | `80165243 0007` | `8016523D 0007` | ![](img/hero/gs_lives.png) ![](img/hero/gs_lives_jp.png) |
-| No damage | `8016E3FC 0001` | `8016E404 0001` | ![Fall penalty without and with](img/hero/gs_no_damage.png) ![](img/hero/gs_no_damage_jp.png) |
-| Fly with Z | `8016E40C 0001` | `8016E40C 0001` | ![](img/hero/gs_fly.png) |
+| 7 lives | `80165243 0007` | `8016523D 0007` | ![7 lives](img/hero/gs_lives.png) ![7 lives](img/hero/gs_lives_jp.png) |
+| No damage | `8016E3FC 0001` | `8016E404 0001` | ![Fall penalty without and with](img/hero/gs_no_damage.png) ![No damage](img/hero/gs_no_damage_jp.png) |
+| Fly with Z | `8016E40C 0001` | `8016E40C 0001` | ![Hold Z to fly: A rises, B sinks, the stick moves; Z + L ends the map](img/hero/gs_fly.png) |
 
 No damage held against the fall penalty on all three ROMs, and against enemy contact and two bosses on the US ROM.
 The map number (`8016E428`, Japan `8016E420`) is read only when a
@@ -89,29 +89,29 @@ map loads, so there is no one-line warp; MAP NUMBER in the action menu is the wa
 
 - **Planet 6, Gossick.** Save flag bit 1 (record `+44`) is set at a stage clear when all 24 collectible bits are held
   and every stage of Planets 1-5 has a score of 5. With it, and Garaden cleared, the planet select and the Score
-  screen show six planets. ![Without and with the flag](img/hero/gossick.png) ![](img/hero/score_planets.png)
+  screen show six planets. ![Without and with the flag](img/hero/gossick.png) ![With it, and Garaden cleared, the planet select and the Score screen show six planets](img/hero/score_planets.png)
   On the US ROM the game set the flag itself: on a file one stage short, that stage was finished with a score of 5
   (finish and score forced), the flags byte went `05` → `07` by the game's own store, a scene of the planets played
   with no text, and Gossick was there after a power cycle. With a low score the flag stayed off.
   ![The tally, the scene, and after a power cycle](img/hero/gossick_earned.png)
-  Gossick's third stage is listed as Vs.???? even once cleared. ![](img/hero/vs_unknown.png)
+  Gossick's third stage is listed as Vs.???? even once cleared. ![Gossick's third stage is listed as Vs.???? even once cleared](img/hero/vs_unknown.png)
 - **Options.** Slider Race needs three planets with every stage at 5, Golden Bomber five, Millian's Treasure Hunt all
   six. The game calls such a planet Bomber Hero · Gold (`800697F0` sums the stage ranks against a table at US ROM
-  `0FE120`; the top step is five times the stage count). ![](img/hero/gold_medal.png) Any five count for Golden
+  `0FE120`; the top step is five times the stage count). ![The game calls such a planet Bomber Hero · Gold (800697F0 sums the stage ranks against a table at US ROM 0FE120; the top step is five times…](img/hero/gold_medal.png) Any five count for Golden
   Bomber: Gossick is the sixth planet and nothing tests its clear on its own. Shown by writing scores: three gold
   planets plus a gold Gossick give no Golden Bomber, four plus a gold Gossick do.
   ![Three gold planets and a gold Gossick, and four and a gold Gossick](img/hero/options_gossick.png)
   In Japan the Treasure Hunt opens once Gossick's three stages are cleared at any rank, even with four gold planets.
   ![Japan: five gold planets and no Gossick, and four with Gossick](img/hero/options_jp_rule.png) ![Four planets, and six](img/hero/options.png) ![Two, three and five](img/hero/options_2_3_5.png)
-  - Slider Race: a timed race against a rival on the Bomber Slider. ![](img/hero/slider_race.png)
-  - Golden Bomber: three scored stages as a gold Bomberman (maps `6F`, `70`, `65`). ![](img/hero/golden_bomber.png)
-  - Millian's Treasure Hunt: the planets again, looking for 24 treasures. ![](img/hero/treasure_hunt.png)
+  - Slider Race: a timed race against a rival on the Bomber Slider. ![A timed one-on-one Bomber Slider race against a rival](img/hero/slider_race.png)
+  - Golden Bomber: three scored stages as a gold Bomberman (maps `6F`, `70`, `65`). ![A gold Bomberman plays three scored stages of his own](img/hero/golden_bomber.png)
+  - Millian's Treasure Hunt: the planets again, looking for 24 treasures. ![The planets are replayed to find 24 treasures](img/hero/treasure_hunt.png)
     The treasures are 24 bits of the save record (`+48`-`+4A`). When the set becomes complete during a Treasure Hunt
     stage the game plays map `B0`, a celebration at Millian's castle, and returns to Options; no flag is set. Shown
-    by writing the three bytes in a stage and forcing the finish. ![](img/hero/treasure_all.png)
+    by writing the three bytes in a stage and forcing the finish. ![Treasure Hunt: find all 24 treasures: the pause screen at 8/8 three times, and the scene](img/hero/treasure_all.png)
   - Slider Race and Golden Bomber wrote nothing to the save file in the runs made. The text has one time line,
     "Your time is", and no best-time or score-table wording.
-  - In the Sound Test, holding C-Left or C-Right turns the band, and C-Down turns it back. ![](img/hero/sound_test.png)
+  - In the Sound Test, holding C-Left or C-Right turns the band, and C-Down turns it back. ![In the Sound Test, holding C-Left or C-Right turns the band, and C-Down turns it back](img/hero/sound_test.png)
 - Holding B throws more bombs at once: one after a 20-frame hold, two after 150, four after 300, whatever the bombs
   byte holds.
 - Flag bits 0 and 2 are set when Garaden and Gossick are cleared; nothing was found that reads them.
@@ -122,10 +122,10 @@ map loads, so there is no one-line warp; MAP NUMBER in the action menu is the wa
 map number in the code. Loaded with MAP NUMBER on the US ROM.
 
 - `71`-`7C`, `7E`: checkerboard test rooms. ![71, 7B, 7C and 7E](img/hero/test_rooms.png)
-- `BC`-`BF` and `6D`. ![](img/hero/maps_bc_6d.png)
+- `BC`-`BF` and `6D`. ![A blue-brick room with a red curtain wall, four times over, and a starfield with no floor](img/hero/maps_bc_6d.png)
 - `01 07 14 1A 20 24 2C 34 3A 3F 48 4B 56 5B 60`: one spare room beside each group of stages.
   ![01, 2C, 4B and 60](img/hero/spare_rooms.png)
-- `26` and `7D`, both tagged as stage 3-1-1. ![](img/hero/maps_26_7d.png)
+- `26` and `7D`, both tagged as stage 3-1-1. ![An alternate first room for Planet 3's first stage, and a Bomber Copter scene in the same canyon](img/hero/maps_26_7d.png)
 
 Not ruled out: a map number stored through a computed pointer, or an exit index past the end of a list.
 
@@ -218,7 +218,7 @@ intro movie that follows did nothing. ![The US licence screen](img/hero/bonus_co
 The mission, on the US ROM: `B5` the briefing, `B6` the Bomber Jet takes off, `B7` it flies to a planet, the stages
 `2B`, `49` and `54` each with a Clear Points tally, `B8` the jet flying home, `B9` the landing with a Total Score
 box, then the file select with the cursor back on Bonus. The three stages were ended with the debug finish, not
-played. ![](img/hero/white_bomb_mission.png) ![](img/hero/white_bomb_scenes.png)
+played. ![White bomb mission](img/hero/white_bomb_mission.png) ![White bomb scenes](img/hero/white_bomb_scenes.png)
 ![Maps 49 and 54](img/hero/bonus_stages.png) ![The landing and the Total Score](img/hero/bonus_end.png)
 
 - Mode 4 takes the same branches as Slider Race and Golden Bomber: no planet or stage select, no rank stored and no
@@ -227,7 +227,7 @@ played. ![](img/hero/white_bomb_mission.png) ![](img/hero/white_bomb_scenes.png)
 - Maps `2B`, `49` and `54` are tagged 5-2-1 to 5-2-3, an area with no area picture and no stage-name labels.
 - The briefing in Japan reads "Good work, White Bomber! Here is your next mission. Destroy the enemy's secret base
   on Planet Bonbori!" The US and European line, "The secret in Bomber Star will be destroyed!", turns it round.
-  ![](img/hero/bonus_briefing_jp.png)
+  ![Destroy the enemy's secret base on Planet Bonbori!" The US and European line, "The secret in Bomber Star will be destroyed!", turns it round](img/hero/bonus_briefing_jp.png)
 - Addresses: cursor `80333424` (Japan `803333E4`), mode byte `80177630` (Japan `8017761C`). Writing the cursor to 6
   on the file select and pressing A reaches the mission without the code.
 
@@ -236,7 +236,7 @@ played. ![](img/hero/white_bomb_mission.png) ![](img/hero/white_bomb_scenes.png)
 A developer screen with no caller anywhere (`80020550`, `80020844`). Run by writing the two scene callbacks
 (`8016526C`, `80165274`). It shows each port's Controller Pak status and a note list, and offers PAK DATA WRITE,
 PAK DATA READ, EEPROM DATA WRITE and EEPROM DATA READ. EEPROM DATA WRITE fills the first `200` bytes of the save
-memory with a test pattern and so erases all four files. ![](img/hero/backup_test.png)
+memory with a test pattern and so erases all four files. ![A developer test of the Controller Pak and the cartridge's save memory that nothing in the game calls](img/hero/backup_test.png)
 
 ## Other leftovers
 
@@ -261,7 +261,7 @@ memory with a test pattern and so erases all four files. ![](img/hero/backup_tes
   loaded. Checked on the US ROM only.
 - Stage and area names are pictures, not text. Gossick's "Vs.????" is a drawn label with no second, revealed name.
 - A design chart headed "Bomber Base" in the corner of the US and European font texture (US ROM `64C3C0`).
-  ![](img/hero/font_chart.png)
+  ![A design chart headed "Bomber Base" in Japanese and English, left in the corner of the font texture](img/hero/font_chart.png)
 - "sbrk : can not change data segment space allocation!" and the editor's `<SAVE>` output lines.
 
 ## Region differences

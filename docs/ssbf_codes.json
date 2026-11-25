@@ -6,7 +6,7 @@
    "jp"
   ],
   "verified": "emu",
-  "note": "Pick Mami or Lewisia on the player select, then confirm the handicap stars with A or C while X, Y and Z are held. The costume shows on the select screen, in the VS intro and in the match. It works once that character has earned it: finish Story Mode with her on RANK HARD, TIME 60, the handicap at its default or lower, and no continue. Once earned, a computer Mami or Lewisia wears it one time in three. Played in BizHawk with the earned flag (06041FD2) held; the condition is read from the program. Picture: Mami and Lewisia, as normal and with X+Y+Z.",
+  "note": "Pick Mami or Lewisia on the player select, then confirm the handicap stars with A or C while X, Y and Z are held. The costume shows on the select screen, in the VS intro and in the match. It works once that character has earned it: finish Story Mode with her on RANK HARD, TIME 60, the handicap at its default or lower, and no continue. Once earned, a computer Mami or Lewisia wears it one time in three. Earned in BizHawk by finishing Story Mode on HARD and TIME 60 with Mami and with Lewisia, each opponent's health set to 0 once per match and everything else played with the pad; the clear set the flag (06041FD2, VS 0607060E) and, after it, X+Y+Z on the Battle select gave Mami the black hair and blue dress, and after Lewisia's clear, Lewisia the short brown hair. Picture: Mami and Lewisia, as normal and with X+Y+Z.",
   "section": "Secrets",
   "img": "costumes.png"
  },
@@ -39,19 +39,31 @@
    "jp"
   ],
   "verified": "emu",
-  "note": "The clear must be on RANK NORMAL or HARD with the handicap at its default or lower; it is kept in the save file. Played in BizHawk with the flag (06041FD1) held: a 15th face, デラル, appears and the cursor can reach it. The condition is read from the program. Picture: the select screen without and with Deral.",
+  "note": "The clear must be on RANK NORMAL or HARD with the handicap at its default or lower; it is kept in the save file. Earned in BizHawk by three Story clears on HARD (Shirobon, Mami, Lewisia), each opponent's health set to 0 once per match: each clear set the flag (06041FD1, VS 060705C2), and Deral then turned up as a computer fighter in Battle. With the flag held, a 15th face, デラル, appears and the cursor can reach it. The condition is read from the program. Picture: the select screen without and with Deral.",
   "section": "Secrets",
   "img": "deral.png"
  },
  {
-  "code": "Win more than 49 Survival matches with the handicap lowered",
-  "effect": "Sets a save flag the program uses to let L+R raise a fighter's power",
+  "code": "Finish Story Mode",
+  "effect": "Each fighter has an ending picture of their own, then the staff roll",
   "versions": [
    "jp"
   ],
-  "verified": "static",
-  "note": "With the flag (06041FD3) set, L and R held together should raise a power value and play a sound. Held in a Battle match in BizHawk with the flag set, nothing changed: the effect is unconfirmed. Read from the program.",
-  "section": "Secrets"
+  "verified": "emu",
+  "note": "Fifteen endings, streams S16 to S30 picked by the fighter (table 0608C6F8), then S43, the staff roll. Played in BizHawk on HARD with Shirobon and Mami, each opponent's health set to 0 once per match and everything else played with the pad. Picture: Shirobon's and Mami's endings.",
+  "section": "Secrets",
+  "img": "story_endings.png"
+ },
+ {
+  "code": "Win 50 Survival matches in a row with the handicap lowered",
+  "effect": "Survival ends with a picture of Mami and Lewisia, and from then on L+R held while pressing C lifts a giant bomb",
+  "versions": [
+   "jp"
+  ],
+  "verified": "emu",
+  "note": "The flag (06041FD3) is set right after Player 1's 50th straight Survival win (VS 06070982) when the handicap is 1 or lower; the default is 2, one Left on the handicap screen lowers it. The run then ends on a 結果 50人抜き result and a full-screen picture of Mami and Lewisia. Once the flag is set, C pressed with L and R held and a bomb in stock fills the special gauge at once (VS 060802BC) and the fighter lifts a giant bomb over his head instead of dropping one; nothing checks the mode. How to throw it was not found. Earned in BizHawk with the pad, each opponent's health set to 0 once per match; the giant bomb was seen in a new Survival match with nothing written. Picture: C alone, and C with L+R held.",
+  "section": "Secrets",
+  "img": "survival_giant_bomb.png"
  },
  {
   "code": "Title menu (demo)",
@@ -82,7 +94,7 @@
    "demo"
   ],
   "verified": "static",
-  "note": "Every other model set's name appears in the program; VIM appears nowhere. They are the three oldest files on both discs (1997-06-30), a month before the next. Read from the disc. Picture: the texture file read as raw 32-pixel-wide images, not the model as drawn.",
+  "note": "Every other model set's name appears in the program; VIM appears nowhere. They are the three oldest files on both discs (1997-06-30), a month before the next. In BizHawk, renaming a fighter's model to KUR in the win scene's model list drew Kurobon, but renaming it to VIM left the scene black: that scene can't load the set either. Read from the disc. Picture: the texture file read as raw 32-pixel-wide images, not the model as drawn.",
   "section": "unused",
   "img": "vim_textures.png"
  },
@@ -97,20 +109,6 @@
   "note": "A 126 KB texture file dated 1997-07-29 whose name appears nowhere in the program. Read from the disc. Picture: the file read as raw images.",
   "section": "unused",
   "img": "mp00_textures.png"
- },
- {
-  "code": "P_P\\S03.DAT",
-  "effect": "A 7-second stream filed in the wrong folder, where the game can't find it",
-  "versions": [
-   "jp",
-   "demo"
-  ],
-  "verified": "static",
-  "note": "The program's stream list names S00.DAT to S43.DAT in the disc's root, but S02, S03 and S31 to S42 aren't there; an S03.DAT sits in the P_P folder among the character files instead. Which streams the program asks for was not traced. Read from the disc; converted to sound here.",
-  "section": "unused",
-  "audio": [
-   "ssbf/S03.mp3"
-  ]
  },
  {
   "code": "06041FD1 = 01",

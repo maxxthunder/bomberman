@@ -2,6 +2,25 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.14.0 (2026-11-25)
+- New family: PlayStation.
+- New game: Bomberman Fantasy Race. Pause codes and five cut ones, how Highway Star Road is earned, a snow code, the
+  endings and the extra movie after them, a debug item picker and free camera, unused data, and cheats.
+- Bomberman B-Daman: Battle Stage 2 in a real Battle (`7E1F50:01`), the ending and when it plays, how Special and ????
+  end, ????'s faster marble, the shuffled level order, an unused screen set and six unused songs.
+- Saturn Bomberman: from world 2 on, the area map leads back to any earlier world; the boss banner; what the スカ item
+  does. Bomberman SS: the stage editor's save and load, DATA LOAD and the Master Game editor, played.
+- Saturn Bomberman Fight!!: Deral, both costumes and Survival's 50-win giant bomb earned in play; each fighter's
+  ending; which streams the game plays.
+- Bomberman 64: The Second Attack!: the two endings, the shop's ending items, and the computer fighters each Survival
+  level adds.
+- Bomberman 64 (2001): the 12-medal gate, the director, attraction medals, the debug menu followed through, and the
+  save layout.
+- Bomberman GB 2: a cheat that survives blasts and monsters. Bomberman Max 2: each version keeps its partner's stage
+  hints. Bomberman '94: the clock item.
+- The page loads faster: each game's details load when the game is opened.
+- Every picture has a description, and a card reached by its link no longer flashes when reduce motion is on.
+
 ## 2.13.0 (2026-11-21)
 - New game: Saturn Bomberman Fight!!. Alternate costumes for Mami and Lewisia (X+Y+Z), a hidden picture menu in
   Puipui's reward scene (Up+Left+R+X), Deral and the other unlocks, win-streak rewards, the demo disc's locked modes,

@@ -241,5 +241,20 @@
   "section": "region",
   "note": "Japan writes one kana (a mark row and a character row) every 10 frames (00:23E9 CP $08, two-row loop at 00:1B08 / 00:23FF); the US writes one letter every 5 frames in one row (00:23C8 CP $04, the row loop removed, line length $14 -> $28 at 00:16AC, 00:1D44, 00:23AB). Mesen: the text pointer $C1CF moves 1 byte every 5 frames in the US and 2 bytes every 10 frames in Japan.",
   "img": "intro_text_us_jp.png"
+ },
+ {
+  "code": "C114 = 01",
+  "effect": "The bomber survives blasts and monsters, though not the time limit",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "The byte is the lock the game raises when a boss's hit counter runs out (01:5C43, 01:6763); while it is set, the blast check at 01:495A skips the player. Held every frame in Mesen on the US ROM: he survives blasts, his own included (the check skipped 593 times of 593), touching monsters in 1-1 and the world 1 boss (3,600 frames with no death while the control run lost every life), and Select no longer gives up. The time limit still kills him (00:28F8 never reads it). Forced stage ends advanced normally through world 1; a stage cleared by its exit and a boss killed with it held were not tried. Not run on a GameShark. Picture: the same frame without and with the byte held, after a bomb goes off.",
+  "section": "cheat",
+  "img": "cheat_c114_hit_lock.png",
+  "devices": {
+   "GameShark": "010114C1"
+  }
  }
 ]

@@ -14,7 +14,7 @@ Prior art: a page on the game's debug material (in `res/`: the two unused Charab
 | Bomberman Max 2 - Red Advance (USA), (Europe) | `AMYE`, `AMYP` |
 | Bomberman Max 2 - Bomberman Version, Max Version (Japan) | `AMHJ`, `AMYJ` |
 
-![](img/max2/title.png) ![](img/max2/title_red.png)
+![Title screen](img/max2/title.png) ![Title screen red](img/max2/title_red.png)
 
 ## How the game is laid out
 
@@ -36,35 +36,35 @@ MINIGAME SELECT, or 3 for BONUSGAME SELECT (Europe `03004A4C`, `03002268`). The 
 ![Japan and Europe](img/max2/debug_select_jp_eu.png)
 
 - MINIGAME SELECT: NAWATOBI (Jump the Jump Rope), MATOATE (the bomb kick), KENKENPAPA (Hop Scotch), NAKAMASAGASI (the
-  find game). ![](img/max2/minigames.png)
+  find game). ![MINIGAME SELECT and BONUSGAME SELECT: the eight games: the four minigames](img/max2/minigames.png)
 - BONUSGAME SELECT: BAROMDARAKE (the Balloms), MOGURAHOREHORE (the digging game), JUMPRACE, BLOCKKICK.
-  ![](img/max2/bonusgames.png)
+  ![BONUSGAME SELECT: BAROMDARAKE (the Balloms), MOGURAHOREHORE (the digging game), JUMPRACE, BLOCKKICK](img/max2/bonusgames.png)
 
 ## ★ The complete save file
 
 A routine at `08002670` (Europe `0800284C`) that nothing calls or points to copies a built-in file into the save.
 There are two: `0806BC48` has all 100 stages cleared and 24 Charaboms; `0806BF48` has only this version's 80 stages
 and all 30 Charaboms. Written into the save memory at power-on, the first shows 100% on File 1, and Red Advance's
-stage 1-06 opens in Blue Advance and plays. ![](img/max2/complete_file.png) ![Red's 1-06 in Blue](img/max2/red_stage_in_blue.png)
-The second skips from 1-05 to 1-07. ![](img/max2/ownside_file.png)
+stage 1-06 opens in Blue Advance and plays. ![Complete save file (unused loader at 08002670): the file, and 1-06 open on the map](img/max2/complete_file.png) ![Red's 1-06 in Blue](img/max2/red_stage_in_blue.png)
+The second skips from 1-05 to 1-07. ![The second skips from 1-05 to 1-07](img/max2/ownside_file.png)
 
 ## Charaboms
 
 - **Fly Shark and Elemouse** (Known): numbers 29 and 30, level 85, in every version, and no stage gives them. Own them
-  with `02005CC0` and `02005CD0` = 1. ![](img/max2/unused_charaboms.png) Ridden, they appear on the stage, but the
-  stage froze every time. ![](img/max2/unused_ridden.png)
+  with `02005CC0` and `02005CD0` = 1. ![Charabom select: Fly Shark and Elemouse: both cards](img/max2/unused_charaboms.png) Ridden, they appear on the stage, but the
+  stage froze every time. ![Ridden, they appear on the stage, but the stage froze every time](img/max2/unused_ridden.png)
 - ★ **Legendaries**: 100 jumps in Jump the Jump Rope win KameKing in Blue Advance and Bomberman Version, Th. Liger in
   Red Advance and Max Version. Shown with the counter (`0200016C`) at 99 and one real jump.
-  ![](img/max2/jump_rope_100.png)
+  ![Jump the Jump Rope: 100 jumps: Blue, and Red](img/max2/jump_rope_100.png)
 - ★ **Merge** works on one cart: two Charaboms of different groups (dragon, sea, Pommy, beast) make Shargon,
   P. Dragon, Elefandon, Sparkun, Rhinaus or P. Fangs; the same group is refused. A partner over link sending a
-  legendary or Fly Shark or Elemouse passes it on as the result (read from the code). ![](img/max2/merge.png)
+  legendary or Fly Shark or Elemouse passes it on as the result (read from the code). ![Merge on one cart: refused, picked, and the merge](img/max2/merge.png)
 
 ## Cheats
 
 | Effect | Write | |
 |---|---|---|
-| 9 lives, 8 bombs, fire 8 | `02008098`=0009, `02000051`=08, `02000053`=08 | ![](img/max2/cheat_status.png) |
+| 9 lives, 8 bombs, fire 8 | `02008098`=0009, `02000051`=08, `02000053`=08 | ![02008098 = 0009 (16-bit) + 02000051 = 08 + 02000053 = 08: the HUD, and a long blast](img/max2/cheat_status.png) |
 | Own Charabom id | `02005B00` + 16 × id = 0001 | |
 
 Written once in memory in BizHawk; not tried as encrypted GameShark or Action Replay codes.
@@ -81,15 +81,16 @@ Not searched: pause, Charabom select, the stage map and the link modes. There is
 - Fly Shark and Elemouse.
 - "battle mode programming by fuzzball" at `08077FF8`, and the link library's ids `MultiSioSync4Sio32Load010308` and
   `Sio32MultiLoad010214`.
-- Each version keeps the other's legendary prize message, with nothing pointing to it.
+- Each version keeps the other's legendary prize message and its five stage hints, with nothing pointing to them
+  (Blue Advance US `081749BA`, Red Advance US `08174CC0`).
 
 ## Versions and regions
 
 - Blue and Red: the player (Bomberman or Max), 20 stages each, the legendary and the last lines of the story.
 - Boot: the US shows Majesco and Hudson; Europe Vivendi Universal, Majesco, Hudson and a language select; Japan
-  only Hudson. ![](img/max2/boot.png)
-- Japan's title names the versions in katakana and has no Nintendo licence line. ![](img/max2/title_bm.png)
-  ![](img/max2/title_max.png)
+  only Hudson. ![Boot and title: the US boot, Europe's two screens and Japan's](img/max2/boot.png)
+- Japan's title names the versions in katakana and has no Nintendo licence line. ![Japan's title names the versions in katakana and has no Nintendo licence line](img/max2/title_bm.png)
+  ![Japan's title names the versions in katakana and has no Nintendo licence line](img/max2/title_max.png)
 - Europe's memory addresses move (above).
 
 ## Multiboot

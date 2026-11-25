@@ -8,7 +8,7 @@ Prior art: the GameFAQs "Bomberman Quest" cheats page and a second page on the g
 code, the stage and enemy labels, the Super Game Boy 2 battle border, the hidden characters and the dancer).
 Marks: ★ **New** (in neither), **Known**.
 
-![](img/quest/title.png) ![](img/quest/title_jp.png)
+![Title screen](img/quest/title.png) ![Title screen (Japan)](img/quest/title_jp.png)
 
 | | USA | Japan |
 |---|---|---|
@@ -37,11 +37,11 @@ check, so the bit is always cleared there. ![US: Select on the title does nothin
 The window is strict: both buttons down from controller poll 47 to 165, the whole logo state. One poll late, one early
 or a one-frame gap loses it. ![In the window, and one poll late](img/quest/code_window_jp.png)
 
-- Then press Select on the title: the test menu. ![](img/quest/code_test_menu_jp.png)
+- Then press Select on the title: the test menu. ![*TEST MODE*: a developer menu with a tile viewer, a sound test, a colour test and the ending](img/quest/code_test_menu_jp.png)
 - Or keep Select held, add Down, press Start, and press A on the first menu line: a new game with 10 hearts of HP
-  and every item. ![](img/quest/code_debug_game_jp.png)
+  and every item. ![Hold A + Select from power-on; keep Select held, add Down, press Start, then A on the first menu line: the first screen and the weapon list](img/quest/code_debug_game_jp.png)
 
-On the US ROM the same things need the bit held on: GameShark `010134C2`. ![](img/quest/debug_game_us.png)
+On the US ROM the same things need the bit held on: GameShark `010134C2`. ![Debug new game on the US ROM: 10 hearts of HP and every item](img/quest/debug_game_us.png)
 
 ## ★ The test menu
 
@@ -52,10 +52,10 @@ SAVE counters from the save file, and the build stamp.
 
 | Button | Screen | |
 |---|---|---|
-| A | PCG MAP: 26 tile sets, Left/Right to change | ![](img/quest/test_pcg.png) |
-| Start | SOUND TEST: BGM_81-BGM_F2 (39), SE_8E-SE_DC (67); A plays | ![](img/quest/test_sound.png) |
-| Up | COLOR TEST: R, G, B levels 0-`$1F` and the 15-bit word | ![](img/quest/test_color.png) |
-| Down | the true ending and staff roll | ![](img/quest/test_ending.png) |
+| A | PCG MAP: 26 tile sets, Left/Right to change | ![Test menu: A: sets 0 and 1](img/quest/test_pcg.png) |
+| Start | SOUND TEST: BGM_81-BGM_F2 (39), SE_8E-SE_DC (67); A plays | ![*SOUND TEST*: 39 music tracks (BGM_81 to BGM_F2) and 67 sound effects (SE_8E to SE_DC)](img/quest/test_sound.png) |
+| Up | COLOR TEST: R, G, B levels 0-`$1F` and the 15-bit word | ![*COLOR TEST*: mix a 15-bit colour from R, G and B levels](img/quest/test_color.png) |
+| Down | the true ending and staff roll | ![Plays the true ending and the staff roll](img/quest/test_ending.png) |
 | Select | back to the title | |
 
 Left over in the bank with no reference: `LOAD =`, `STAGE=`, `ENEMY=`, `A     (BG_PCG)`, `B     (SPR_CHR)`,
@@ -67,9 +67,9 @@ third screen slot is a null pointer: a stage select and sprite viewer were taken
 The ending code (`22:4205`) tests the captured bit (bit 6) of the 51 monster flags `$CEB2-$CEE4`.
 
 - All set: "Bomberman's true enemy... The Chaos Bomber!", a talk screen, and his fight on interior screen `$1B`.
-  ![](img/quest/chaos_bomber.png) ![Leave at the shuttle, and the fight](img/quest/shuttle_chaos.png)
+  ![The Chaos Bomber!", a talk screen, and his fight on interior screen $1B](img/quest/chaos_bomber.png) ![Leave at the shuttle, and the fight](img/quest/shuttle_chaos.png)
 - Otherwise: "?? Is that really the end?", the staff roll, then "Next time, try to capture all the monsters?".
-  ![](img/quest/endings.png) ![](img/quest/ending_try_all.png)
+  ![Capture all 51 monsters: the normal ending and the Chaos Bomber reveal](img/quest/endings.png) ![Ending try all](img/quest/ending_try_all.png)
 
 The check runs when Bomberman answers Leave at the Bomber Shuttle (overworld `$1B`) with the four commander flags
 set. Played on both ROMs by setting the flags and walking to the shuttle with the no-damage bit held. The fight was
@@ -93,7 +93,7 @@ death takes over a second before Game Over, so a last hit landed as his last hea
 
 The ending: "After an epic battle, Bomberman defeats the mighty Chaos Bomber!", Bomberman waving in the cockpit,
 "End", the staff roll and the title. The game saves by itself during it, and flag 53 ends as `$E0`.
-![](img/quest/end_3.png) ![The same ending started by hand in an earlier round](img/quest/end_true.png)
+![The game saves by itself during it, and flag 53 ends as $E0](img/quest/end_3.png) ![The same ending started by hand in an earlier round](img/quest/end_true.png)
 
 ## ★ Hidden characters
 
@@ -101,14 +101,14 @@ Monster flags 54-56 are three hidden characters to duel, standing in the command
 
 | Flag | Where | Needs | |
 |---|---|---|---|
-| 54, Mami | Water Commander's room | Water and Electro commanders beaten | ![](img/quest/hidden_mami.png) |
+| 54, Mami | Water Commander's room | Water and Electro commanders beaten | ![Go back to the Water, Electro and Hurricane commanders' rooms: Mami's greeting, and her duel](img/quest/hidden_mami.png) |
 | 55 | Electro Commander's room | three commanders and Mami | ![The second and the third](img/quest/hidden_two_more.png) |
 | 56 | Hurricane Commander's room | four commanders and the second | |
 
-Beating one adds a heart of max HP and refills it. ![](img/quest/hidden_heart.png) The characters were reached on
+Beating one adds a heart of max HP and refills it. ![Beating one adds a heart of max HP and refills it](img/quest/hidden_heart.png) The characters were reached on
 the US ROM by setting the flags. Mami's duel was then won with the pad alone from 3 hearts (a Normal Bomb at
 firepower 5 and the Remote Control given beforehand): her HP went 10 to 0, max HP 3 to 4 hearts, flag 54 `$A0` to
-`$B0`, and the second character appeared. ![](img/quest/mami_won.png) She never hurts Bomberman; she stuns with the
+`$B0`, and the second character appeared. ![Mami's duel was then won with the pad alone from 3 hearts (a Normal Bomb at firepower 5 and the Remote Control given beforehand): her HP…](img/quest/mami_won.png) She never hurts Bomberman; she stuns with the
 Hammer, kicks bombs away and digs. Losing is an ordinary Game Over. The second and third duels were won the same way with Gold
 Armor on and no rewinding: the second took 8,800 frames and landed 10 hits on Bomberman, the third 3,550 frames and
 6 hits. Unlike Mami, both do damage with their bombs. The third win took max HP from 9 to 10 hearts; the second
@@ -124,10 +124,10 @@ Power Gloves, Rubber Bomb and Silver Armor. All three kits were read back in the
 
 - A fourth fighter's kit and sprites (`2E:4680`) are complete and unused as a fighter. Its set is the dancer's: the seven
   tiles of her cameo above the shuttle are byte-identical to tiles of it. The duel draws it in another palette.
-  ![](img/quest/hidden_fourth.png)
+  ![The dancer as a fourth duel opponent: a complete kit and sprite set that no screen uses](img/quest/hidden_fourth.png)
 - With the Chaos Bomber's flag captured, a pink character dances above the shuttle. Her object (`11:6D4E`) tests only
   that flag; nothing reads the hidden characters' flags 54-56. Shown both ways by writing flags.
-  ![](img/quest/dancer.png) ![Chaos Bomber beaten alone, and the three hidden characters beaten alone](img/quest/dancer_rule.png)
+  ![Shown both ways by writing flags](img/quest/dancer.png) ![Chaos Bomber beaten alone, and the three hidden characters beaten alone](img/quest/dancer_rule.png)
 - Flag 53 is the Chaos Bomber himself.
 
 ## GameShark codes
@@ -138,29 +138,29 @@ Genie. Every one's compare byte matches in one bank only.
 
 | Code | US | Japan | |
 |---|---|---|---|
-| Test menu at power-on (Game Genie, Europe `187-FDE-B36`) | `187-F2E-B36` | `187-FFE-B36` | ![](img/quest/gg_test.png) |
+| Test menu at power-on (Game Genie, Europe `187-FDE-B36`) | `187-F2E-B36` | `187-FFE-B36` | ![187-F2E-B36: US and Japan](img/quest/gg_test.png) |
 | ★ Test menu on Select (Game Genie, Europe `FF9-CAE-191`) | `FF9-BCE-191` | `FF9-D0E-191` | |
 | ★ No damage (Game Genie) | `189-26A-6EA` | `189-26A-6EA` | |
 | ★ 10 hearts on New Game (Game Genie) | `A02-40B-2AA` + `A02-41B-2AA` | the same | |
 | ★ New Game on screen NN (Game Genie) | `2E2-17D-081` + `NN2-18D-A2C` | `2E1-ACD-081` + `NN1-ADD-A28` | |
 | Test menu on Select | `010134C2` | `010134C2` | |
 | No damage | `018034C2` | `018034C2` | ![Without and with](img/quest/gs_no_damage.png) |
-| Infinite HP | `013082CE` | `013081CE` | ![](img/quest/gs_hp_us.png) ![](img/quest/gs_hp_jp.png) |
-| 10 hearts | `01A081CE` | `01A080CE` | ![](img/quest/gs_maxhp_us.png) ![](img/quest/gs_maxhp_jp.png) |
-| Start on screen NN | `01NN91CE` | `01NN90CE` | ![](img/quest/gs_warp00_us.png) ![](img/quest/gs_warp20_us.png) ![](img/quest/gs_warp20_jp.png) |
+| Infinite HP | `013082CE` | `013081CE` | ![Infinite HP (3 hearts)](img/quest/gs_hp_us.png) ![Infinite HP (3 hearts)](img/quest/gs_hp_jp.png) |
+| 10 hearts | `01A081CE` | `01A080CE` | ![10 hearts of HP](img/quest/gs_maxhp_us.png) ![10 hearts of HP](img/quest/gs_maxhp_jp.png) |
+| Start on screen NN | `01NN91CE` | `01NN90CE` | ![Game and Continue start on screen $00](img/quest/gs_warp00_us.png) ![Game and Continue start on screen $20](img/quest/gs_warp20_us.png) ![Game and Continue start on screen $20](img/quest/gs_warp20_jp.png) |
 
 Written once, not held:
 
-- Item flags `$CF23 + id` = `$10` (Japan `$CF22 + id`): all 60 items. ![](img/quest/all_items.png)
-  ![](img/quest/all_items_2.png)
+- Item flags `$CF23 + id` = `$10` (Japan `$CF22 + id`): all 60 items. ![Item flags $CF23 + id = $10 (Japan $CF22 + id): all 60 items](img/quest/all_items.png)
+  ![Item flags $CF23 + id = $10 (Japan $CF22 + id): all 60 items](img/quest/all_items_2.png)
 - Monster flags `$CEB1 + id` (Japan `$CEB0 + id`), bit 6: the Monsters book fills in. Twelve single flags were
-  checked against the book on both ROMs; the book is not in flag order. ![](img/quest/all_monsters.png)
-- Holding Select in the Monsters book shows a Defeated count. ![](img/quest/book_defeated.png)
+  checked against the book on both ROMs; the book is not in flag order. ![Twelve single flags were checked against the book on both ROMs; the book is not in flag order](img/quest/all_monsters.png)
+- Holding Select in the Monsters book shows a Defeated count. ![The page shows a Defeated count](img/quest/book_defeated.png)
 
 **Screens.** The world is two layers of an 8 by 8 grid, overworld and interior, and a door keeps the id and flips the
 layer. The start-screen code loads the overworld layer only. Overworld: Field `00-03 08-0B 10-13 18-1A`, Forest
 `04-07 0C-0F 14-17 1D-1F`, Peace Town `1B 1C 23 24`, Desert `20-22 28-2B 30-33 38-3B`, Beach `25-27 2C-2F 34-37 3C-3F`.
-Interior `40`-`45` are the six Battle stages. ![](img/quest/zones_1.png) ![](img/quest/zones_2.png)
+Interior `40`-`45` are the six Battle stages. ![Zones 1](img/quest/zones_1.png) ![Zones 2](img/quest/zones_2.png)
 ![Battle stages 0 and 1](img/quest/battle_stages_1.png) ![2 and 3](img/quest/battle_stages_2.png)
 ![4 and 5](img/quest/battle_stages_3.png)
 
@@ -186,7 +186,7 @@ their ids by a run, the rest follow the table order.
 - A second border is sent from one place only (`08:66DE`), after Battle mode's link handshake and only on Super Game
   Boy hardware, so it needs a Super Game Boy with a link port. Shown by a one-byte patch on a copy of the US ROM.
 - Three palette packets (entries 5-7 of the table at `00:1B11`) are never sent.
-  ![](img/quest/sgb_unused_palettes.png)
+  ![Three palette packets in the game's Super Game Boy table that are never sent](img/quest/sgb_unused_palettes.png)
 
 ## ★ Cut pieces
 
@@ -194,12 +194,12 @@ their ids by a run, the rest follow the table order.
   `4A3C`) by its parameter 0-2 (table `11:54F5`). No screen in either ROM places those parameters. One byte of a US
   ROM copy changed (file `$4877F`) stands each in Peace Town. Nothing follows the talk: play resumes in the town and A repeats it.
   The town screens load front-facing tiles of Mami and the second character (`18:6080`) that only these figures draw; the
-  third wears the dancer's tiles, not her own. ![](img/quest/town_third_dancer.png)
-  ![](img/quest/town_after_talk.png)
-  ![](img/quest/town_mami.png) ![The second and third](img/quest/town_two_more.png)
+  third wears the dancer's tiles, not her own. ![The town screens load front-facing tiles of Mami and the second character (18:6080) that only these figures draw; the third wears the…](img/quest/town_third_dancer.png)
+  ![The town screens load front-facing tiles of Mami and the second character (18:6080) that only these figures draw; the third wears the…](img/quest/town_after_talk.png)
+  ![Hidden characters in Peace Town: Mami in town, and her talk](img/quest/town_mami.png) ![The second and third](img/quest/town_two_more.png)
 - **A third pause-menu button.** The main pause menu's cursor `$C3E7` is 0 or 1. Written to 2 with the menu open, A
   draws a third button, still labelled in kana in the US ROM; A on it does nothing.
-  ![](img/quest/pause_third_button.png)
+  ![A greyed button under Equipment and Monsters that the cursor cannot reach, still labelled in Japanese in the US ROM](img/quest/pause_third_button.png)
 - **After-battle lines.** Japan holds lines for each commander after losing (monster `$5D`-`$68`) and Bomberman's
   replies (`$7A`-`$7F`); the US has fillers there. Neither ROM's talk records use them.
 - **Music.** BGM `$81`, `$9F`, `$E0` and `$E1` were played in the sound test with the sound-chip writes logged for
@@ -216,7 +216,7 @@ their ids by a run, the rest follow the table order.
 It needs a second Game Boy: A on the Battle line alone does nothing, and there is no waiting screen. Reached by
 writing the game state: "Transmission error!" and "Select game rules!". The rules are Games, Time, Item Chg and a
 stage, 0-5 or random; the code holds no hidden option or button check. `$CF62-$CF64` are Battle wins, losses and
-rank. ![](img/quest/battle_screens.png)
+rank. ![The rules are Games, Time, Item Chg and a stage, 0-5 or random; the code holds no hidden option or button check. $CF62-$CF64 are Battle…](img/quest/battle_screens.png)
 
 ## Region differences
 
@@ -228,7 +228,7 @@ rank. ![](img/quest/battle_screens.png)
 - Text, from both scripts (512 line pairs compared): signs `$6C` and `$6D` exist only in the US; the US overwrote
   signs `$23` and `$25` and Bomberman lines `$47`, `$48` and `$58` with copies of other lines. Japan's description
   entries `$02` and `$03` read "No. 2 free space" and "No. 3 free space".
-- Japan prints text a character at a time and labels the pause icons in kana. ![](img/quest/pause_icons.png)
+- Japan prints text a character at a time and labels the pause icons in kana. ![Japan prints text a character at a time and labels the pause icons in kana](img/quest/pause_icons.png)
 - The map and object tables are the same in both.
 
 ## ★ Battle over a link cable

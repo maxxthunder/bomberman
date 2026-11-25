@@ -12,7 +12,7 @@ sound-test numbers and the title differences). Marks: ★ **New** (not in it), *
 | Bomberman Tournament (USA, Europe) | `ABSE` |
 | Bomberman Story (Japan) | `ABSJ` |
 
-![](img/tourn/title.png) ![](img/tourn/title_jp.png)
+![Title screen](img/tourn/title.png) ![Title screen (Japan)](img/tourn/title_jp.png)
 
 ## How the game is laid out
 
@@ -31,16 +31,16 @@ sound-test numbers and the title differences). Marks: ★ **New** (not in it), *
 The first state the start-up code sets is `3C` (60, the boot logos) at `08000CBA`. Patching it to `5A` (90) boots
 into TEST SELECT, as the patch `08000CBA 205A` does on all three ROMs. ![US and Japan](img/tourn/test_select.png)
 Without a patch: on New Game the game writes 50 to the state word; holding it at `5A` until the fade ends opens the
-menu. ![](img/tourn/test_select_ram.png) No controller route to state 90 was found: only the menu itself sets the
+menu. ![Quest, New Game, then hold 03004F30 = 0000005A: US, Japan](img/tourn/test_select_ram.png) No controller route to state 90 was found: only the menu itself sets the
 parameter that brings Game Over back to it, and parameters coming from event scripts were not searched.
 
-- **FIELD nnn**: start at warp entry nnn (0-390; 391 and above, an empty grey room). ![](img/tourn/field.png)
-- **MINI GAME 0-3**: race, Ceedrun duel, balloon game, cannon game. ![](img/tourn/mini_games.png)
-- **FLAG SET**: 256 flags a page; A toggles, L and R change page. ![](img/tourn/flag_set.png)
-- **SOUND TEST**: 0-100; 0 and 29-39 are empty, and 100 reads past the table. ![](img/tourn/sound_test.png)
+- **FIELD nnn**: start at warp entry nnn (0-390; 391 and above, an empty grey room). ![TEST SELECT: FIELD nnn: 002, 100, 250 and 391](img/tourn/field.png)
+- **MINI GAME 0-3**: race, Ceedrun duel, balloon game, cannon game. ![TEST SELECT: MINI GAME 0-3: 0 to 3](img/tourn/mini_games.png)
+- **FLAG SET**: 256 flags a page; A toggles, L and R change page. ![TEST SELECT: FLAG SET: the page, and flag 12 set](img/tourn/flag_set.png)
+- **SOUND TEST**: 0-100; 0 and 29-39 are empty, and 100 reads past the table. ![Songs 0 to 100](img/tourn/sound_test.png)
 - **CHAR BOMB** (Karabon pick), **MULTI BOOT** (link send screen), **BATTLE MINI** (fishing), **BATTLE**, **OPENING**,
   **ENDING**, **STAFF ROLL**, **TITLE DEMO**, **GAME OVER**, **POWER ON**, **DATA SAVE**, **DATA LOAD**.
-  ![](img/tourn/test_select_more.png)
+  ![TEST SELECT: the other items: CHAR BOMB, MULTI BOOT, BATTLE MINI and STAFF ROLL](img/tourn/test_select_more.png)
 
 All 16 were run on the US ROM. Only FIELD 002 was picked with the pad; the other FIELD pictures had the entry number
 written. The step sizes and the sound test's exit are read from the code.
@@ -50,7 +50,7 @@ written. The step sizes and the sound test's exit are read from the code.
 | Effect | Write | |
 |---|---|---|
 | 10 hearts, 8 bombs, fire 8, 999 gold | `02035194`=14, `95`=14, `96`=08, `97`=07, `02035198`=03E7, then `0203519C`=FF | ![US and Japan](img/tourn/gs_status.png) |
-| All 25 Karabons | OR `02035296`-`020352A0` with 20 0C 81 F2 28 86 90 25 20 03 81 | ![](img/tourn/gs_karabons.png) |
+| All 25 Karabons | OR `02035296`-`020352A0` with 20 0C 81 F2 28 86 90 25 20 03 81 | ![Write 0x20, 0C, 81, F2, 28, 86, 90, 25, 20, 03, 81 into 02035296-020352A0 (OR): the pick screen on the US ROM and in Japan](img/tourn/gs_karabons.png) |
 | Warp | `030024C6` = warp entry | |
 
 Written once in memory on both ROMs (the US one under the patched menu's FIELD, Japan's after the memory route);
@@ -82,7 +82,7 @@ The cloud is type 33, in world 1. Its setting picks big, small, smallest or shad
 and leaves two small clouds; they die without splitting, and nothing asks for the smallest. Changing the split's two
 form numbers (ROM `080343AC` and `080343B0`, 401 and C01 to 402 and C02) gives the smallest instead.
 ![The cloud, hit, its split, and the patched split](img/tourn/cloud_split.png) Its tiles are packed with the rest of
-the cloud's; those boxed in red were drawn only by the patched split. ![](img/tourn/cloud_tiles.png)
+the cloud's; those boxed in red were drawn only by the patched split. ![Its tiles are packed with the rest of the cloud's; those boxed in red were drawn only by the patched split](img/tourn/cloud_tiles.png)
 
 ## Save layout
 
@@ -104,21 +104,21 @@ were not compared.
 ## Unused content
 
 - Halo versions of the Battle player heads, in video memory; the HUD's head table cannot draw them.
-  ![](img/tourn/dead_icons.png)
+  ![Dead-player heads: the HUD heads and the unused halo heads, from video memory](img/tourn/dead_icons.png)
 - Sound-test numbers 0 and 29-39 are empty. Music 23, 26, 80-86, 89, 90, 93, 96 and 97 is never asked for by a fixed
   number, but some calls pass a variable, so these are not proven unused.
 - World 2 (8 areas, probably the Battle stages) and world 4 (1 area) have no warp-table entry; that is not proof they
   are unused.
-- The cloud's smallest split. ![](img/tourn/cloud_split.png)
+- The cloud's smallest split. ![ROM 080343AC = 0402 + 080343B0 = 0C02: the cloud, hit, the normal split, and the patched split](img/tourn/cloud_split.png)
 - The save signature "BOMBERMAN STORY 11" in every version, and Nintendo's multiboot library IDs dated 010214.
 
 ## Region differences
 
 - Boot: the US and European ROM shows a legal screen, then Activision and Hudson; Japan only Hudson.
-  ![](img/tourn/boot.png)
+  ![Boot: the US and European ROM shows a legal screen, then Activision and Hudson; Japan only Hudson](img/tourn/boot.png)
 - Title: Japan's BOMBERMAN and STORY fly in from opposite sides, then a white flash and a blue burst; the US logo
   slides in as one piece. ![The US logo, and Japan's three steps](img/tourn/title_logos.png)
-- Battle rules: Skulls starts on Burn in the US and Off in Japan. ![](img/tourn/battle_rules.png)
+- Battle rules: Skulls starts on Burn in the US and Off in Japan. ![Battle rules: Skulls: US, Japan](img/tourn/battle_rules.png)
 - The data moves from `0A8` on, but every table compared is the same: the warp table, the world headers, the song
   table, the state table, the debug menu and the RAM addresses.
 

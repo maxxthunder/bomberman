@@ -7,7 +7,7 @@ and checks in BizHawk 2 (Genesis Plus GX core) with the Lua scripts in `tools/me
 RAM addresses are offsets from `$FF0000` (the game keeps `a6` = `$FF0000`). Prior art (a published article and the
 GameFAQs page in `res/`) does not mention this demo at all, so every finding here is marked **unchecked** against it.
 
-![](img/logos/mega8_eu.png)
+![Mega Bomberman – Special 8-Player Demo logo (Europe)](img/logos/mega8_eu.png)
 
 | Dump | MD5 | vs retail Europe |
 |---|---|---|
@@ -21,7 +21,7 @@ page applies to both dumps.
 
 ## What it is
 
-![](img/mega8/splash.png)
+![Splash](img/mega8/splash.png)
 
 The boot screen says (in English, nothing to translate): "Mega Bomberman / special 8-player-demo / created by
 FACTOR 5 / Bomberman ©1990-1993 Hudson Soft / this demo ©1994 Factor 5 / Please insert 2 Sega Team Player Adapters.
@@ -42,7 +42,7 @@ Press start to play." It is not a cut of the retail game (Westone's port) but a 
 - **Eight players**, the same Bomberman in 8 colours (white, black, teal, red, yellow, blue, pink, green), starting
   at cells (1,1) (12,1) (23,1) (7,8) (17,8) (1,15) (12,15) (23,15) (table `$1458`).
 
-![](img/mega8/battle_8p.png)
+![Battle 8p](img/mega8/battle_8p.png)
 
 ### Rules (from the code, checked in play)
 
@@ -51,17 +51,17 @@ Press start to play." It is not a cut of the retail game (Westone's port) but a 
 - **Items** under bricks (`$3554` table, placed by `$3566`): bomb up `$10`, fire up `$11`, kick `$12`, line bomb
   `$14`. Kick (`$24`) starts a bomb sliding when you walk into it (`$168C`). Line bomb (`$28`): A while standing
   on your own bomb lays all your remaining bombs in a line ahead (`$20F6`; with 4 bombs, 3 were laid in the 3 free
-  cells): ![](img/mega8/line_bomb.png)
+  cells): ![Line bomb ($28): A while standing on your own bomb lays all your remaining bombs in a line ahead ($20F6; with 4 bombs, 3 were laid in the 3…](img/mega8/line_bomb.png)
 - Dying (standing in fire, `$1592`) plays a 96-frame animation (`$1B3C`), then the player's extra bombs, fire,
   line bombs and kicks are thrown back onto random free cells one per frame (`$1BDC`) and the player is gone.
 - **The game never ends.** The HUD (clock `2:00` and a 0 next to each face) is part of the arena picture and no
   code updates it: after 70 s idle it was unchanged, and with all 8 players dead the empty arena just stays
-  (`idle.lua`, 30 s more). You have to reset to play again. ![](img/mega8/all_dead.png)
+  (`idle.lua`, 30 s more). You have to reset to play again. ![You have to reset to play again](img/mega8/all_dead.png)
 - **Same arena every time.** The random number seed is a constant (`$27DE`, `$434`) and only arena setup and
   item drops advance it, so the 16 bricks it clears and the hidden items are identical on every boot (pixel-equal
   arenas with Start pressed on different frames). All hidden items drawn over their bricks (`itemmap.lua`):
   27 bomb up, 27 fire up, 7 kick, 4 line bomb (the table asks for 32/32/7/4, but the placer can pick the same brick
-  twice): ![](img/mega8/item_map.png)
+  twice): ![All hidden items drawn over their bricks (itemmap.lua): 27 bomb up, 27 fire up, 7 kick, 4 line bomb (the table asks for 32/32/7/4, but the…](img/mega8/item_map.png)
 
 ## 8-player input
 
@@ -107,7 +107,7 @@ not apply and there is nothing to fuzz. The retail RAM map in `mega.md` does not
 - **Unused item `$13`.** The pickup code counts it (`$15DE`, player `+$26`) but nothing ever reads `+$26` and the
   item table never places it. Its graphic is in the arena tiles: a blue panel with a bomb and a yellow lightning
   bolt (maybe a remote control; that is a guess). Put on the floor with the game's own cell format and walked over
-  (`items.lua`), it raised only `+$26`. Left to right: `$10` `$11` `$12` `$13` `$14`: ![](img/mega8/items.png)
+  (`items.lua`), it raised only `+$26`. Left to right: `$10` `$11` `$12` `$13` `$14`: ![Left to right: $10 $11 $12 $13 $14](img/mega8/items.png)
 - ★ **Three more item panels, `$15`-`$17`**, right after those in the arena tiles (resource `$2031C`, tiles from
   `$203A2`): a skull and blue panels numbered 6 and 7, which look like stand-ins for two more items. A cell's tile is
   its item number; items come only from the brick table `$3554` and the death drop (`$1BEC-$1DEC`), the pickup code

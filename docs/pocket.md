@@ -87,8 +87,8 @@ checks), `$01:6565` (the check), `$01:662E` (what an accepted code sets), tables
 
 | Icon | Item | File |
 |---|---|---|
-| ![](img/items/pocket/bomb.png) | bomb up (BG tiles `$88-$8B`) | `bomb.png` |
-| ![](img/items/pocket/fire.png) | fire up (BG tiles `$8C-$8F`) | `fire.png` |
+| ![Bomb](img/items/pocket/bomb.png) | bomb up (BG tiles `$88-$8B`) | `bomb.png` |
+| ![Fire](img/items/pocket/fire.png) | fire up (BG tiles `$8C-$8F`) | `fire.png` |
 
 **Codec API** (`tools/pocket/password.mjs`): `decode(code)` returns `{index, kind, world, worldName, stage, bombs,
 fire, lives}` (kind `stage`, `power` or `boss`), `{index: 31, kind: 'ending'}`, or `null`; `validate(code)`;
