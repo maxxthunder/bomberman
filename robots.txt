@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://maxxthunder.github.io/bomberman/sitemap.xml

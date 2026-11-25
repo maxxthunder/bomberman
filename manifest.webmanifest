@@ -1,7 +1,7 @@
 {
   "name": "Bomberman Codes",
   "short_name": "Bomberman",
-  "description": "Every password and secret code for 19 Bomberman games, with a generator and checker for each.",
+  "description": "Every password and secret code for 32 Bomberman games, with a generator and checker for each.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -181,6 +181,7 @@ for (const g of GAMES) {
   const page = readFileSync(new URL(`../g/${g.id}/index.html`, import.meta.url), 'utf8');
   ok(page.includes(`/docs/og/${g.id}.jpg"`) && existsSync(new URL(`../docs/og/${g.id}.jpg`, import.meta.url)), `${g.id}: preview picture`);
   ok(page.includes(`location.replace("../../#${g.id}"`), `${g.id}: its page opens the game`);
+  ok(readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8').includes(`/bomberman/g/${g.id}/</loc>`), `${g.id}: in the sitemap`);
 }
 // img fields name real screenshots
 for (const g of GAMES) for (const e of CODES[g.id]) if (e.img) ok(existsSync(new URL(`../docs/img/${g.id}/${e.img}`, import.meta.url)), `${g.id}: ${e.img} exists`);

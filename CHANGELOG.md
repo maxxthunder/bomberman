@@ -2,6 +2,12 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.14.2 (2026-11-25)
+- The browser tab names the game or view that is open.
+- A wrong address leads back to the main page; a sitemap lists every game's page.
+- Japanese text is marked as Japanese, for the right letterforms and screen-reader voice.
+- The game count in descriptions follows the games on the page.
+
 ## 2.14.1 (2026-11-25)
 - Each game has its own link, with a preview that shows the game: its logo, title screen and number of codes. The
   link buttons on cards and a new one beside each game's name copy these links.

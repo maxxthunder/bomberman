@@ -396,7 +396,7 @@ try { const t = JSON.parse(localStorage.getItem("bomberman") || "{}").theme; if 
     <p class="hint legend" id="legend"></p>
   </details>
   <p class="hint">Fan research. Bomberman is a trademark of Konami (formerly Hudson Soft); this site is not affiliated with them.</p>
-  <footer><a href="https://github.com/maxxthunder/bomberman"><i class="fa-brands fa-github" style="font-size:18px" aria-hidden="true"></i>maxxthunder/bomberman</a><a href="https://github.com/maxxthunder/bomberman/blob/main/CHANGELOG.md">v2.14.1</a></footer>
+  <footer><a href="https://github.com/maxxthunder/bomberman"><i class="fa-brands fa-github" style="font-size:18px" aria-hidden="true"></i>maxxthunder/bomberman</a><a href="https://github.com/maxxthunder/bomberman/blob/main/CHANGELOG.md">v2.14.2</a></footer>
 </main>
 <dialog id="shot" aria-label="Screenshot"><figure><img id="shot_img" alt="">
   <div id="cmp" hidden><canvas id="cmp_c"></canvas><input type="range" id="cmp_r" min="0" max="1000" value="500" aria-label="Slide between the two pictures">
@@ -2123,12 +2123,17 @@ function setLogo() {
 const REGION = { jp: "Japan", us: "USA", eu: "Europe", kr: "Korea" };
 const platHtml = (x, year) => `${esc(x.plat)}${year ? ` · ${year}` : ""} · <span class="regions" role="img" aria-label="${esc(x.regions.map(r => REGION[r]).join(", "))}">${
   x.regions.map(r => `<span class="fi fi-${r}" title="${REGION[r]}"></span>`).join("")}</span>`;
+// Japanese in card text, marked as Japanese so browsers pick Japanese letterforms and screen readers a Japanese voice;
+// only the text between tags is touched, never an attribute
+const JA = /[\u3000-\u30ff\u3400-\u9fff\uf900-\ufaff\uff01-\uff9f]+/g;
+const jaMark = h => h.split(/(<[^>]*>)/).map((p, i) => i % 2 ? p : p.replace(JA, '<span lang="ja">$&</span>')).join("");
 // links to share go through g/<game>/ (tools/game_pages.py), whose preview shows that game; it opens the game here
 const shareUrl = (id, slug) => new URL(`g/${id}/${slug ? "#" + slug : ""}`, location.href).href;
 const copyLink = (el, url, title) => navigator.clipboard?.writeText(url).then(() => { el.title = "Link copied"; setTimeout(() => { el.title = title; }, 2000); }, () => {});
 $("gname").onclick = e => { const b = e.target.closest(".glink"); if (b) copyLink(b, shareUrl(g.id), "Copy a link to this game"); };
 function pickGame(id) {
   g = GAMES.find(x => x.id === id) || GAMES[0];
+  document.title = `${g.name} · Bomberman Codes`;
   $("view").hidden = true;
   document.querySelectorAll(".views a").forEach(a => a.removeAttribute("aria-current"));
   $("game").hidden = false;
@@ -2543,7 +2548,7 @@ function renderCodes() {
   // take it out before the list is redrawn
   const pnl = $("pwpanel"), typing = document.activeElement === $("check");
   if ($("codes").contains(pnl)) $("game").firstElementChild.after(pnl);
-  $("codes").innerHTML = html || '<p class="empty">No codes for this version.</p>';
+  $("codes").innerHTML = jaMark(html) || '<p class="empty">No codes for this version.</p>';
   applyFilter();
   if (!GEN[g.id]) {
     const sec = [...$("codes").children].find(x => x.querySelector(":scope > .mapgrid, :scope > .tiles"));
@@ -2735,8 +2740,9 @@ function showView(name) {
   stopAll(); openPicker(false);
   $("view").hidden = false; $("game").hidden = true;
   document.querySelectorAll(".views a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + name ? "page" : "false"));
-  $("view").innerHTML = `<h2>${VIEWS[name]}</h2>` + RENDER[name]();
+  $("view").innerHTML = jaMark(`<h2>${VIEWS[name]}</h2>` + RENDER[name]());
   $("view").dataset.v = name; playAllLabel();
+  document.title = `${VIEWS[name]} · Bomberman Codes`;
   $("view").scrollIntoView();
 }
 $("view").onchange = e => {

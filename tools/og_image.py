@@ -6,6 +6,8 @@ games' logos.
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
+from build_page import GAMES, MERGED
+
 ROOT = Path(__file__).resolve().parent.parent
 LOGOS = ["sb1_us", "sb2_us", "sb3_eu", "sb4_jp", "sb5_jp", "pbw", "b64", "hero", "b642", "mega_us", "ssb", "pce90_us",
          "pce93_us", "pce94_jp", "pbcd", "nes1_us", "nes2_us", "gb1_wario", "gb2_us", "gb3_jp", "pocket", "max_blue",
@@ -20,7 +22,7 @@ def main():
     small = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 30)
     d.text((60, 44), "Bomberman", font=big, fill=INK)
     d.text((60 + d.textlength("Bomberman ", font=big), 44), "Codes", font=big, fill=PINK)
-    d.text((62, 160), "Every password and secret for 32 games, read from their code", font=small, fill=MUTED)
+    d.text((62, 160), "Every password and secret for %d games, read from their code" % len(set(GAMES) - set(MERGED)), font=small, fill=MUTED)
     cols, cw, ch, top = 7, 156, 92, 236   # the logos, scaled by whole steps so their pixels stay square
     for i, name in enumerate(LOGOS):
         logo = Image.open(ROOT / "docs/img/logos" / (name + ".png")).convert("RGBA")

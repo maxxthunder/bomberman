@@ -87,10 +87,13 @@ def main():
         script_safe(json.dumps(codes, ensure_ascii=False, separators=(",", ":"))),
         script_safe(json.dumps(shots, separators=(",", ":"))), json.dumps(logos), json.dumps(patches), json.dumps(note_files),
         json.dumps({g: h for g, (h, _) in MERGED.items()}))
-    for key, val in (("<!--@GENERATED@-->", note), ("/*@CODECS@*/", "\n\n".join(codecs)), ("/*@DATA@*/", data_js)):
+    for key, val in (("@NGAMES@", str(len(codes))), ("<!--@GENERATED@-->", note), ("/*@CODECS@*/", "\n\n".join(codecs)), ("/*@DATA@*/", data_js)):
         if tpl.count(key) != 1:
             sys.exit("template must contain %s exactly once" % key)
         tpl = tpl.replace(key, val)
+    for f in ("manifest.webmanifest", "README.md"):   # the game count in their descriptions
+        p = ROOT / f; t = p.read_bytes().decode("utf-8")
+        p.write_bytes(re.sub(r"for \d+ Bomberman games", "for %d Bomberman games" % len(codes), t).encode("utf-8"))
     out = ROOT / "index.html"
     out.write_bytes(tpl.encode("utf-8"))  # bytes, so Windows doesn't turn \n into \r\n
     print("wrote %s (%d KB): %s" % (out.relative_to(ROOT), out.stat().st_size // 1024,

@@ -1,7 +1,7 @@
 """A page of its own for each game, g/<id>/index.html, so a shared link shows that game in its preview (Discord,
 Reddit, chat apps read the page's og: tags and never see the #game part of the main page's address). The page sends
 the reader straight on to the game on the main page, keeping a card's #slug. Its preview picture, docs/og/<id>.jpg,
-is the game's logo, name, system and year, card count and title screen.
+is the game's logo, name, system and year, card count and title screen. Also writes sitemap.xml and robots.txt.
 
     python tools/game_pages.py   (after build_page.py: it reads the games from index.html)
 """
@@ -88,7 +88,6 @@ def page(g):
 <meta property="og:image:height" content="{H}">
 <meta property="og:image:alt" content="{e(g['name'])}: its logo and title screen">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="{SITE}#{g['id']}">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <meta http-equiv="refresh" content="0; url={to}">
 <script>location.replace("{to}" + (location.hash.length > 1 ? "/" + location.hash.slice(1) : ""));</script>
@@ -108,7 +107,13 @@ def main():
         (pages / g["id"]).mkdir()
         (pages / g["id"] / "index.html").write_bytes(page(g).encode("utf-8"))
         picture(g, pics / (g["id"] + ".jpg"))
-    print("game pages: %d (g/<id>/, docs/og/<id>.jpg)" % len(games))
+    # for search engines: every game page (robots.txt is only read at the host's root, so the sitemap is also
+    # submitted by hand, once, in Google Search Console)
+    urls = [SITE] + [SITE + "g/%s/" % g["id"] for g in games]
+    (ROOT / "sitemap.xml").write_bytes(('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join("  <url><loc>%s</loc></url>\n" % u for u in urls) + "</urlset>\n").encode("utf-8"))
+    (ROOT / "robots.txt").write_bytes(("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % SITE).encode("utf-8"))
+    print("game pages: %d (g/<id>/, docs/og/<id>.jpg), sitemap.xml, robots.txt" % len(games))
 
 
 if __name__ == "__main__":
