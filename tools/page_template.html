@@ -310,7 +310,8 @@ details.about summary { cursor: pointer; color: var(--ink); font-weight: 800; }
 @keyframes flash { 0%, 40% { box-shadow: 0 0 0 4px var(--fuse); } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .code-card.flash { animation: none; box-shadow: 0 0 0 4px var(--fuse); } }
 .clink { color: var(--muted); margin-left: auto; text-decoration: none; padding: 0 2px; }
-.clink:hover { color: var(--pink); }
+.clink:hover, .glink:hover { color: var(--pink); }
+.glink { background: none; border: 0; padding: 0 4px; color: var(--muted); font-size: 16px; cursor: pointer; vertical-align: middle; }
 /* Japanese words: reading and meaning on hover or focus */
 .jp { border-bottom: 1px dotted currentColor; position: relative; cursor: help; }
 .jp:hover::after, .jp:focus::after { content: attr(data-gloss); position: absolute; left: 0; bottom: calc(100% + 4px); z-index: 20; width: max-content; max-width: min(280px, 80vw);
@@ -395,7 +396,7 @@ try { const t = JSON.parse(localStorage.getItem("bomberman") || "{}").theme; if 
     <p class="hint legend" id="legend"></p>
   </details>
   <p class="hint">Fan research. Bomberman is a trademark of Konami (formerly Hudson Soft); this site is not affiliated with them.</p>
-  <footer><a href="https://github.com/maxxthunder/bomberman"><i class="fa-brands fa-github" style="font-size:18px" aria-hidden="true"></i>maxxthunder/bomberman</a><a href="https://github.com/maxxthunder/bomberman/blob/main/CHANGELOG.md">v2.14.0</a></footer>
+  <footer><a href="https://github.com/maxxthunder/bomberman"><i class="fa-brands fa-github" style="font-size:18px" aria-hidden="true"></i>maxxthunder/bomberman</a><a href="https://github.com/maxxthunder/bomberman/blob/main/CHANGELOG.md">v2.14.1</a></footer>
 </main>
 <dialog id="shot" aria-label="Screenshot"><figure><img id="shot_img" alt="">
   <div id="cmp" hidden><canvas id="cmp_c"></canvas><input type="range" id="cmp_r" min="0" max="1000" value="500" aria-label="Slide between the two pictures">
@@ -823,6 +824,15 @@ function chtEntries(game) {
 }
 const chtFile = list => `cheats = ${list.length}\n` + list.map((x, i) =>
   `\ncheat${i}_desc = "${x.desc.replace(/["\\]/g, "'")}"\ncheat${i}_code = "${x.code}"\ncheat${i}_enable = false\n`).join("");
+// read by tools/game_pages.py as well as the page
+// the screenshot in each game's header band
+const TITLE_SHOT = { sb1: ["sb1", "title"], sb2: ["sb2", "title"], sb3: ["sb3", "title"], sb4: ["sb4", "title"],
+  sb5: ["sb5", "title"], mega: ["mega", "title"], pce90: ["pce90", "title_us"], pce93: ["pce93", "title"],
+  pce94: ["pce94", "title"], nes1: ["nes1", "title_us"], nes2: ["nes2", "title_us"], gb1: ["gb1", "sgb_hero_wario", { jp: "sgb_hero_jp", col96: "sgb_hero_jp" }], gb2: ["gb2", "sgb_hero_us", { jp: "sgb_hero_jp" }],
+  gb3: ["gb3", "sgb_hero_jp"], pocket: ["pocket", "sgb_hero"], max: ["max", "title"], bb: ["bb", "title_us"], pbvb: ["pbvb", "title"], pbw: ["pbw", "title"], pbcd: ["pbcd", "title"], pb98: ["pb98", "title"], bdaman: ["bdaman", "title"], b64: ["b64", "title"], quest: ["quest", "title", { jp: "title_jp" }], hero: ["hero", "title", { jp: "title_jp" }], tourn: ["tourn", "title", { jp: "title_jp" }], max2: ["max2", "title", { redadv: "title_red", blueeu: "title_eu", redeu: "title_red_eu", bmver: "title_bm", maxver: "title_max" }], b642: ["b642", "title", { jp: "title_jp" }], b64j: ["b64j", "title"], ssb: ["ssb", "title", { jp: "title_jp", eu: "title_eu", seganet: "title_sn", bss: "title_ss" }], ssbf: ["ssbf", "title", { demo: "title_demo" }], bfr: ["bfr", "title", { jp: "title_jp" }] };
+const SHORT = { "TurboGrafx-16 / PC Engine": "PC Engine", "Game Boy / Game Boy Color": "Game Boy", "NES / Famicom": "NES", "Super Nintendo": "SNES", "Game Boy Advance": "GBA", "Sega Saturn": "Saturn" };
+// a corrected code that the game rejects is kept in the data but not listed (unless it is an unused one)
+const listed = e => !(e.status === "fixed" && /^Rejected/i.test(e.effect) && e.section !== "unused");
 </script>
 
 <script>
@@ -905,11 +915,6 @@ const section = (game, e) => {
 // ---------- game picker: platform groups in release order ----------
 const families = ["Super Nintendo", "Nintendo 64", "TurboGrafx-16 / PC Engine", "Game Boy / Game Boy Color", "Game Boy Advance", "NES / Famicom", "Genesis", "Sega Saturn", "PlayStation", "Virtual Boy", "PC-98"];
 const byFamily = f => GAMES.filter(x => x.family === f);   // in list order
-// the screenshot in each game's header band
-const TITLE_SHOT = { sb1: ["sb1", "title"], sb2: ["sb2", "title"], sb3: ["sb3", "title"], sb4: ["sb4", "title"],
-  sb5: ["sb5", "title"], mega: ["mega", "title"], pce90: ["pce90", "title_us"], pce93: ["pce93", "title"],
-  pce94: ["pce94", "title"], nes1: ["nes1", "title_us"], nes2: ["nes2", "title_us"], gb1: ["gb1", "sgb_hero_wario", { jp: "sgb_hero_jp", col96: "sgb_hero_jp" }], gb2: ["gb2", "sgb_hero_us", { jp: "sgb_hero_jp" }],
-  gb3: ["gb3", "sgb_hero_jp"], pocket: ["pocket", "sgb_hero"], max: ["max", "title"], bb: ["bb", "title_us"], pbvb: ["pbvb", "title"], pbw: ["pbw", "title"], pbcd: ["pbcd", "title"], pb98: ["pb98", "title"], bdaman: ["bdaman", "title"], b64: ["b64", "title"], quest: ["quest", "title", { jp: "title_jp" }], hero: ["hero", "title", { jp: "title_jp" }], tourn: ["tourn", "title", { jp: "title_jp" }], max2: ["max2", "title", { redadv: "title_red", blueeu: "title_eu", redeu: "title_red_eu", bmver: "title_bm", maxver: "title_max" }], b642: ["b642", "title", { jp: "title_jp" }], b64j: ["b64j", "title"], ssb: ["ssb", "title", { jp: "title_jp", eu: "title_eu", seganet: "title_sn", bss: "title_ss" }], ssbf: ["ssbf", "title", { demo: "title_demo" }], bfr: ["bfr", "title", { jp: "title_jp" }] };
 const FAM = { "Super Nintendo": "snes", "Genesis": "md", "TurboGrafx-16 / PC Engine": "pce", "NES / Famicom": "nes", "Game Boy / Game Boy Color": "gb", "Virtual Boy": "vb", "PC-98": "pc98", "Nintendo 64": "n64", "Game Boy Advance": "gba", "Sega Saturn": "sat", "PlayStation": "ps" };
 // 16 x 16 pixel icons for the console tabs: filled rects, then holes, then fixed-colour pixels ([x, y, w, h])
 const PXICON = {
@@ -939,7 +944,7 @@ const pxIcon = k => {
   r += (ic.paint || []).map(([c, x, y]) => `<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`).join("");
   return `<svg viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
 };
-const SHORT = { "TurboGrafx-16 / PC Engine": "PC Engine", "Game Boy / Game Boy Color": "Game Boy", "NES / Famicom": "NES", "Super Nintendo": "SNES", "Game Boy Advance": "GBA", "Sega Saturn": "Saturn" };
+
 $("cards").innerHTML = `<div id="ctabs" role="tablist" aria-label="Console">${families.map((f, i) =>
   `<button type="button" class="ctab" role="tab" id="pt_${i}" data-fam="${FAM[f] || ""}" aria-controls="pf_${i}" aria-selected="false" tabindex="-1">${pxIcon(FAM[f])}<span class="wide">${esc(f)}</span><span class="narrow">${esc(SHORT[f] || f)}</span></button>`).join("")}</div>`
   + families.map((f, i) => `<div class="pgroup" id="pf_${i}" role="tabpanel" aria-labelledby="pt_${i}" data-fam="${FAM[f] || ""}" hidden>
@@ -982,6 +987,10 @@ function setLogo() {
 const REGION = { jp: "Japan", us: "USA", eu: "Europe", kr: "Korea" };
 const platHtml = (x, year) => `${esc(x.plat)}${year ? ` · ${year}` : ""} · <span class="regions" role="img" aria-label="${esc(x.regions.map(r => REGION[r]).join(", "))}">${
   x.regions.map(r => `<span class="fi fi-${r}" title="${REGION[r]}"></span>`).join("")}</span>`;
+// links to share go through g/<game>/ (tools/game_pages.py), whose preview shows that game; it opens the game here
+const shareUrl = (id, slug) => new URL(`g/${id}/${slug ? "#" + slug : ""}`, location.href).href;
+const copyLink = (el, url, title) => navigator.clipboard?.writeText(url).then(() => { el.title = "Link copied"; setTimeout(() => { el.title = title; }, 2000); }, () => {});
+$("gname").onclick = e => { const b = e.target.closest(".glink"); if (b) copyLink(b, shareUrl(g.id), "Copy a link to this game"); };
 function pickGame(id) {
   g = GAMES.find(x => x.id === id) || GAMES[0];
   $("view").hidden = true;
@@ -997,7 +1006,7 @@ function pickGame(id) {
     const x = GAMES.find(y => y.id === b.dataset.g);
     b.querySelector("img").src = `docs/img/logos/${x.logo}.webp`;
   }
-  $("gname").innerHTML = `${esc(g.name)}<small>${platHtml(g, g.year)}</small>`;
+  $("gname").innerHTML = `${esc(g.name)} <button type="button" class="glink" title="Copy a link to this game" aria-label="Copy a link to this game"><i class="fa-solid fa-link" aria-hidden="true"></i></button><small>${platHtml(g, g.year)}</small>`;
   // a single screenshot keeps its own shape (Virtual Boy is wide); a sheet of several stays cropped to its first panel
   $("ghero").onload = e => { const r = e.target.naturalWidth / e.target.naturalHeight; e.target.style.aspectRatio = r <= 2 ? r : ""; };
   $("gintro").textContent = g.intro || "";
@@ -1358,8 +1367,6 @@ const loadNotes = id => notesLoad[id] ||= new Promise((ok, fail) => {
   document.head.appendChild(s);
 }).then(ns => { CODES[id].forEach((e, i) => { if (ns[i]) e.note = ns[i]; }); notesReady[id] = true; })
   .catch(() => { notesTried[id] = true; delete notesLoad[id]; });   // offline before it was cached: the cards show without details
-// a corrected code that the game rejects is kept in the data but not listed (unless it is an unused one)
-const listed = e => !(e.status === "fixed" && /^Rejected/i.test(e.effect) && e.section !== "unused");
 const notesPending = id => NOTE_FILES[id] && !notesReady[id] && !notesTried[id];
 function renderCodes() {
   if (notesPending(g.id)) {   // the code box may sit inside the list: keep it out of the way while the list is empty
@@ -1512,7 +1519,7 @@ $("codes").onclick = e => {
   if (b) { $("check").value = b.dataset.code; runCheck(); }
   if (t) { const list = [...$("codes").querySelectorAll(".thumb")].filter(x => x.offsetParent); openShot(list, list.indexOf(t)); }
   if (l) { e.preventDefault(); history.replaceState(null, "", l.getAttribute("href")); focusCard(l.getAttribute("href").split("/")[1]);
-    navigator.clipboard?.writeText(l.href).then(() => { l.title = "Link copied"; setTimeout(() => { l.title = "Link to this card"; }, 2000); }, () => {}); }
+    copyLink(l, shareUrl(g.id, l.getAttribute("href").split("/")[1]), "Link to this card"); }
 };
 
 // ---------- the cheat sheet: the chosen version's codes and what they do, printed alone ----------

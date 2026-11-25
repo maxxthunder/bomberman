@@ -1,6 +1,6 @@
 # Bomberman Codes: NES, Game Boy, Game Boy Advance, Super Nintendo, Nintendo 64, Genesis, Saturn, PC Engine, Virtual Boy and PC-98
 
-**[Open the codes page and password generator →](https://maxxthunder.github.io/bomberman/)** &nbsp;[![v2.14.0](https://img.shields.io/badge/version-2.14.0-ff4f9a)](CHANGELOG.md)
+**[Open the codes page and password generator →](https://maxxthunder.github.io/bomberman/)** &nbsp;[![v2.14.1](https://img.shields.io/badge/version-2.14.1-ff4f9a)](CHANGELOG.md)
 
 Every password and secret code for 32 Bomberman games, read from each game's own code and tested in emulators, with a
 password checker for every game and a generator wherever a code holds items or progress. Each game also has its
@@ -250,6 +250,7 @@ The page is one file and opens straight from disk; it pulls its fonts and icons 
 
 - `tools/<game>/password.mjs`: each game's password codec, used by the page; some games also keep a `password.py` for their fuzz scripts.
 - `tools/build_page.py`: builds `index.html` from `tools/page_template.html`, the codecs and the code lists.
+- `tools/game_pages.py`: a page for each game, `g/<game>/`, so a shared link previews that game; the page's link buttons copy these.
   `node tools/check_page.mjs` checks the result. `tools/webp.py` makes the lossless WebP copies the page loads
   (the PNGs stay for these notes), and `tools/og_image.py` the link-preview picture `docs/img/og.png`.
 - `tools/disasm.py`: recursive 65816 disassembler (LoROM and HiROM), grown with entry points from Mesen code/data

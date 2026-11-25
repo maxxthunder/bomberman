@@ -2,6 +2,10 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.14.1 (2026-11-25)
+- Each game has its own link, with a preview that shows the game: its logo, title screen and number of codes. The
+  link buttons on cards and a new one beside each game's name copy these links.
+
 ## 2.14.0 (2026-11-25)
 - New family: PlayStation.
 - New game: Bomberman Fantasy Race. Pause codes and five cut ones, how Highway Star Road is earned, a snow code, the

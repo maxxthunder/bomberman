@@ -1,6 +1,6 @@
 """Rebuild the site in one go, stopping at the first step that fails:
 the given scripts (a game's notes-and-pictures script, for instance), then the picture descriptions in docs/*.md, the WebP copies, the link-preview picture,
-index.html, and the page check.
+index.html, each game's own page for link previews, and the page check.
 
     python tools/pipeline.py [script.py ...]
 """
@@ -27,6 +27,7 @@ def main():
     run(sys.executable, TOOLS / "webp.py")
     run(sys.executable, TOOLS / "og_image.py")
     run(sys.executable, TOOLS / "build_page.py")
+    run(sys.executable, TOOLS / "game_pages.py")
     run("node", TOOLS / "check_page.mjs")
     print("all steps passed")
 

@@ -176,6 +176,12 @@ for (const f of readdirSync(new URL('../patches/', import.meta.url)).filter(f =>
   ok(linked.has(f), `patches/${f} is linked from a code`);
   ok(PATCH_ROM[f], `patches/${f} names its ROM`);
 }
+// each game has its own page for link previews, with its preview picture, opening that game on the main page
+for (const g of GAMES) {
+  const page = readFileSync(new URL(`../g/${g.id}/index.html`, import.meta.url), 'utf8');
+  ok(page.includes(`/docs/og/${g.id}.jpg"`) && existsSync(new URL(`../docs/og/${g.id}.jpg`, import.meta.url)), `${g.id}: preview picture`);
+  ok(page.includes(`location.replace("../../#${g.id}"`), `${g.id}: its page opens the game`);
+}
 // img fields name real screenshots
 for (const g of GAMES) for (const e of CODES[g.id]) if (e.img) ok(existsSync(new URL(`../docs/img/${g.id}/${e.img}`, import.meta.url)), `${g.id}: ${e.img} exists`);
 // video fields name real clips, each with its poster frame
