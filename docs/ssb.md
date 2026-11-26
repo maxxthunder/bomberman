@@ -197,6 +197,21 @@ normal_area3_6_entry, master_jadge_), and animation numbers.
   The English discs have their own title voices.
 - Europe's three movies differ from the others in size.
 
+## ★ Unused text, translated
+
+Found by a Shift-JIS and EUC-JP scan of the files of all five discs, then checked for loaders in `0KRNL.BIN`.
+Addresses are Japan RAM (kernel base `0600A000`) unless named. The US and European kernels keep the half-width kana
+lines in Japanese.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New `060B2910`-`060B29D0` (Bomberman SS `060B59C4`) | ｾﾂｿﾞｸ ｻﾚﾃ ｵﾘﾏｾﾝ / ｼｮｷｶ ｻﾚﾃ ｵﾘﾏｾﾝ / ｶｷｺﾐ ｷﾝｼ ｼﾞｮｳﾀｲ ﾃﾞｽ / ﾖｳﾘｮｳ ｶﾞ ﾀﾘﾏｾﾝ | Not connected / Not initialised (not formatted) / Write-protected / Not enough capacity | loaded only by the OKEYA ROOM switch screen (`0600C6C0`), reached from the debug-menu table; only in debug mode |
+| ★ New, same block | ﾎｿﾞﾝ ｶﾉｳ ﾃﾞｽ / ﾃﾞｰﾀ ｶﾞ ｿﾝｻﾞｲ ｼﾏｽ / ｺﾉ ﾃﾞｰﾀ ﾊ ｼﾖｳ ﾌｶﾉｳ | Can be saved / The data exists / This data cannot be used | same; only in debug mode |
+| ★ New, same block | ｿｳﾁ ｶﾞ ｲｼﾞｮｳﾃﾞｽ / ﾐｶｸﾆﾝ ｴﾗｰ | The device is faulty / Unidentified error (未確認エラー) | same; only in debug mode |
+| ★ New `060B3068`-`060B31F0` (loaded at `06046228`) | ﾀﾞﾐｰﾃﾞｰﾀﾅﾉ | "It's dummy data, y'know" (ダミーデータなの), the comment of the DUMMY_DATA file | written only by DUMMY FILL in TEST OPTION > BACKUP DATA; only in debug mode |
+| ★ New SegaNet disc, `XBAND\DRAMDB.BIN` `0x116D4` (EUC-JP) | Kon's secret dialog: a-button - スペース  b-button - 削除   c-button - 入力  x-button - あ/ア/A y-button - は→ば  z-button - は→ぱ  start button - アドレス帳 | Kon's secret dialog: A - space, B - delete, C - enter, X - hiragana/katakana/alphabet, Y - add voicing mark (ha -> ba), Z - add half-voicing mark (ha -> pa), Start - address book | help for the XBAND client's kana keyboard; the client code was not traced, so whether a key opens it is not known |
+| Known item panel, kinds 1D-20 | スカ | "Dud", a blank, as on a losing lottery ticket | no stage's item list uses kinds 1D-20 |
+
 ## Open
 
 - The US and European banners for the bosses other than Mr.MEANIE.

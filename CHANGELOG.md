@@ -8,6 +8,9 @@ Changes to the [codes page and password generator](https://maxxthunder.github.io
 - Japanese text is marked as Japanese, for the right letterforms and screen-reader voice.
 - The game count in descriptions follows the games on the page.
 - Saturn Bomberman: all five world names in the world select and all seven boss banners on screen.
+- Super Bomberman 1-5: the code the five games share, and leftovers that only make sense next to another game,
+  such as Super Bomberman 3's 5656 code left in Super Bomberman 5.
+- Unused Japanese text, translated, on 20 game pages.
 
 ## 2.14.1 (2026-11-25)
 - Each game has its own link, with a preview that shows the game: its logo, title screen and number of codes. The

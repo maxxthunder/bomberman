@@ -276,6 +276,15 @@ Every joypad test, the mode table and the debug text in bank `$0A` are the same 
 The panel's receiver accepts a TV remote: the decoded command picks the minigame, and commands 8, 64 and 92 start the
 By Chance Game. Played on Blue in BizHawk with a remote-control input. ![A TV remote at the infrared panel: the panel's game starting from command 8](img/max/ir_tv_remote.png)
 
+## ★ Unused text, translated
+
+Read from the Japanese message table (`$1B:4C07`) with the kana codes above. No store to `$C1A7` gives this number.
+The other seven never-picked messages are translated under Hidden-content sweep, Text.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New `$8B`, file `0x6DCE0` | [   ]は こうげきを／ふせぐことが できなかった!! | "[  ] couldn't block the attack!!" (US: "Defense missed!"); the name slot is blank | no constant or table picks it |
+
 ## Open
 
 - The exit walk on Blue, and a control clear of 1-01 without the code.

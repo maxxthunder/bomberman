@@ -335,6 +335,22 @@ Logo: `docs/img/logos/pocket.png` (`tools/pocket/logo.py`, Game Boy Color colour
 
 The Game Boy Color's infrared port is only cleared at boot (`00:0252`); nothing else uses it.
 
+## ★ Unused text, translated
+
+The four Japanese blocks above are glyph sheets, not strings. Each holds a glyph once, in order of first use, so the
+words are read from the glyph order (rendered from the block table `$0C:6F44`). In the US and European ROM the
+English block always replaces them; in the Japanese cart they are normal screens. はじめから / パスワード, LICENSED BY
+NINTENDO, モリ, かんたん / ふつう / むずかしい and ただいまのけっか are translated above.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New block `$3F`, file `0x6F800` | ブクブク / ヒューヒュー / フワフワ / デビル / クリア | glub-glub (bubbling: the ocean world) / whoosh-whoosh (wind: the wind world) / fluffy, floaty (the cloud world) / Devil (the last world) / Clear (the cleared-world mark) | block `$46` is loaded in its place |
+| ★ New block `$19`, file `0x5C800` | パスワードをにゅうりょく！ | Enter the password! | the next instruction loads block `$43` instead |
+| ★ New block `$19` | ちがいますよ | That's wrong. (the bad-password reply) | same |
+| ★ New block `$19` | ノーマルゲーム / ジャンプゲーム / GB KISS | Normal Game / Jump Game / GB KISS (the mode menu) | same |
+| ★ New block `$2E`, file `0x67000` | コース / レベル / タイムボーナス | Course / Level / Time bonus | the next instruction loads block `$44` instead |
+| ★ New blocks `$19`, `$2E` | つづける / やめる | Continue / Quit | blocks `$43` and `$44` are loaded instead |
+
 ## Open
 
 - GB KISS with a partner (a second Japanese cart or another GB KISS game) wasn't emulated: Mesen runs one Game Boy and

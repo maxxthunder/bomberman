@@ -109,7 +109,7 @@ Down 3, Right, Up 3, Right, Up 5, Right, Up 2, START.
 | 1019, 1222, 1107, 0827, 0107 | `$7F:70B5 = 1-5` | normal game | World start from `$C1:0082` (0, 8, 16, 24, 32 = x-1). As each player starts, `$C2:0540` sets speed 5, fire 8, 8 bombs and every ability flag (`$48-$4B`, `$D8` = `$FF`), using the caps at `$C0:0B48`-`$C0:0B50` |
 | 1009 | (jumps to `$C2:ABE4`) | ending | Plays the ending (`$C4:2256`) |
 | 5656 | `$7F:70B7 = 1` | title | Skips `STA $E2,X` with `$A0` at `$C2:4479`, `$C2:455D`, `$C2:45F8`: the "tired" wait after a rider's super attack (160 ticks of 4 frames, about 10.7 s) never starts. Despite the GameFAQs label it works in the normal game, where the riders are |
-| 0164 | `$7F:70BD = 1` | title | When a battle item is randomised (`$C1:5DB2`, `$C3:196D`), it is drawn from a 32-entry table at `$C1:5D87` (item types `$31-$36`, `$39-$3F`) instead of the 16-entry `$C1:5DA4` (`$32 $33 $3A $3C $3D $3E $3F` only) |
+| 0164 | `$7F:70BD = 1` | title | When a battle item is randomised (`$C1:5DB2`, `$C3:196D`), it is drawn from a 29-byte table at `$C1:5D87` (a draw range of 26, so its last three `$3F` entries never come up) (item types `$31-$36`, `$39-$3F`) instead of the 16-entry `$C1:5DA4` (`$32 $33 $3A $3C $3D $3E $3F` only) |
 
 Nothing but these codes writes `$1F48`, `$024A`, `$7F:70B7` or `$7F:70BD` (every reference in the ROM was
 checked), so the battle flags stay set until reset and should stack (7777 + 0903 + 5656); stacking was not
@@ -430,6 +430,37 @@ flag exists.
 - ★ Effect requests (`$C3:4A7F`) cover 01-04, 07-1E, 20, 22, 24-28 and 2A-30. 06 (a 2 s high sound), 1F (a 4.8 s rumble in waves),
   23 (two low thuds) and 29 (two hits) are never asked for. 05 and 21 were silent, like some used ones; 34 and up hang the
   driver. The English version has the same 22 music call sites.
+
+## ★ Code shared with the other Super Bombermans
+
+Compared statically: listings and raw byte signatures across Super Bomberman 1 (US), 2 (US), 3 (Europe), 4 (Japan)
+and 5 (Japan). **I** is byte-identical once code and ROM pointers are set aside, **R** the same code with RAM moved,
+**N** an edited copy. The games split into two families: 1, 2 and 4 share the random-number generator, the palette
+fader and the X-tap rhythm counter; 3 and 5 are one engine (the decompressor, script VM, pad reader, DMA queue and
+password-table walker). 3, 4 and 5 also share the MULTI5 2.10 multitap library, the CPU side of the sound driver
+and its SPC code.
+
+| Routine | SB1 | SB2 | SB3 | SB4 | SB5 | |
+|---|---|---|---|---|---|---|
+| Random numbers (× `$0383`) | `$C6:1F13` | `$C0:0CDF` | | `$C3:54B3` | | R (SB4 N) |
+| Random numbers (rotate / EOR) | | | `$C0:0BA8` | | `$C0:1DC4` | R |
+| Palette fader | `$C6:2368` | `$CC:E896` | | `$C4:1CBA` | | R |
+| X-tap rhythm (7-9-frame gaps, 48 presses) | `$C5:6698` | `$CC:14C0` | | `$C3:C83C` | | N |
+| Collision box test | `$C6:3C52` | `$CC:DFAB` | | | | I |
+| MULTI5 multitap library | `$C4:0000` (2.00) | `$C0:1783` (2.00) | `$C0:F3DF` | `$C0:FBC3` | `$C0:F1C3` | 3-5 I (2.10) |
+| Password-table walker | | | `$C2:69C9` | | `$C5:6836` | R |
+| Decompressor (256-byte ring) | | | `$C0:25B1` | | `$C0:1CB0` | R |
+| Pad reader | | | `$C0:0070` | | `$C0:0A32` | R |
+| NMI PPU register writer | | | `$C0:F2A0` | | `$C0:F5E7` | I |
+| Script VM op handlers | | | `$C2:0CC5` | | `$C2:1CE9` | I |
+| SPC sound driver | | | 1.16 `$D6:E249` | 2.28 `$DE:744D` | 2.32 `$DF:2319` | SB3's driver bytes reappear in 4 and 5 |
+
+No password code is shared between any two games; the five schemes differ. 5656 is a code in all five, with a
+different effect in each.
+
+In this game:
+
+- ★ The unused Power Bomb icon (`$D1:C558`) is byte-identical to Super Bomberman 2's item tiles at `$C8:0542`.
 
 ## Title logo
 

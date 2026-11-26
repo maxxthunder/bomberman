@@ -367,6 +367,11 @@ then the 1P game, and BOMSOUND reaches the sound test) and `patches/pceub_select
 `D0 F4` → `80 0B`). Both patched files were run in Mesen. The 1P game can't be fixed by a patch, because its stage
 tiles aren't in the card.
 
+## ★ Unused text, translated
+
+The 1990 card's 1P-game prompts are still in the ROM and reachable only through the dead 1P code. All seven are
+translated under Hidden-content sweep, Text, and Leftovers still in the ROM, Backup RAM.
+
 ## Open
 
 - The per-player-count clock was not traced (only the 2-player 3:00 was seen). The soft blocks are random, scattered over the arena by the 1990 routine (see [pce90.md](pce90.md#maps)).

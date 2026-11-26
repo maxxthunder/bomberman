@@ -203,3 +203,15 @@ select and the ending code. Of 138,882 traced code bytes, 121,070 ran (87%).
   00-28). Tune 0E and effects 00 and 1F are never requested; only the sound test plays them. Tunes 13-15 and effects
   24-28 lie past the test's range (BGM 0-12, SE 0-23), so nothing plays them: 0E is a full tune, 13 and 14 two
   versions of another, 15 a short rising run into a held note (likely a test tone); the effects last 0.2-0.8 s.
+
+## ★ Unused text, translated
+
+Graphics `$C5` in the US ROM (Unused graphics above), rendered: Japanese glyphs left from the Japanese medal card and
+its password caption. The medal card draws only map `$60` and the stage screen maps `$50` and `$51` + world; none of
+them, and none of the sprite frames both screens use, has these glyphs.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New graphics `$C5` | 陽 / 星 | sun (as in 太陽) / star: the sun and star medals | no map or sprite frame uses them |
+| ★ New graphics `$C5` | パスワード | Password | same; on the stage screen later loads also overwrite it |
+| ★ New graphics `$C5` | て | not translated (a lone hiragana; its word is not known) | no map or sprite frame uses it |

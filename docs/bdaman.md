@@ -201,6 +201,25 @@ nothing counts presses, so there is no hidden title, menu or boot code.
 - Sound driver credits at file `$4D58A`, never shown: "SFX SOUND DRIVER Ver 2.32 / 1993-96 Hudson Soft /
   Program : LU.Iwabuchi / Driver : Kazumi-TYPE / Note :".
 
+## ★ Unused text, translated
+
+The debug scene select's name table (`$83:B19B`, 3-byte pointers; each name is a length byte and half-width katakana).
+Only the scene select prints these names, and it opens only when the debug byte `$80:8077` is 01; the game as sold
+has 00. Scene numbers are the ones in the table above.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New `$83:B461`, `$83:B489` (scenes `13`, `17`) | ﾊﾞﾄﾙ ｽﾃｰｼﾞ / ﾊﾞﾄﾙ ｽﾃｰｼﾞ ｿﾉ2 | Battle stage / Battle stage, part 2 | only in debug mode |
+| ★ New `$83:B36F` | XXX ﾃｽﾄ | XXX test | no pointer to it, in the table or anywhere in the ROM |
+| ★ New `$83:B377`, `$83:B3A8`, `$83:BA70`, `$83:BA83` (scenes `01`, `05`, `90`, `91`) | ｷｬﾗ ｾﾚｸﾄ (ﾃﾞｭｴﾙ) / ﾚﾍﾞﾙ ｾﾝﾀｸ(ﾃﾞｭｴﾙ) / ｾｲｾｷ ﾊｯﾋﾟｮｳ(ﾃﾞｭｴﾙ) / ｼｮｳﾊｲ ﾊﾝﾃｲ(ﾃﾞｭｴﾙ) | Character select (Duel) / Level choice (Duel) / Results announcement (Duel) / Win/loss judgement (Duel) | only in debug mode |
+| ★ New `$83:B3B9`, `$83:B3CB`, `$83:B4A8`, `$83:B4DD` (scenes `06`, `07`, `19`, `1D`) | ｾｲｾｷ ﾊｯﾋﾟｮｳ(ﾉｰﾏﾙ) / ﾚﾍﾞﾙ ｾﾝﾀｸ(ﾉｰﾏﾙ) / ﾚﾍﾞﾙ ﾆﾝﾃｲ(ﾉｰﾏﾙ) / ｷｬﾗ ｾﾚｸﾄ (ﾉｰﾏﾙ) | Results announcement (Normal) / Level choice (Normal) / Level certification (Normal) / Character select (Normal) | only in debug mode |
+| ★ New `$83:B388`, `$83:B395`, `$83:B3A1`, `$83:B3DB`, `$83:B3E2` (scenes `02`, `03`, `04`, `08`, `09`) | ﾆﾝﾃｲｼｮｳ ﾁｪｯｸ / ﾗﾝｷﾝｸﾞ ﾁｪｯｸ / ｵﾌﾟｼｮﾝ / ﾗﾝｷﾝｸﾞ / ﾆﾝﾃｲｼｮｳ | Certificate check / Ranking check / Option / Ranking / Certificate (認定証, the rank diploma) | only in debug mode |
+| ★ New `$83:B3EA`, `$83:B418`, `$83:B428`, `$83:B4CD` (scenes `0A`, `0D`, `0E`, `1C`) | ﾕｳｼｮｳ ｶﾞﾒﾝ (2P) / ﾕｳｼｮｳ ｶﾞﾒﾝ (3P) / ﾕｳｼｮｳ ｶﾞﾒﾝ (4P) / ﾕｳｼｮｳ ｶﾞﾒﾝ (1P) | Winner screen (2P, 3P, 4P, 1P) | only in debug mode |
+| ★ New `$83:B3FA`, `$83:B406` (scenes `0B`, `0C`) | ｴﾃﾞｨｯﾄ ﾓｰﾄﾞ / ｴﾃﾞｨｯﾄ ﾌﾟﾚｲ ｽﾃｰｼﾞ | Edit mode / Edit: play stage | only in debug mode |
+| ★ New `$83:B438`, `$83:B46C`, `$83:B475`, `$83:B480`, `$83:B498` (scenes `0F`, `14`, `15`, `16`, `18`) | COM ﾚﾍﾞﾙ ｾｯﾃｲ / ﾙｰﾙ ｾｯﾃｲ / ﾆﾝｽﾞｳ ｾｯﾃｲ / ｽｺｱﾎﾞｰﾄﾞ / ｷｬﾗ ｾﾚｸﾄ (ﾊﾞﾄﾙ) | COM level setting / Rule setting / Number-of-players setting / Scoreboard / Character select (Battle) | only in debug mode |
+| ★ New `$83:B446`, `$83:B450`, `$83:B454`, `$83:B4B8`, `$83:B4C2`, `$83:B4ED`, `$83:B4F2` (scenes `10`, `11`, `12`, `1A`, `1B`, `1E`, `1F`) | ﾊﾄﾞｿﾝ ﾛｺﾞ / JBA / ｺﾝﾃｨﾆｭｰ ﾁｪｯｸ / ﾈｰﾑ ｴﾝﾄﾘｰ / ﾏｲ ﾋﾞｰﾀﾞﾏﾝ / ﾀｲﾄﾙ / ｶｽﾀﾑﾊﾟｰﾂ ｾﾚｸﾄ | Hudson logo / JBA (the B-Daman association logo) / Continue check / Name entry / My B-Daman / Title / Custom parts select | only in debug mode |
+| ★ New scenes `20`-`83` | ﾉｰﾏﾙ ｽﾃｰｼﾞ 1 .. 100 | Normal stage 1 .. 100 | only in debug mode |
+
 ## Open
 
 - BGM `16` and songs `$0F`-`$14` by ear.

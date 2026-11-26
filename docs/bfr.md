@@ -101,6 +101,20 @@ Highway Star Road, and its ghost and bonus-game entries, which copy the normal H
 Written in BizHawk on both versions. Japan's Bomber Castle flag alone does not add the course, so it has no code here.
 None was run on a GameShark. ![Money 99999 GB: the shop on the US and Japan versions](img/bfr/money.png)
 
+## ★ Unused text, translated
+
+Bytes 0-4 of each replay record in `DRACE.BIN` (entries 100-123: the default ghosts and attract demos) are a
+five-character name, in the codes of the Japanese name fonts (しろボン at entry 103 confirms the table). The code that
+copies a record header copies bytes 5-8 on, never the name; other readers were not searched.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New entry 103 | しろボン | Shirobon, White Bomber's nickname | the name is never copied to the screen |
+| ★ New entries 104, 107, 117 (and 114 in Japan) | [?]ハジメ[?] | Hajime, a given name, between two symbols whose codes are not decoded | same |
+| ★ New entries 100, 101, 110, 111, 113 | TONO | a name or nickname, in romaji | same |
+| ★ New entry 122 (Japan only) | WAKA | a name, in romaji | same |
+| ★ New entries 102, 105, 106, 112, 115 | るるる | "ru-ru-ru", a hummed placeholder | same |
+
 ## Open
 
 - Eggs, the Bank, the Breeder Room, Time Trial and VS mode were not played.

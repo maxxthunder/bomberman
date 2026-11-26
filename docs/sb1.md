@@ -586,6 +586,39 @@ The debug-menu ROM codes (90 per version) are listed under Debug menu. Their Gam
   low tone) in battle sets 7, 9, 10 and 11, 14 (a 0.18 s rising blip) in set 9. 20-28 are empty slots: the
   driver's effect map (SPC `$0E61`) holds `$FF` for them in all 14 song sets, so it returns without playing.
 
+## ★ Code shared with the other Super Bombermans
+
+Compared statically: listings and raw byte signatures across Super Bomberman 1 (US), 2 (US), 3 (Europe), 4 (Japan)
+and 5 (Japan). **I** is byte-identical once code and ROM pointers are set aside, **R** the same code with RAM moved,
+**N** an edited copy. The games split into two families: 1, 2 and 4 share the random-number generator, the palette
+fader and the X-tap rhythm counter; 3 and 5 are one engine (the decompressor, script VM, pad reader, DMA queue and
+password-table walker). 3, 4 and 5 also share the MULTI5 2.10 multitap library, the CPU side of the sound driver
+and its SPC code.
+
+| Routine | SB1 | SB2 | SB3 | SB4 | SB5 | |
+|---|---|---|---|---|---|---|
+| Random numbers (× `$0383`) | `$C6:1F13` | `$C0:0CDF` | | `$C3:54B3` | | R (SB4 N) |
+| Random numbers (rotate / EOR) | | | `$C0:0BA8` | | `$C0:1DC4` | R |
+| Palette fader | `$C6:2368` | `$CC:E896` | | `$C4:1CBA` | | R |
+| X-tap rhythm (7-9-frame gaps, 48 presses) | `$C5:6698` | `$CC:14C0` | | `$C3:C83C` | | N |
+| Collision box test | `$C6:3C52` | `$CC:DFAB` | | | | I |
+| MULTI5 multitap library | `$C4:0000` (2.00) | `$C0:1783` (2.00) | `$C0:F3DF` | `$C0:FBC3` | `$C0:F1C3` | 3-5 I (2.10) |
+| Password-table walker | | | `$C2:69C9` | | `$C5:6836` | R |
+| Decompressor (256-byte ring) | | | `$C0:25B1` | | `$C0:1CB0` | R |
+| Pad reader | | | `$C0:0070` | | `$C0:0A32` | R |
+| NMI PPU register writer | | | `$C0:F2A0` | | `$C0:F5E7` | I |
+| Script VM op handlers | | | `$C2:0CC5` | | `$C2:1CE9` | I |
+| SPC sound driver | | | 1.16 `$D6:E249` | 2.28 `$DE:744D` | 2.32 `$DF:2319` | SB3's driver bytes reappear in 4 and 5 |
+
+No password code is shared between any two games; the five schemes differ. 5656 is a code in all five, with a
+different effect in each.
+
+In this game:
+
+- ★ The fader's frame-skip mask `$0304` (Dead code, below) is the frame counter Super Bomberman 2 (`$1C7A`, counted
+  at `$CC:EAD6`) and 4 (`$016C`) keep for the same fader; the skip table is byte-identical in all three (`$C6:2426`,
+  `$CC:E94E`, `$C4:1D72`). Here nothing counts it.
+
 ## Open
 
 - Unused palettes: needs the palette tables mapped (see Unused graphics).

@@ -537,6 +537,22 @@ screen in Mesen (`tools/pce93/logo_dump.lua`), then `tools/pce93/logo.py` keeps 
 logo), plus the ™ sprite (US) or the banner sprites (SP, palette 4), renders them with `tools/pce93/vram_render.py`
 (4bpp 16×16 cells, colour 0 transparent) and crops to the bounding box: 216×81 US, 206×81 JP, 206×101 SP.
 
+## ★ Unused text, translated
+
+The Special Version's text records, read raw from the ROM (file `0xF5AD`-`0xF71C`). Its title menu leads only to the
+battle set-up, so the save and load code and these prompts are reached only by a patch. Japan retail has the same
+records and shows them. The rest of the block, the planet briefings and the link screen are translated above.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New SP file `0xF5AD`-`0xF71C` | ﾃﾞｰﾀｰｶﾞ ｱﾘﾏｾﾝ / ﾃﾞｰﾀｰｶﾞ ｺﾜﾚﾃｲﾏｽ | There is no data / The data is corrupted | SP: no title entry leads to the save code |
+| ★ New, same block | ﾃﾞｰﾀｰｦ ｹｼﾏｽｶ? / ｼﾖｳﾁｭｳﾉ ﾃﾞｰﾀｰﾃﾞｽｶﾞ / ﾖﾛｼｲﾃﾞｽｶ? | Erase the data? / This data is in use. Is that all right? | same |
+| ★ New, same block | RUNﾎﾞﾀﾝｦ ｵｼﾃｸﾀﾞｻｲ | Please press the RUN button | same |
+| ★ New, same block | ｱﾄ / CONTINUE / END / SAVE | left (remaining) / Continue / End / Save | same |
+
+The ROM writes ﾃﾞｰﾀｰ with two long marks (ASCII hyphens). In both Japanese versions the computer-level prompt reads
+ｺﾝﾋﾟｭｰﾀｰﾉﾚﾞﾍﾙｦ ｷﾒﾃｸﾀﾞｻｲ, with the voicing mark on ﾚ instead of ﾍ (SP file `0xF77C`, JP `0xFA65`).
+
 ## Open
 
 - The boss-kill flag on a stage with ordinary enemies still alive (2-8), and the 7-8 karts beaten rather than removed.

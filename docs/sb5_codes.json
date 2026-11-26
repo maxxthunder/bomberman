@@ -645,5 +645,18 @@
   "section": "unused",
   "img": "unused_table6_cells.png",
   "note": "Text table 6. $06-$09 are the digits 6-9 after the rules screen's BATTLE count, which stops at 5. $B0-$B3, $B7 and $BB-$BD are 16x16 item icons beside the nine the ability screen uses (its table $C6:7F37 lists only those). Also unused: a dash for the file screen's clear rate ($C8) and the editor's hiragana set as two sheets ($A2, $AC). Each drawn in BizHawk by the game's own drawer in place of a used neighbour on its own screen."
+ },
+ {
+  "code": "$C5:68B7",
+  "effect": "Super Bomberman 3's 5656 code, left in with nothing reaching it",
+  "versions": [
+   "retail",
+   "caravan",
+   "en"
+  ],
+  "status": "new",
+  "verified": "static",
+  "note": "The same handler as Super Bomberman 3's 5656 ($C2:6A62): LDA #$7F, store to $35D1, then the Battle-menu tail at $C5:68BD. Super Bomberman 5's 5656 points elsewhere and nothing jumps here. $35D1 is SB3's player-colour index ($4C0C there): still set to $FF at boot ($C0:31B9) but never read; the code that would give that player colour 5, yellow, survives unreached at $C4:2A52. Same in Caravan ($C5:68DB) and the English version. GameFAQs lists 5656 in Super Bomberman 3 as a yellow character. Read from the code.",
+  "section": "unused"
  }
 ]

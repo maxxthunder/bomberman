@@ -128,6 +128,21 @@ The cartridge sends a two-stage program to a second Game Boy Advance over the li
 `3C0CFC`-`3C263C`, second at `3857C0`-`3C0CFC`). Booted alone in BizHawk, the second stage shows the other console's
 screen: "Error. Restart AGB by turning off and on." No clock, light sensor, rumble, e-Reader or GameCube link code.
 
+## ★ Unused text, translated
+
+The twelve lines that are empty in English, decoded with the Japanese font table and paired with the US script by
+table index. In the US and European ROM each entry is only the end code. Whether the Japanese game shows them (the
+fusion events) was not traced.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New JP `0x08222E20`[36] (US `0x0821B4E4`[36]) | ボスのへやの おくにある メダリオンを とりもどさぬかぎり…… ワシは ここから にげられん…… よいか よくきけ……この ようさいの ボスのへやの とびらを あけるには シェルと ナックルポミュを ごうせいさせた キャラボンが…… ひつようなのぢゃ！ キャラボンは キャラボンごうせい マシーンで ごうせいすることができる キャラボンごうせいマシーンは この ようさいの どこかに あるはずぢゃ！ なんとか みつけだして キャラボンを ごうせいさせるのぢゃ！ それと このようさいの にしがわへは かりょくが 4いじょうないと いけん タカイタカイやまに かりょくを あげる キャラボンが いたはずぢゃ！ そやつの チカラを かりると よいぢゃろう！ | An old man held in a fortress, in old-fashioned speech: "Unless the medallion deep in the boss's room is taken back... I cannot escape from here... Listen well... to open the door of this fortress's boss room, you need a Karabon fused from Shell and Knuckle Pommy...! Karabons can be fused with the Karabon fusion machine. The fusion machine should be somewhere in this fortress! Find it somehow and fuse your Karabons! Also, you can't get to the west side of this fortress without fire power 4 or more. There should be a Karabon on Takai-Takai Mountain that raises fire power! You'd do well to borrow its strength!" | blank in the US ROM; use in Japan not traced |
+| ★ New JP `0x082247DC`[2]-[6] (US `0x0821CF70`) | ここは キャラボンごうせいや だよ／キャラボンの ごうせいを するかい？ はい いいえ / どの キャラボンを ごうせいさせるんだい？ / どの キャラボンと ごうせいさせるんだい？ / ごうせいさせて いいかい？ はい いいえ / キャラボン [name]が たんじょうした！ | The Karabon fusion shop: "This is the Karabon fusion shop. / Want to fuse Karabons? Yes / No" / "Which Karabon do you want to fuse?" / "With which Karabon?" / "OK to fuse them? Yes / No" / "The Karabon [name] was born!" | blank in the US ROM; use in Japan not traced |
+| ★ New JP `0x082247DC`[25] | ざんねんだげど それは ごうせいできないな！ | "Sorry, but those can't be fused!" (だげど for だけど, as in the ROM) | blank in the US ROM; use in Japan not traced |
+| ★ New JP `0x082247DC`[32]-[34] | アナタが もっている キャラボンの なかで いま ゴウセイできるのは…… シェルと ナックルポミュです これで よろしいですか？ はい いいえ; the same with ビーストポミュと ドラコです and マリンイールと ユニコルネスです | The fusion machine: "Of the Karabons you have, the ones you can fuse now are... Shell and Knuckle Pommy. Is this all right? Yes / No"; the same for Beast Pommy and Dorako, and for Marine Eel and Unicornes | blank in the US ROM; use in Japan not traced |
+| ★ New JP `0x082247DC`[78] | ゲームをつづけますか？ はい いいえ | Continue the game? Yes / No | blank in the US ROM; use in Japan not traced |
+| ★ New JP `0x0822B694`[25] (US `0x082242D8`[25]) | このまちを ぬけたところの シュギョウのもりには キャラボンチャンプが よく くるそうじゃ チャンプは でんせつのキャラボンを だいだい うけつぐそうじゃ チャンピオンベルトのようなものかのう いちど みてみたいもんじゃわい | A townsperson: "They say the Karabon Champ often comes to the Training Forest just past this town. They say champs pass the legendary Karabon down from one to the next. Something like a championship belt, I suppose. I'd like to see it once." | blank in the US ROM; use in Japan not traced |
+
 ## Open
 
 - Where 18 of the Karabons come from, and the fusion events in the English game.

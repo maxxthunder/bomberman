@@ -282,6 +282,16 @@ memory with a test pattern and so erases all four files. ![A developer test of t
 In BizHawk the status row reads `1 -1 -1 ...` with no pak and `0 0 0 0 0 1 0` with any pak. PAK DATA WRITE made no
 note; its write stopped at a status check (`80056E9C`). With a Rumble Pak in, the rumble-ready flag `80056DF8` is 0.
 
+## ★ Unused text, translated
+
+Read off the US font texture (US ROM `64C3C0`, 256x256 4bpp, loaded in every scene); the European texture is the same.
+The Japanese font sheet has no such chart. The Sound Test placeholders けつばんA/B are translated under Region
+differences.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New US ROM `64C3C0`, lower right corner | ボンバーベース | Bomber Base (with "Bomber Base" in Latin letters under it, then the character set again in boxed cells) | game text draws from the top three rows of the sheet; the glyph table was not traced |
+
 ## Open
 
 - Textures were decoded on all three ROMs (1,618 on the US ROM) and looked through: no unused art was found.

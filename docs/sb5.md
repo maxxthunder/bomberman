@@ -552,7 +552,7 @@ sweep and logged every nonzero write with its PC. The ones that matter, each set
 | Address | Tested at | Set by | Effect in Mesen | Status |
 |---|---|---|---|---|
 | `$6253` [`$6271`] | `$C4:2D2B` | orphan `$C5:6951`, demo natives | invincible (round 1); PAR re-tested below | Known (round 1) |
-| **`$0E23`** | `$C4:2D31` (right after the `$6253` check), `$C5:0460` | **nothing**: only `STZ` at `$C5:0404` | **invincible and the stage clock stops**: `$C5:0460` skips the clock tick (`$0E1C-$0E1E`) while `$0E23`, `$0E20` or `$0E21` is nonzero. Same address in all three ROMs. A fit for the debug menu's MUTEKI/TIME lines | ★ New |
+| **`$0E23`** | `$C4:2D31` (right after the `$6253` check), `$C5:0460` | **nothing**: only `STZ` at `$C5:0404` | **invincible and the stage clock stops**: `$C5:0460` skips the clock tick (`$0E1C-$0E1E`) while `$0E23`, `$0E20` or `$0E21` is nonzero. Same address in all three ROMs. It is Super Bomberman 3's boss-dead freeze, which that game sets when a boss dies | ★ New |
 | `$0E20`/`$0E21` | `$C5:041A`, `$C3:4C36` | a countdown (`DEC $0E20`) | a clock-stop timer; `$0E21`=1 held the clock to one second in 300 frames | reachable |
 | **`$6258`** | `$C5:3FAD`; saved per file (`$C0:491C`), loaded at `$C0:49DE` | the certificate script, `7B 58 62` (INC) at `$C6:E08F`, only when the clear rate is 100 and `$6258` is 0 | a per-file **100% flag**. When set (outside Battle) the soft-block item lists come from the second half of the table at `$C4:E5C7` (room index + 155). Holding it with PAR changed nothing visible at the start of 1-1, 2-1 and 5-1 (soft blocks are random anyway). The certificate's うらめん ("back side") comments below go with it | ★ New (item effect not verified in play) |
 | `$0F64` | `$C5:1FC8` | the native at `$C0:450D` (=2) | held at 2 in 1-1 for 900 frames: no visible change | unclear |
@@ -709,6 +709,76 @@ colon) on unpatched ROMs, and added to `sb5_codes.json` with `section: "cheat"`:
 - The message trace didn't reach the story scenes between zones or the character password screen after a valid
   code; table 4 `$F3`-`$FC` weren't examined.
 - `3061E9:01` on Caravan and English (same code bytes, not run).
+
+## ★ Code shared with the other Super Bombermans
+
+Compared statically: listings and raw byte signatures across Super Bomberman 1 (US), 2 (US), 3 (Europe), 4 (Japan)
+and 5 (Japan). **I** is byte-identical once code and ROM pointers are set aside, **R** the same code with RAM moved,
+**N** an edited copy. The games split into two families: 1, 2 and 4 share the random-number generator, the palette
+fader and the X-tap rhythm counter; 3 and 5 are one engine (the decompressor, script VM, pad reader, DMA queue and
+password-table walker). 3, 4 and 5 also share the MULTI5 2.10 multitap library, the CPU side of the sound driver
+and its SPC code.
+
+| Routine | SB1 | SB2 | SB3 | SB4 | SB5 | |
+|---|---|---|---|---|---|---|
+| Random numbers (× `$0383`) | `$C6:1F13` | `$C0:0CDF` | | `$C3:54B3` | | R (SB4 N) |
+| Random numbers (rotate / EOR) | | | `$C0:0BA8` | | `$C0:1DC4` | R |
+| Palette fader | `$C6:2368` | `$CC:E896` | | `$C4:1CBA` | | R |
+| X-tap rhythm (7-9-frame gaps, 48 presses) | `$C5:6698` | `$CC:14C0` | | `$C3:C83C` | | N |
+| Collision box test | `$C6:3C52` | `$CC:DFAB` | | | | I |
+| MULTI5 multitap library | `$C4:0000` (2.00) | `$C0:1783` (2.00) | `$C0:F3DF` | `$C0:FBC3` | `$C0:F1C3` | 3-5 I (2.10) |
+| Password-table walker | | | `$C2:69C9` | | `$C5:6836` | R |
+| Decompressor (256-byte ring) | | | `$C0:25B1` | | `$C0:1CB0` | R |
+| Pad reader | | | `$C0:0070` | | `$C0:0A32` | R |
+| NMI PPU register writer | | | `$C0:F2A0` | | `$C0:F5E7` | I |
+| Script VM op handlers | | | `$C2:0CC5` | | `$C2:1CE9` | I |
+| SPC sound driver | | | 1.16 `$D6:E249` | 2.28 `$DE:744D` | 2.32 `$DF:2319` | SB3's driver bytes reappear in 4 and 5 |
+
+No password code is shared between any two games; the five schemes differ. 5656 is a code in all five, with a
+different effect in each.
+
+In this game:
+
+- ★ **Super Bomberman 3's 5656, orphaned.** `$C5:68B7` is SB3's 5656 handler (`$C2:6A62`): `LDA #$7F`, store to
+  `$35D1`, then the Battle-menu tail. Nothing reaches it; 5656 points elsewhere. `$35D1` is SB3's player-colour
+  index `$4C0C`: still set to `$FF` at boot (`$C0:31B9`) and never read, and the code that would give that player
+  colour 5 (yellow) survives unreached at `$C4:2A52`. Same in Caravan (`$C5:68DB`) and English.
+- ★ `$0E23` is Super Bomberman 3's boss-dead freeze (`$7E:17EA`): the same two readers (clock `$C5:0460` / SB3
+  `$C2:589A`, hit `$C4:2D31` / SB3 `$C4:0691`). SB3 sets it when a boss dies; here only `STZ` remains.
+- ★ The orphan handlers `$C5:698D` and `$C5:6934` are near copies of SB3's cut handler `$C2:6AD5` and stage-start
+  tail `$C2:6AAD`. The soft reset `$C0:0AFC`, window mode `$C0:0012` and raster split `$C0:F8E6` are SB3's, equally
+  unreachable there. The computer-only battle flag `$1D1C` sits where SB3 has its live `$0343`.
+
+## ★ Unused text, translated
+
+The kana windows of table 4 ("Menus in plain text" above), decoded with `tools/sb5/textwin.py` and read through the
+font of graphics group 3, set 11. The text is katakana only; dakuten are separate tiles, folded in here. Nothing gives
+any of these message numbers, and nothing loads the font. The English build keeps them unchanged, typos included.
+Several are almost word for word the Super Bomberman 4 battle menus. `$B4` and the `$F1` debug menu are translated
+above.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New `$5F`, file `0x1149D1` | ノウリョクセッタイ / ナマエノセッテイ / キホンノウリョク / ツイカノウリョク / セーブ / アト 12 P / デグチ | Ability settings / Name setting / Basic abilities / Added abilities / Save / 12 P left (a sample value) / Exit | no producer; font never loaded |
+| ★ New `$4C`, file `0x112F91` | タイセンニンズウヲ エラベ / 1..5 | Choose the number of combatants! / 1..5 (a blunt order; the other windows ask with エランデネ, "pick, won't you") | no producer; font never loaded |
+| ★ New `$B3`, file `0x116993` | ドンナアイテム トレルカナ / ストライク / rows of 9, 7, 5, 3 and 1 `:` tiles, each followed by マデ | What item can you get, I wonder? / Strike / up to 9 / up to 7 / ... / up to 1 (a Bowling Bomber prize table) | no producer; font never loaded |
+| ★ New `$56`, file `0x113A37` | マニアックステージノセッテイヲシテネ / アイテムセレクト / ハンデキャプ / バトルスタート | Set up the Maniac stage / Item select / Handicap / Battle start | no producer; font never loaded |
+| ★ New `$08`, `$0A`, `$0B`, file `0x110B43`, `0x110DDE`, `0x110F40` | ノーマル モード / サイショカラ / ツヅキカラ / ファイルヲケス; ドノファイルノツヅキデスカ / ファイル 1 / ファイル 2 / ファイル 3; ドノファイルヲケシマスカ / ファイル 1..3 | Normal mode / From the start / Continue / Erase file; Which file are you continuing? / File 1 / File 2 / File 3; Which file do you want to erase? / File 1..3 | no producer; font never loaded |
+| ★ New `$09`, file `0x110C88` | ゾーン 1 ノ セカイ | The world of Zone 1 (a zone title card) | no producer; font never loaded |
+| ★ New `$4A`, `$4D`, file `0x112CDA`, `0x113138` | タイセンモードヲエランデネ / コンフィグバトル モード / マニアック モード / バトルロイヤル モード; タイセンモードヲエランデネ / シングルマッチ / タッグマッチ | Pick a versus mode, OK? / Config Battle mode / Maniac mode / Battle Royale mode; Pick a versus mode, OK? / Single match / Tag match | no producer; font never loaded |
+| ★ New `$54`, `$61`, file `0x1136E1`, `0x114C60` | ドノキャラヲツカウカ キメテネ / 1: .. 5: / ∞; キャラクターヲエランデネ | Decide which character you will use; Pick a character, OK? | no producer; font never loaded |
+| ★ New `$55`, file `0x1138A1` | ルールセッテイヲキメテネ / コンピュータ レベル / バトル / タイム / サドンデス / ミソボン / ボーリングボンバー | Decide the rule settings / Computer level / Battle (count) / Time / Sudden death / Misobon / Bowling Bomber | no producer; font never loaded |
+| ★ New `$57`, `$58`, file `0x113BD5`, `0x113D99` | カクキャラノヒットPヲキメテネ / 1..5 プレイヤー / デグチ; アイテムノセッテイヲシテネ / a grid of ∞ marks / アト __ コ | Decide each character's hit points / Player 1..5 / Exit; Set up the items / (each count ∞) / __ left | no producer; font never loaded |
+| ★ New `$59`, `$5A`, `$5B`, file `0x113FBC`, `0x1141B6`, `0x114320` | チームメンバーヲキメテネ / 1..5 / タイケツ / 1..5; ステージヲエランデネ; バトル スタート | Decide the team members / ... / Showdown; Pick a stage, OK?; Battle start | no producer; font never loaded |
+| ★ New `$4B`, `$4E`, file `0x112E0F`, `0x113241` | コンフィグサクセイモード / データノカンリ / ノーリョク / ボディ / イグジット; コンフィグサクセイモード / 1..5 プレーヤー | Config creation mode / Data management / Abilities / Body / Exit; Config creation mode / Player 1..5 | no producer; font never loaded |
+| ★ New `$5E`, file `0x114825` | コンフィグボンバー / ボディノセッテイ / ヒダリ  マエ  ウシロ / ドノボンバー / ドノカラー | Config Bomber / Body settings / Left, Front, Back (view angles) / Which bomber? / Which colour? | no producer; font never loaded |
+| ★ New `$5C`, file `0x11448D` | ドノデータヲロードシマスカ / シンキサクセイ / パスワード / タイセンランキング / ナマエ  ウイン  ロスト  アヴェ | Which data do you want to load? / Create new / Password / Battle ranking / Name, Win, Lost, Ave(rage) | no producer; font never loaded |
+| ★ New `$5D`, `$60`, `$62`, file `0x1145CF`, `0x114BA1`, `0x114D9C` | データ 1..10 / デグチ; ドコニセーブシマスカ / パスワード; データ 1..10 | Data 1..10 / Exit; Where do you want to save? / Password; Data 1..10 (save slots) | no producer; font never loaded |
+| ★ New `$52`, `$53`, file `0x11342A`, `0x11358F` | ゲーム オーバー / コンティニュー / エンド; ゲーム オーバー | Game over / Continue / End; Game over | no producer; font never loaded |
+
+Typos in the ROM: `$5F`'s heading ノウリョクセッタイ is a slip for セッテイ (設定, setting); as written セッタイ reads
+as 接待, "entertaining guests", so "ability hospitality". The line under it spells セッテイ right. `$56` has
+ハンデキャプ for ハンデキャップ, with the small ッ missing.
 
 ## Files
 

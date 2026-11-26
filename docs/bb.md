@@ -165,3 +165,13 @@ Logo: `docs/img/logos/bb_eu.png`.
   island table `$02B8` covers 0B-13); only the stage-select sound test plays it. That test is music only, so effects
   02, 06, 07, 0C, 0E, 11 and 16-19, also never requested, can't be heard at all: 02 a held tone, the rest 0.1-0.9 s
   (06/07 and 0C/0E are pairs at different pitches). Same in Bomber Boy.
+
+## ★ Unused text, translated
+
+The game's text is Latin letters in every version, so its Japanese is romanised, in Kunrei spelling (ti = chi,
+tyu = chu). Two words in the tables above are Japanese; neither reaches the screen.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New `$00:3642`, entry 4 | TYUUSUU | ちゅうすう (中枢), "the hub, the nerve centre" | the map reads the first list, where island 4 is MY TOWN, which has no rounds |
+| ★ New `$00:301F`, entry 9 | HATISUKE | はちすけ, Hachisuke, the name of Hudson's bee mascot | nothing gives panel 9 and nothing tests it |

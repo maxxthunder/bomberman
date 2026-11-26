@@ -99,6 +99,29 @@ Single-Pak Link sends a program to the second Game Boy Advance (US image at `730
 With one console the menu shows "1P / Checking..." forever. No clock, light sensor, rumble, e-Reader or GameCube
 link code in any of the six ROMs.
 
+## ★ Unused text, translated
+
+The Japanese text uses its own codes (`$40`-`$6D` あ..ん, `$87`-`$B4` ア..ン, `$FE` new line, `$FF` end). Every string
+in the text block (Bomberman Version `0x172CEE`-`0x1743EC`, Max Version `0x172E32`-`0x174530`) was checked for a
+32-bit pointer anywhere in the ROM. These twelve have none: each version keeps the other's prize line and stage hints.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New Bomberman Version `0x1735D6` | ゲームしゅうりょう!／サンダーライガー を ゲットしたぞ! | Game complete! You got Thunder Liger! | no pointer; Max Version's prize line |
+| ★ New Max Version `0x1736EF` | ゲームしゅうりょう!／タートルキング を ゲットしたぞ! | Game complete! You got Turtle King! (US: KameKing) | no pointer; Bomberman Version's prize line |
+| ★ New Bomberman Version `0x173632` | マックス! てつだいにきたぞ!／ちからをあわせて クリアだ!! | Max! I've come to help! Let's join forces and clear it!! | no pointer; Max Version's hint |
+| ★ New Bomberman Version `0x173661` | マックス! おんさからでる おんぷに／あたったら ダメージをうけるぞ! | Max! If the musical notes from the tuning forks hit you, you'll take damage! | no pointer; Max Version's hint |
+| ★ New Bomberman Version `0x173694` | マックス! ネットのかげは ボムが／おけないから つかまるなよ! | Max! You can't place bombs in the net's shadow, so don't get caught! | no pointer; Max Version's hint |
+| ★ New Bomberman Version `0x1736C4` | マックス! せんぷうきのスイッチは／いちどふんだら もう うごかないぞ! | Max! Once you step on the fan switch, it won't move any more! | no pointer; Max Version's hint |
+| ★ New Bomberman Version `0x1736F8` | マックス! うえからの レーザーは／かげのうごきをみて よけるんだぞ! | Max! Dodge the lasers from above by watching how the shadows move! | no pointer; Max Version's hint |
+| ★ New Max Version `0x17386F` | くせんしそうだな、ボンバーマン!／しかたない、てだすけしてやるぜ!! | Looks like you're in for a tough fight, Bomberman! Can't be helped, I'll lend you a hand!! | no pointer; Bomberman Version's hint |
+| ★ New Max Version `0x1738A1` | よ~、ボンバーマン! かみくずに／ばくふうをあてると ゆうばくするぜ! | Yo, Bomberman! If you hit the wastepaper with a blast, it'll set off a chain explosion! | no pointer; Bomberman Version's hint |
+| ★ New Max Version `0x1738D4` | よ~、ボンバーマン! みずたまりの／うえは ばくだんが おけないぜ! | Yo, Bomberman! You can't put bombs on puddles! | no pointer; Bomberman Version's hint |
+| ★ New Max Version `0x173906` | よ~、ボンバーマン! ねつじょうきは／あたるとダメージだぜ! きをつけろ! | Yo, Bomberman! The hot steam hurts if it hits you! Watch out! | no pointer; Bomberman Version's hint |
+| ★ New Max Version `0x17393B` | よ~、ボンバーマン!てんめつちゅうの／でんきプレートは ノーダメージだぜ! | Yo, Bomberman! The electric plates don't hurt while they're flashing! | no pointer; Bomberman Version's hint |
+
+Max talks rough (〜ぜ, てやる); Bomberman's lines to Max end in plain 〜ぞ.
+
 ## Open
 
 - How stage rescues give Charaboms, so whether Fly Shark and Elemouse can be had any other way.

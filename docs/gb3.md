@@ -286,6 +286,11 @@ words (map, then data for `$00:221A`, `$00:2302`, `$00:234D`). The map (`$00:207
 then rows of RLE cells (a byte below `$80` is one cell; `$80` + n repeats the next byte n times), written 16 bytes
 apart at `$D300` and copied to `$D200`; a decoded challenge room matched the RAM dump.
 
+## ★ Unused text, translated
+
+The message table was checked against the briefing and story lists (Hidden-content sweep, Text). The one message on
+no list, message 19, is translated there. No other Japanese text is unused.
+
 ## Open
 
 - City 5's rooms, from before the run on foot above. Room 1 scrolls by itself (`$01:4794`/`$01:483E`): right, down,

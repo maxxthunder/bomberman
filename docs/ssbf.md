@@ -74,6 +74,21 @@ plays battle music 4 after a match, and has 5 music tracks against 16. ![Title m
 
 Held every frame in BizHawk on the full game; not run on an Action Replay. No lives, timer or power-up cheat was found.
 
+## ★ Unused text, translated
+
+The save-file comments of Secrets above, in `0BOM2.BIN` (retail file `0x32870`-`0x328AC`, RAM `06036870`; demo
+`0x327D0`-`0x3280C`). The game writes one as the comment of SBOMBERMANF and never draws it, so they are seen only in
+the Saturn's memory manager. The demo never saves, yet keeps the same table.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New `06036870`-`060368AC` | ｵｸｻﾏﾊﾚｳｨｼｱ | My wife is Lewisia (奥さまはレウィシア, a pun on 奥さまは魔女 "My wife is a witch", the Japanese title of Bewitched; Lewisia's costume earned) | seen only in the memory manager; unused in the demo |
+| ★ New, same table | ｵｺﾁｬﾏﾏﾐｯﾁｭ | Little kiddie Mamicchu (おこちゃま "little kid" + a baby-talk nickname for Mami; Mami's costume earned) | same |
+| ★ New, same table | ﾏﾐﾄﾚｳｨﾅｶﾖｼ | Mami and Lewi, best friends (both costumes) | same |
+| ★ New, same table | ﾌｧｲﾄｫ---!! | Fiiight---!! (a drawn-out cheer; the first comment) | same |
+| ★ New, same table | ﾃﾞﾗﾙOKﾖﾝ!! | Deral's OK now!! (よん is a playful よ; Deral earned) | same |
+| ★ New, same table | ｻﾊﾞｲﾊﾞﾙﾏﾝ! | Survival Man! (50 straight Survival wins) | same |
+
 ## Open
 
 - Whether the NUKI words ever come on screen; how the Survival giant bomb is thrown.

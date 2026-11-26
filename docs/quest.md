@@ -238,6 +238,34 @@ Played with two US copies linked in BizHawk: one picks Battle while the other wa
 Picking Battle on both at once gives "Transmission error!" on both. The game doesn't use the Game Boy Color's
 infrared port.
 
+## ★ Unused text, translated
+
+The commanders' after-battle talk ("After-battle lines" above), read from the Japanese script's pointer tables. None
+of these (id, class) pairs is in the talk records of either ROM (`21:447A`-`4F12`), and no direct talk call uses them;
+the US points them all at filler lines. Bomberman's replies are paired with the commanders by content. Description
+entries `$02` and `$03` are under Region differences.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New `$67`, `25:6DF1` | あんだー？／おめーあれがほしーだかー？ | Pyro Commander, in rural dialect: "Wha'? Ya want that thing?" | in no talk record |
+| ★ New `$68`, `25:6E0C` | そんなら　そーいえばいーべ？／おら　わかんなかっただーよ | Pyro Commander: "Then ya shoulda just said so, eh? I didn't get it." | in no talk record |
+| ★ New `$7A`, `25:547D` | あげるって…／これはもともとぼくのだー！ | Bomberman, to the Water Commander: "'I'll give it to you', you say...? It was mine in the first place!" | in no talk record |
+| ★ New `$5D`, `25:6CD8` | やーん　つよいじゃないのぉー／すっごぉい！ | Water Commander: "Ya-an, you're strong, aren't you! Amaaazing!" | in no talk record |
+| ★ New `$5E`, `25:6CF4` | そんなあなたにぷれぜんとぉ／このえんじんをあげるぅ | Water Commander: "A present for someone like you: I'll give you this engine~" | in no talk record |
+| ★ New `$5F`, `25:6D16` | こまかいこと　きにしないぃ／またあそぼーねぇ | Water Commander: "Don't worry about the little things~ Let's play again, OK?" | in no talk record |
+| ★ New `$60`, `25:6D32` | なんだよ…なんでぼくを／いじめるんだよ…！ | Electrocommander: "What... why are you picking on me...!" | in no talk record |
+| ★ New `$61`, `25:6D51` | こんなぼろえんじん…／もう　いらないよ… | Electrocommander: "A junk engine like this... I don't want it any more..." | in no talk record |
+| ★ New `$62`, `25:6D6C` | うるさいよ…！それをもって／どっかにいっちゃえよ…！ | Electrocommander: "Shut up...! Take it and get lost...!" | in no talk record |
+| ★ New `$7B`, `25:5499` | なにー！ひとのものを／ぼろとかいうなー！ | Bomberman, to the Electrocommander: "What! Don't call other people's things junk!" | in no talk record |
+| ★ New `$7C`, `25:54B3` | こいつー！／すなおに　まけをみとめろー！ | Bomberman: "Why you...! Just admit you lost!" | in no talk record |
+| ★ New `$63`, `25:6D8C` | なかなか　やりますね… | Hurricommander: "You're quite good..." | in no talk record |
+| ★ New `$64`, `25:6D9C` | まぁ　きょうのところは／かちをゆずっておきましょう | Hurricommander: "Well, for today I'll let you have the win." | in no talk record |
+| ★ New `$65`, `25:6DBB` | それはともかく…／えんじんはかえしましょう | Hurricommander: "Be that as it may... I'll return the engine." | in no talk record |
+| ★ New `$66`, `25:6DD6` | このわたしに　うんよく／かてた　きねんにね… | Hurricommander: "As a souvenir of your lucky win over me..." | in no talk record |
+| ★ New `$7D`, `25:54CC` | うんよくだとー！まけたのに／えらそーにするなー！ | Bomberman, to the Hurricommander: "'Lucky', you say!? You lost, so don't act so high and mighty!" | in no talk record |
+| ★ New `$7E`, `25:54EA` | さー！とぼけてないで／ぼくのえんじんをかえせー！ | Bomberman: "Come on! Stop playing dumb and give me back my engine!" | in no talk record |
+| ★ New `$7F`, `25:550B` | いーから　はやくかえせー！ | Bomberman, to the Pyro Commander: "Never mind that, just give it back already!" | in no talk record |
+
 ## Open
 
 - A Chaos Bomber win without rewinds, and the other bomb types against him.

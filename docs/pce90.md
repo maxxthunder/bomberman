@@ -422,6 +422,11 @@ these were verified in Mesen and are in `docs/pce90_codes.json` (`section: "chea
 | `00200B:80` + `00200C:0B` | the Special Select Room after every 1P START intro, with no buttons held and any high score (round select) | the room code `$01:A063` ran in US, JP and the Collection |
 | `1F1451:FF` | the sound test after any valid password | MUVWLNPC → SOUND-00 (US, JP) |
 
+## ★ Unused text, translated
+
+Every text list was decoded and each unread string checked for a code reference (Hidden-content sweep, Text). The only
+unused Japanese, the C-Link lines ｱﾅﾀﾊ ﾎﾜｲﾄ ﾎﾞﾝﾊﾞｰﾏﾝ ﾃﾞｽ and ｱﾅﾀﾊ ﾌﾞﾗｯｸ ﾎﾞﾝﾊﾞｰﾏﾝ ﾃﾞｽ, is translated in the table there.
+
 ## Open
 
 - The full 2^24 `fuzz_all.py` sweep was not run: it needs hours of emulator time on this machine.

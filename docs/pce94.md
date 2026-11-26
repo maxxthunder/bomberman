@@ -394,6 +394,18 @@ Patches (IPS, built and checked against the ROM by `tools/pce94/mkpatch.py`):
   have the number written in and the rest come from `$01:C0A1`, `$0A:9536`, `$08:86F5` and the item handlers. Only
   the Sound Room plays it, a loud thud of about 80 ms. Every tune is used.
 
+## ★ Unused text, translated
+
+The boss room of the Debug Version menu (bank `$12`, file `0x25C1F`), which only a patch opens. Its text is ASCII,
+with `;` drawn as `:`. Four of the six boss lines are romanised Japanese; GRUB ROBS and BUGLEAR are not.
+
+| Address | Text | Translation | Why it's unused |
+|---|---|---|---|
+| ★ New file `0x25C1F` | AREA4 KOMORI COUNT | Count Bat (KOMORI = こうもり, bat) | only in the patch-only debug menu |
+| ★ New, same menu | AREA1 SARU AND BANANACHER | The monkey (SARU = 猿) and Bananacher | only in the patch-only debug menu |
+| ★ New, same menu | AREA5 QUEEN OYOBEE | not translated | only in the patch-only debug menu |
+| ★ New, same menu | AREA2 PYRAMID GAN:G | not translated | only in the patch-only debug menu |
+
 ## Files
 
 - `tools/pce94/password.py`, `password.mjs` (no imports), `password.test.mjs`: the codec, self-checks, `--fuzz`.
