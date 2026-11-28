@@ -213,7 +213,8 @@ so for the screenshots `FONT=1` copies the ASCII tiles from the title screen (`f
   stage places: enemies come only from the map records (file `$C0000`) through the one spawner `$01:DB88` (called from
   `$DB6D`), and no record has type `$1D`; the other `A9 1D` loads in the ROM don't spawn enemies. Put into area 5-1's
   records (password 8114), it is a small blue frog-like creature that walks the stage. Mega Bomberman's records are
-  the same (not run).
+  the same (not run). Mega Bomberman's matching code makes a type `$1C` enemy spawn four of them after a hit, and '94
+  has the same code at `$0E:8E77`, so the creature is likely seen in play there (not confirmed on screen).
   ![Area 5-1 as shipped (left) and with type $1D in its records (centre, right)](img/pce94/enemy_1D.png)
 
 ## Demo vs retail

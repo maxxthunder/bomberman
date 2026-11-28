@@ -29,8 +29,10 @@ game's own text (the title menu is in English: NORMAL GAME / BATTLE GAME / PASSW
 | `$0330`, `$0388` (+`$100` per player) | pad held / newly pressed; `$01D0` / `$01CE` are the OR of all players | `$C0:0921` |
 | `$1EF2` | normal game started from pad 2 (1 = you play Black Bomberman, the `$0400` player, on pad 2) | `$C2:AACA`, `$C2:A0F5`; read `$C2:DEC3` |
 | `$7F:1F06` | which normal-game player objects run: bit 0 `$0300` (White, pad 1), bit 1 `$0400` (Black, pad 2) | `$C2:DEC3`-`$C2:DECB`, read `$C2:E751`-`$C2:E785` |
-| `$0322` (+`$100` per player) | normal game: rider type (0 = on foot, 1-5 = riders with a super attack; `$C2:43DB` dispatches on it). Battle: the character picked | `$C2:43DD`, `$C2:017B` |
-| `$03E2` (+`$100`) | "tired" timer after a super attack, `$A0` = 160 ticks of 4 frames (about 640 frames); no new super attack until 0 | `$C2:447B` |
+| `$0322` (+`$100` per player) | character id: the battle character picked (`$1F2A-$1F32`), 0 (Bomberman) in the normal game. Characters 1-5 have a super attack (`$C2:43D3` dispatches on it) | `$C2:017B`, `$C1:8F29`, `$C2:43DD` |
+| `$035C` / `$035D` / `$0332` (+`$100`) | rider type 0-15 / rider slot 1 or 2 (0 = on foot) / rider family, 1 for items `$30-$37` and 2 for `$38-$3F` | `$C1:6417`, `$C1:63F9`, `$C2:41C8` |
+| `$0345` (+`$100`) | costume (item `$0F`): `$E8`-`$EF`, bit `$80` absorbs one hit; super attacks are off while it is set | `$C1:624F`, `$C2:43D3`, `$C2:112B` |
+| `$03E2` (+`$100`) | "tired" timer after a battle character's super attack, `$A0` = 160 ticks of 4 frames (about 640 frames); no new super attack until 0 | `$C2:447B` |
 | `$0340-$034B`, `$03D8` | player 1 power-ups: `$40` speed, `$41`/`$42` fire, `$43`, `$44` extra bombs, `$48-$4B` and `$D8` ability flags | `$C2:0540` |
 
 ## The password
@@ -79,7 +81,7 @@ Code: `$C2:A8C5` (START/A on the entry screen), `$C2:AE07` (read a digit), `$C2:
 | 20 | 5890 | 3-5 | 45 | 0827 | 4-1, full power-ups |
 | 21 | 7258 | 3-6 | 46 | 0107 | 5-1, full power-ups |
 | 22 | 3379 | 3-7 | 47 | 1009 | ending |
-| 23 | 6009 | 3-8 | 48 | 5656 | riders never tired |
+| 23 | 6009 | 3-8 | 48 | 5656 | battle characters never tired |
 | 24 | 5389 | 4-1 | 49 | 0164 | battle: wide item pool |
 
 ### Entering a password
@@ -108,8 +110,8 @@ Down 3, Right, Up 3, Right, Up 5, Right, Up 2, START.
 | 4622, 0520, 0903 | `$024A = 1, 2, 3` | title | Battle stages 1-10 load from a different table: four tables of 14 three-byte pointers at `$C3:6233`, `$C3:625D`, `$C3:6287`, `$C3:62B1` (picked at `$C4:004C`). Each set changes the start positions and the soft-block layout; stages 11 and 12 use the same data in every set |
 | 1019, 1222, 1107, 0827, 0107 | `$7F:70B5 = 1-5` | normal game | World start from `$C1:0082` (0, 8, 16, 24, 32 = x-1). As each player starts, `$C2:0540` sets speed 5, fire 8, 8 bombs and every ability flag (`$48-$4B`, `$D8` = `$FF`), using the caps at `$C0:0B48`-`$C0:0B50` |
 | 1009 | (jumps to `$C2:ABE4`) | ending | Plays the ending (`$C4:2256`) |
-| 5656 | `$7F:70B7 = 1` | title | Skips `STA $E2,X` with `$A0` at `$C2:4479`, `$C2:455D`, `$C2:45F8`: the "tired" wait after a rider's super attack (160 ticks of 4 frames, about 10.7 s) never starts. Despite the GameFAQs label it works in the normal game, where the riders are |
-| 0164 | `$7F:70BD = 1` | title | When a battle item is randomised (`$C1:5DB2`, `$C3:196D`), it is drawn from a 29-byte table at `$C1:5D87` (a draw range of 26, so its last three `$3F` entries never come up) (item types `$31-$36`, `$39-$3F`) instead of the 16-entry `$C1:5DA4` (`$32 $33 $3A $3C $3D $3E $3F` only) |
+| 5656 | `$7F:70B7 = 1` | title | Skips `STA $E2,X` with `$A0` at `$C2:4479`, `$C2:455D`, `$C2:45F8`: the "tired" wait after a super attack (160 ticks of 4 frames, about 10.7 s) never starts. The super attacks belong to battle characters 1-5 (`$C2:43D3`, see Riders); the normal game plays as character 0, which has none |
+| 0164 | `$7F:70BD = 1` | title | When a battle item is randomised (`$C1:5DB2`, `$C3:196D`), it is drawn from a 29-byte table at `$C1:5D87` (a draw range of 26, so its last three `$3F` entries never come up) (item types `$31-$36`, `$39-$3F`) instead of the 16-entry `$C1:5DA4` (`$32 $33 $3A $3C $3D $3E $3F` only). These are riders: the `$30` in the battle item lists is a random-rider egg (see Riders) |
 
 Nothing but these codes writes `$1F48`, `$024A`, `$7F:70B7` or `$7F:70BD` (every reference in the ROM was
 checked), so the battle flags stay set until reset and should stack (7777 + 0903 + 5656); stacking was not
@@ -139,8 +141,8 @@ were rejected. `password.mjs` accepts the same 50 (`node tools/sb4/check.mjs <ro
 ### 5656 in play
 
 `tools/sb4/super5656.lua`: a normal game in 1-1, once from the plain title and once after typing 5656 (which
-set `$7F:70B7` = 1). In both runs the rider type `$0322` was set to 1 by hand (the bot never caught a rider;
-see Not verified), then the super attack (hold B, then tap a direction; `$C2:4418` fires on a new direction
+set `$7F:70B7` = 1). In both runs the character id `$0322` was set to 1 by hand, which turns Bomberman into
+battle character 1 (its sprite is in the pictures), then the super attack (hold B, then tap a direction; `$C2:4418` fires on a new direction
 press with B held) was tried every 40 frames for 800 frames:
 
 | | Super attacks done (frame) | Tired timer `$03E2` after the first |
@@ -148,7 +150,7 @@ press with B held) was tried every 40 frames for 800 frames:
 | no code | 7, 647 | `$A0`, counts down 1 per 4 frames, 0 at about frame 647 |
 | 5656 | 7, 127, 247, 367, 487, 607, 727 | stays 0; the only limit is the attack itself (120 frames) |
 
-Without the code the rider slumps into the tired pose for ten seconds after the attack (top row, frames 1,
+Without the code the character slumps into the tired pose for ten seconds after the attack (top row, frames 1,
 120 and 240 after the first attempt); with 5656 it attacks again as soon as the last one ends (bottom row).
 
 ![5656: tired without the code, attacking again with it](img/sb4/super_attack_compare.png)
@@ -196,14 +198,86 @@ Without the code the rider slumps into the tired pose for ten seconds after the 
 
   ![The title before and after 16 X presses](img/sb4/title_x_taps.png)
 
+## ★ Riders
+
+Traced in the code and forced in Mesen (New). A rider is an item, `$30-$3F`; the low nibble is the rider type.
+Each player keeps it in `$5C` (type), `$5D` (slot 1 or 2, global slots `$1ED5`/`$1ED6`) and `$32` (family: 1 for
+`$30-$37`, 2 for `$38-$3F`). Up to two more caught riders trail behind the player (`$52`/`$54`/`$56`, follower
+object `$C2:6143`, capped at `$C1:6437`).
+
+How a rider is caught:
+
+1. An enemy dies: `$C0:73AB` calls `$C4:4882`, which reads the enemy's 4-byte record through the pointer table
+   `$C4:6FAA` (index = the enemy object's `$18`). Byte +1 is the score (table `$C4:48D4`: 0, 100, 200, 400, 800,
+   1000, 2000, 4000), +2 the rider type, +3 a follow-up enemy type.
+2. If the rider type is not 0, `$C0:73D1`-`$C0:73E1` spawn the item object `$C1:5C81` with item `$30` | type. It
+   lands as map tile `$0940` + id (`$C1:5F3C`). So no enemy can give rider 0.
+3. Walking onto the tile: `$C2:4A61` looks the item up in `$C1:60A0` (64 entries of 3 bytes). Ids `$30-$37` go to
+   `$C1:6417`, `$38-$3F` to `$C1:63F9`; both set `$5C` and `$32`, and `$5D` comes from `$C2:41C8`-`$C2:41E2`. A
+   second pickup becomes a follower.
+4. A follower hit by fire drops its rider again (`$C2:65E8`, code the listing had not reached): it spawns
+   `$C1:5A53` with the item family and the rider id.
+5. Battle: a revealed item with `$20 & $30 = $30` (`$C1:5CB9`) goes to `$C1:5DB2`, which swaps it for a draw from
+   `$C1:5DA4`, or from `$C1:5D87` after 0164. The `$30` in the battle item lists is a random-rider egg.
+
+Forced in 1-1 (password 7352): tile `$0940` + id for every id `$30-$3F` written next to player 1 (`$7E:2800` +
+`$0046`) and walked onto. Each gave `$035C` = id & `$F`, `$035D` = 1, `$0332` = 1 or 2, and a mount (rider 8 looks like rider 9). Rider D has
+no picture: the Y press used it up first.
+
+Enemy → rider (record address in the `$C4:6FAA` table, rider item):
+
+| Enemy | Record | Rider | Enemy | Record | Rider |
+|---|---|---|---|---|---|
+| 1 | `$C4:702C` | `$33` | 14 | `$C4:7060` | `$35` |
+| 2 | `$C4:7030` | `$32` | 16 | `$C4:7068` | `$3D` |
+| 4 | `$C4:7038` | `$3A` | 18 | `$C4:7070` | `$36` |
+| 7 | `$C4:7044` | `$39` | 23 | `$C4:7084` | `$31` |
+| 8 | `$C4:7048` | `$3B` | 24 | `$C4:7088` | `$3F` |
+| 9 | `$C4:704C` | `$3C` | 25 | `$C4:708C` | `$3E` |
+| 10 | `$C4:7050` | `$34` | 38 | same record as 23 | `$31` |
+
+The other enemies give none. Enemy 5's follow-up is enemy 5. Entries 29-41 look like boss parts or objects.
+Riders 0, 7 and 8 come from no enemy.
+
+What each rider does. The Y button runs the table `$C2:465F` (16 entries of 3 bytes) through `$C2:4625` while
+`$5D` ≠ 0; the passive effects are compares on `$5C` in the game's code:
+
+| Rider | Y button | Passive |
+|---|---|---|
+| 0, 7, 8 | null entry | none |
+| 1 | none (`$C2:468F`) | can't lay bombs (`$C0:296C`, `$C2:32BA`) or kick (`$C2:433E`); its own rule for passing bombs (`$C2:4EB5`) |
+| 2 | none | passes soft blocks (`$C2:4ED9`) and survives standing in one (`$C2:1636`) |
+| 3 | none | its bombs get type 2, as with item `$02` (`$C2:5129`) |
+| 4 | `$C2:4691` (state `$C2:26E0`) | |
+| 5 | `$C2:46AF` (spawns `$C1:6A3F` when `$90` ≠ 0) | |
+| 6 | none | its bombs get the fire cap minus 1 (`$C2:5111`, cap `$C0:0B48`) |
+| 9 | none | acts as the `$48` ability (`$C2:48E5`) |
+| A | none | acts as the `$4A` and `$4C` abilities (`$C2:4345`, `$C0:52BE`, `$C2:193C`, `$C2:219F`, `$C2:33A9`) |
+| B | none | top speed (`$C2:2F44` → `$C0:0B50`) |
+| C | `$C2:47D3`: a row of bombs in the facing direction | |
+| D | `$C2:476C`: spawns `$C1:3238`, sound `$2B`, and uses up the rider (forced: gone after Y) | |
+| E | `$C2:46D0`: spawns `$C1:2CFF`, one at a time | |
+| F | `$C2:471E`: spawns `$C1:2F21`, one at a time | |
+
+**Riders have no super attack.** The super attack belongs to the battle character in `$0322`: `$C2:43D3` returns
+at once while a costume is on (`$45` ≠ 0), then jumps through the table `$C2:43FB` on `$22 & 7`: character 0
+(Bomberman) has none (`$C2:4416`), 1-5 go to `$C2:4418`, `$C2:449E`, `$C2:44FC`, `$C2:4582` and `$C2:45CF`. A
+character id of `$80` and up gets no item pickup and a tired time of `$50` (`$C2:446C`, `$C2:4A6C`, `$C2:51D0`,
+`$C2:3DFF`).
+
+**Item `$0F` is a costume.** `$C1:624F` sets `$45` = `$E8` | (random & 7). Even values turn Bomberman into a girl
+in a hat, odd ones into an old man (the palette table `$C2:0718` alternates `$CA:2852` / `$CA:4852`). Bit `$80`
+absorbs one hit (`$C2:112B`), and the costume then flies off as item `$0F` (`$C2:5594`). Forced in 1-1 with
+`$0345` = `$E8`-`$EF`; B, Y and A did nothing in costume. Only battle item lists place it.
+
 ## Debug and unused content
 
 - **Debug parameter menu text** at `$C4:6E6A` (Known): a build stamp `96-02-29 21:38` and the list
   PARAMETER / EXIT / WHO'S PRM / FIRE LEV / BOMBCOUNT / BOMBTYPE / SPEED / PASS BOMB / PASS WALL / PASS 16SEC /
   STOP TIME / PUSH / PUNCH / KICK / POW GLOVE / HEART / NODEATH (`#` = space, `&` = new line, `$` = end).
   Nothing references it: no 16- or 24-bit pointer to `$C4:6E40`-`$C4:6F9B` exists anywhere in the ROM, and
-  the only nearby reference (`LDA #$6FAA` at `$C4:4533`/`$C4:4884`) is the object-script table that follows
-  the text. The menu code itself is gone, so there is no way in. Round 2 looked for anything else left of it:
+  the only nearby reference (`LDA #$6FAA` at `$C4:4533`/`$C4:4884`) is the enemy record table that follows
+  the text (see Riders). The menu code itself is gone, so there is no way in. Round 2 looked for anything else left of it:
   - **No text printer.** The text uses `#` for a space, `&` for a new line and `$` as the end. No routine in
     the ROM compares a character with both `$26` and `$24` (no `CMP #$26` within 48 bytes of a `CMP #$24`, raw
     search, disassembled or not), and this is the only string in that format anywhere in the ROM.
@@ -219,7 +293,7 @@ Without the code the rider slumps into the tired pose for ten seconds after the 
     NODEATH, STOP TIME or similar switch; the closest is `$7F:70E4`, read at `$C3:4106`/`$C3:4188`, which
     would let a cut-scene skip itself as if START were pressed. Nothing writes it, but it belongs to the scene
     code, not to this menu.
-  - The byte after the closing `$` (`$C4:6FA9`) is `$6B` (RTL), just before the object-script table at
+  - The byte after the closing `$` (`$C4:6FA9`) is `$6B` (RTL), just before the enemy record table at
     `$C4:6FAA`: probably the tail of the removed code.
 
   So nothing usable is left: no IPS or PAR code can bring back a menu whose code is not in the ROM. What the
@@ -251,15 +325,39 @@ Without the code the rider slumps into the tired pose for ten seconds after the 
 - **Sound driver banner** at `$DE:744D` (Known): `SFX SOUND DRIVER Ver 2.28 (C)1993-95 Hudson Soft`,
   `Program : LU.Iwabuchi`, `Driver : Kazumi-TYPE`.
 - **Filler stages 5-7, 5-8** (Known; see above for why no password reaches them).
+- ★ **Riders 7 and 8.** No enemy record gives items `$37` or `$38`, neither battle pool holds them, and no stage list
+  places them. Their Y entries (`$C2:4674`, `$C2:4677`) are null and no code tests `$5C` for 7 or 8. Forced as tiles
+  `$0977` / `$0978` in 1-1, both can be ridden: rider 7 is a pink creature, rider 8 looks like rider 9's striped mount.
+
+  ![Rider 7](img/sb4/rider_37_unused.png)
+  ![Rider 8](img/sb4/rider_38_unused.png)
+- ★ **Rider 0.** Item `$30` is only the battle egg, swapped for a real rider before it is shown (`$C1:5DB2`), and
+  `$C0:73BE` skips a rider type of 0 from enemies. Its own mount, a pink round one, shows only when forced (tile
+  `$0940` in 1-1).
+
+  ![Rider 0](img/sb4/rider_30_unused.png)
+- ★ **The costume in the normal game.** Item `$0F` is placed only by battle item lists (stage 10 in every
+  set), never in a normal stage. Forced in 1-1 it works there too (left: an even value, right: an odd one). Only
+  two looks exist, so `random & 7` gives eight values where two would do.
+
+  ![The costume in 1-1](img/sb4/costume_item0F.png)
+- ★ **Super-attack table entries 6 and 7** (`$C2:43FB`) point at the empty routine, and a ninth entry
+  (`$C2:4413`) can't be indexed after `AND #7`. Static.
+- ★ **Items no list places.** No list, pool, enemy or code path places `$00`, `$1B-$1F`, `$20`, `$22-$2F` (the bomb
+  types at `$C1:6189`, `$2D` speed down at `$C1:6204`), `$37` or `$38`. The bomb types may come from the Maniac item
+  menu, which was not checked, so only `$37` and `$38` are claimed. Static.
 
 ## Not verified
 
-- **Catching a rider in play.** A random bot played 1-1 for 3 × about 9600 frames and never got on one, so the
-  5656 test puts the rider type in `$0322` by hand. How riders are caught was not traced.
-- **Which item IDs are unused.** Item types `$30`, `$37` and `$38` are in neither random pool (`$C1:5DA4`,
-  `$C1:5D87`); which icons they would show was not pinned down.
-- **The power-up abilities.** `$43`, `$48-$4B` and `$D8` are set to 1 / `$FF` by the power-up codes, but which
-  of kick, punch, remote and so on each is was not mapped.
+- **Catching a rider in play.** The catch was traced in the code and forced through the item tile; a random bot
+  never caught one in play.
+- **Enemy names for the `$C4:6FAA` indices.** Not matched; a hook on `$C4:4882` and the enemy object's `$18` in
+  each stage would give them.
+- **The power-up abilities.** `$43`, `$48-$4B` and `$D8` are set by the power-up codes, and rider A also stands in
+  for `$4C`. `$49` is the glove (`$C2:3CFC`); which of the others is kick, punch, push or remote was not mapped.
+- **Y actions 4, 5, C, E and F in play.** Forced, Y did nothing for them, probably for lack of a target or `$90`.
+  Only D was seen.
+- **Battle characters 5-7 and their names**, and the 2-player start on boss stages in play.
 - No sound test or other debug entry was found in the title, password or battle-menu input code; the rest
   of the game was not searched for button combinations.
 
@@ -321,7 +419,8 @@ What stands out:
 - **★ New: battle stage table entries 13 and 14.** The four 14-entry tables at `$C3:6233` end with two pointers to
   stage 1's record (`$C3:62DB`). The stage select stops at 12, so they are never chosen. Forced, they load stage 1
   (maps below).
-- The other no-reference blocks are object and AI helpers (`$C0:5D57`, `$C1:2CFF`, `$C1:3238`, …) and short stubs.
+- The other no-reference blocks are object and AI helpers (`$C0:5D57`, …) and short stubs. `$C1:2CFF` and `$C1:3238`
+  are rider objects, spawned through immediates by the Y actions of riders E and D (see Riders).
 
 ### Input codes
 
@@ -380,7 +479,7 @@ There are no unused dialogue strings. Japanese seen on the screens this round, w
 
 These are rendered from the game (`tools/sb4/maps.lua`), with the record addresses from the tables. A battle
 stage record is 34 bytes. It holds pointers to the BG and layout data in `$D6`/`$D7` (different for each set) and
-to start-position data in `$C3`. Those streams are compressed and were not decoded.
+to plain lists in `$C3` (hidden items, start positions, stage objects), decoded under Stage records below.
 
 - **Battle**, sets 0-3 × all 14 table entries (`$024A` and `$7F:202B` written at the stage select):
   ![Set 0](img/sb4/maps/battle_set0.png)
@@ -402,6 +501,38 @@ to start-position data in `$C3`. Those streams are compressed and were not decod
   are followed by one more record at `$C3:686F`: stage 6's background and start positions with its own layout
   (`$D7:5576`) and no gimmicks. Set 0's first entry pointed at it (`C362336F C3623468`) loads it:
   ![Stage 6, and the unreferenced record](img/sb4/unref_battle_C3686F.png)
+
+### ★ Stage records
+
+The `$C3` lists a stage record points to are plain lists, read straight by the code:
+
+- **Hidden items**, at +`$18` of a normal record (48 bytes, table `$C3:5840`) or a battle record (34 bytes).
+  `$C4:121D` reads word pairs (cell, item) up to `$FFFF`. Cell `$0044` means a random soft block (16 tries for an
+  unused `$CC80` tile, then the fixed cell list `$C4:1327`). The result goes to `$7E:8000`, which `$C1:5997` reads
+  when a block burns. An item with bit 15 set appears only in the normal game, and only if neither player has
+  `$24` = 2 or `$C0` bit 3 (`$C1:59DB`-`$C1:5A05`). Every list in the game uses cell `$0044`, so every hidden item
+  is placed at random.
+- **Start positions, normal game**: bytes +`$21`-`$26` as (x, y) cells, drawn at x×16+`$20`, y×16+`$30`
+  (`$C2:4116`). The table `$C2:4143` (`23 25 21 21`) picks the byte. Normal stages put player 1 at +`$23` (0,0) and
+  player 2 at +`$25` (12,0). Boss stages (x-7, x-8) and all of world 5 (`$0092` ≥ `$20`) use +`$21` (6,8) for both
+  players. So +`$23`/+`$25` in those records ((4,8), (8,8)) and +`$21` in normal stages ((0,0)) are never read.
+  Static; the 2-player boss start was not played.
+- **Battle starts**: +`$1F` points to 8 (x, y) word slots (`$C2:409F`, index = player 0-4). Slots 5-7 are zero.
+- **Stage objects**: +`$1B` is a list of (routine, data) 3-byte pairs ending in 0, run at `$C4:0308`. `$C3:0000`
+  places special blocks (`$EC40`); `$C3:00D1` places the doors into sub-rooms (cell, room), and the room index
+  `$94` picks a record from `$C3:57F8`.
+- **Music** is byte +`$15`.
+
+What the lists leave unused (static):
+
+- The room table `$C3:57F8` has 24 entries, but doors lead to rooms 1-9 only. Entry 0 repeats room 1's record
+  (`$94` = 0 means no room), and entries 10-23 all point at room 9's record `$C3:6200`. Rooms 3, 6 and 9 hold the
+  only big item lists (score items `$13-$19` and power-ups).
+- The Maniac table `$C3:57A6` has 16 entries, all pointing at one record, `$C3:57D6`.
+- The cut World 5 records have their own item lists: `$C3:5FA8` has 01 04 0E 07 and, normal game only, 0E 07 01 03;
+  `$C3:5FD8` has 03 03 01 01 05 05 and 02 0A 09. `$C3:5EB8` has none.
+- Item `$11` (`$C1:5CCB`) is the cycling item: every 64 frames it steps through `$C1:5D7D` (01 02 03 04 05 09 0A 0B
+  0E). It is used in normal lists.
 
 ### Cheat codes (Pro Action Replay)
 

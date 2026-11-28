@@ -75,10 +75,7 @@ players, Options, every code, the ending, two random-input runs); the SA-1's cod
   ![Chain effects 1-4](img/pbw/chain_effects.png) ★ Bonus stage `$12` (`$82:D4CD`) is a
   surprise match against Shadow Bomber. ![2P VICTORY! with 名人](img/pbw/vs_meijin.png)
   ![Shadow Bomber cuts into the intro](img/pbw/shadow_bomber.png)
-- **Never run:** a warm-boot entry at `$80:805F`, with no reference.
-- **Input codes:** besides the L+R password check (`$80:CA66`) and the scroll above, the pads are only compared with
-  single directions and the usual confirm and cancel masks. No other button code.
-- **Unset flags:** only `$3000`, `$3002` and `$3203`, written by index or by the other CPU.
+- **Never run, input codes, unset flags:** see the sections below.
 - **Tables:** every menu's item count matches its table; stage numbers `$00-$10` are Story, `$11-$12` the bonus
   stages, `$13-$15` VS. No unused entry beyond the character-swap slots above.
 
@@ -98,3 +95,129 @@ players, Options, every code, the ending, two random-input runs); the SA-1's cod
 - ★ Effects go through `$82:C22F`; its calls and the table `$82:BFFB` give 02, 07-0B, 0D-10, 12-18 and 1A-23. Effects
   0C and 11 (the sound test's EFFECT 3 and 8) are never requested: a tiny quiet blip and a low thud. Every tune
   (`$82:C508`) and voice (`$82:C1E4`) is used.
+
+## ★ Debug: the demo recorder
+
+The attract "how to play" demo (落ちてくるボンバーマンを+キーとボタンで操作します。) has a recording mode. Its player
+step (`$81:FDAF`) tests `$00AB` at `$81:FDB2`; the game only ever writes 0 there (`$80:87B4`).
+
+- With 0 it plays the recorded pad data (`$00:EC33`).
+- Set, it runs `$00:EC80`: it reads the pad word `$0047`, keeps the two rotate buttons (masks `$A7`/`$A9`, from
+  CONTROLLER TYPE) as bits `$10`/`$20` and the d-pad as the low nibble, and writes run-length bytes through the
+  pointer `[$AD]` (a value byte, then a count byte with bit 7 set).
+- The demo init (`$00:EC20`) points `[$AD]` at the ROM data (`$00:ED08`), so the recorder only worked when pointed at RAM.
+- Forced in Mesen at `$00:EC31` (`$00AB` = 1, `[$AD]` = `$7F:F000`), pad 1 held Left: the pieces go to the left wall
+  instead of the middle, and `$7F:F000-$7F:F029` fill with run-length bytes. Start still ends the demo.
+  ![The demo driven by pad 1](img/pbw/demo_recorder.png)
+
+Open:
+- Playing the recorded buffer back did not repeat the run (`$AD` moved only 4 bytes). The buffer was probably
+  overwritten before the first read; restoring it at the first `$00:EC33` should tell.
+
+## ★ Cheat codes (Game Genie)
+
+Mesen's Pro Action Replay codes don't write the SA-1's I-RAM (`0037CC02` and `0137CC02` left the pieces alone), so these
+are Game Genie ROM patches. Each was tested in Mesen's cheat engine on the unpatched ROM, from a reset. The stage and
+piece codes patch the round-1 password handler (`$00:CBD5`) and were tested with password `0003`; a new game without a
+password was not checked. All in `pbw_codes.json` (`section: "cheat"`).
+
+| Code | Patch (file) | Effect | Check |
+|---|---|---|---|
+| `DDA5-6DA4` | `$4A73`: `06` → `00` | the L+R codes work without L and R | `3445` with no button held opens the sound test; refused without the code |
+| `DEA3-A764` | `$4BEE`: `00` → `0F` | `0001`-`0005` start at Story stage `$0F` (`$3484`) | SPACE, なまえ バグラー |
+| `FDA3-A764` | `$4BEE`: `00` → `10` | `0001`-`0005` start at stage `$10`, the last one | SPACE, スペースボンバー (???) |
+| `DFA2-AF64` | `$4BD6`: `00` → `01` | pieces are Funya from round 1 | `$37CC` = 1, seen on the board |
+| `D4A2-AF64` | `$4BD6`: `00` → `02` | pieces are balloons | `$37CC` = 2, seen |
+| `D7A2-AF64` | `$4BD6`: `00` → `03` | pieces are Takahashi Meijin | `$37CC` = 3, seen |
+| `D0A2-AF64` | `$4BD6`: `00` → `04` | pieces are baby Bombermen | `$37CC` = 4, seen |
+
+Without the piece codes, a round password resets `$37CC` to 0, so the character passwords only last until one is typed.
+
+Open:
+- Other stages through the `$4BEE` byte, and the bonus stages `$11`/`$12`, were not tried.
+- A code for `$37C4` = 2 (two bombs in a row to clear) sets the value, but its effect in play was not seen yet.
+
+## ★ Dead code
+
+Union of about 40 Mesen code/data logs (64,406 bytes of code) against 117 candidate blocks: 36 never ran. Besides the
+warm boot `$80:805F`, STAGE CLEAR and the attacks and chain effects above, these have no reference of any kind:
+
+| Address | What it does |
+|---|---|
+| `$81:8D6B`, `$81:8D76`, `$81:8DB0`, `$81:8DBB` | ★ four debug hex printers: each writes the word at `$34` as 4 hex digits into the BG1 buffer `$7E:0928`, at two screen positions in each of two fonts (tables `$81:AB79`, `$81:BEDC`). A removed value readout |
+| `$81:A3E2`, `$81:A417`, `$81:A443` | ★ add to a two-word base-100 counter at `$5C,X`/`$5E,X` per player, and a decimal splitter; nothing else touches it. Probably a cut score |
+| `$80:D8A0` | ★ a near copy of the text drawer `$80:D827`; `$80:D79C`, `$80:D7D8` are two more tilemap writers beside it |
+| `$80:8375` | a second SPC700 upload routine; the game loads its driver through another |
+| `$80:82C3`, `$80:8314` | two more "call the SA-1" wrappers |
+| `$80:DA9F`, `$80:DAF5`, `$80:DB3E`, `$80:DB77` | brightness fade steps on `$0096` |
+| `$80:A1E5`, `$80:A311`, `$80:A344`, `$80:A37D`, `$80:AA8B` | DMA and table helpers |
+| `$81:F0DD`, `$81:A376`, `$81:A37A`, `$81:9A3E` | small board helpers |
+
+Reached only from code that never ran: the demo recorder `$00:EC80` (Debug) and the COM routine `$81:DB87` / strategy
+`$81:D9AA` (Unset flags).
+
+Open:
+- The hex printers were not forced on screen; they need a call patched into a frame loop.
+
+## ★ Unset flags
+
+| Flag | Tested at | Written | What it does |
+|---|---|---|---|
+| `$00AB` | `$81:FDB2` | only 0 (`$80:87B4`) | ★ the demo recorder (Debug) |
+| `$349E` | `$81:D978`, `$81:DA0C`, `$81:DA43`, `$81:DAE2`, `$81:DB1A` | only 0 (`$80:8772`) | ★ in the COM's placement search: 0 tries the next rule when a search fails; set, the COM would give up and keep its target |
+
+Not flags: `$0051-$0057` (pads 1-4 in a match), `$020D` (a sound-driver value), `$2300`/`$2301` (SA-1 status),
+`$3000`, `$3002`, `$3203` (written by the SA-1). `$37C0`, `$37C6` and `$37E8` are set at boot and never read by
+address, but the boot block at `$37A0-` is also read as a block.
+
+Open:
+- `$349E` and the COM strategy `$81:D9AA` were not forced.
+
+## Input codes
+
+Nothing new: the only held-button test is L+R on the password (`$80:CA69`), besides the L/R menu scroll and Start ending
+the demo. The demo recorder reads pad 1 but needs `$00AB` set.
+
+## Text
+
+The only text table is the strings drawn by `$80:D827` (8×16 font through the map `$80:D9D9`). All are used:
+
+| Address | Text | Shown |
+|---|---|---|
+| `$80:CA17` | OK! | after a right password |
+| `$80:CA22` | ERROR!! (blinks with the blanks at `$80:CA2D`) | after a wrong one |
+| `$80:C77E` | three header glyphs | the VS WIN MATCH screen |
+| `$80:CEE6`-`$80:D16B` | EASIEST ... HARDEST, STEREO / MONO, NORMAL / DOKURO, TYPE A / TYPE B, COM / OFF | Options and VS |
+
+Everything else (menus, the opponents' intro lines, the demo text) is tile graphics. Other ASCII: the header title and
+the multitap BIOS banner only.
+
+Open:
+- `$80:C77E` was not isolated on screen.
+
+## RAM that matters
+
+I-RAM (`$00:3000-$37FF`, shared by both CPUs):
+
+| Address | Meaning |
+|---|---|
+| `$37EA`, `$37EC`, `$37EE`, `$37F0` | the four password digits (compared at `$80:CA3E`) |
+| `$3484` | Story stage `0-$10` (round r starts at 3·(r−1)); `$3490` holds a bonus stage (`$11`/`$12`) to play next |
+| `$37CE` | difficulty 0-4 (Easiest-Hardest) |
+| `$37CC` | falling pieces: 0 Bombermen, 1 Funya, 2 balloons, 3 Takahashi Meijin, 4 baby Bombermen |
+| `$37C4` | bombs in a row to clear (3; `4404` sets 4) |
+| `$37F6`, `$37F8` | fuse and chain thresholds (5/6; `2200` sets 1/2); `$37F8` also offsets the chain effects |
+| `$37D0` | CONTROLLER TYPE A/B |
+| `$37D4`, `$37F4` | BOSS BATTLE NORMAL/DOKURO, SOUND STEREO/MONO |
+| `$37CA` | VS match wins needed |
+| `$3130` | player 1's work block (`+$64` chain value, `+$81` attack trigger, `+$BB` attack type) |
+| `$349E` | the COM "give up" flag, never set |
+
+Work RAM:
+
+| Address | Meaning |
+|---|---|
+| `$0041`, `$0043` | pad 1 held, new presses |
+| `$009B` | match result: 0 running, 1 or 2 the winning side |
+| `$00AB`, `$00AD` | the demo record flag and pad-data pointer |
+| `$70E7`, `$70EB` | menu backdrop scroll |

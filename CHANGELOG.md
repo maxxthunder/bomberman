@@ -2,6 +2,15 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.15.0 (2026-11-28)
+- Super Bomberman: the palette tables mapped, with the unused palettes shown on the objects they fit, and the
+  regions compared on the draw screen, the Mecha Bombers and the map.
+- Super Bomberman 2: eight unused item slots, and a Battle soft reset code.
+- Super Bomberman 4: how riders are caught and what each one does; three riders and the costume item unused in play.
+- Panic Bomber W: a debug demo recorder, seven Game Genie codes, and the dead code, flags, text and RAM.
+- Mega Bomberman: the code and data it shares with Bomberman '94, the unpacked graphics with unused letters and
+  palettes, and an invincibility code.
+
 ## 2.14.2 (2026-11-25)
 - The browser tab names the game or view that is open.
 - A wrong address leads back to the main page; a sitemap lists every game's page.

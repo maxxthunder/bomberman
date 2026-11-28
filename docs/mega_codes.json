@@ -1455,6 +1455,19 @@
   "img": "cheat_hc0a_ayzt.png"
  },
  {
+  "code": "FF9548:02",
+  "effect": "Invincible to fire (RAM code)",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "One byte of RAM, $FF9548, held at $02. $02 is Bomberman '94's INV_MODE bit ($3709 bit 1 there): this game never sets it, but its hit check $3032 treats any bit of $9548 as 'not hit'. BizHawk (US), the byte written every frame: own bombs in area 1 stage 1, 1,200 frames: 2 lives lost without, none with; standing in its own flame the player keeps all 3 lives. Fire tested; enemy contact not tested (the contact check $3506 reads the same byte).",
+  "section": "cheat",
+  "img": "cheat_ff9548_02.png"
+ },
+ {
   "code": "Sound effects 2E, 43, 55, 63",
   "effect": "Four sound effects the game never plays",
   "versions": [
@@ -1497,6 +1510,45 @@
   "note": "No load list names maps 2:$05/$06 (or 2:$03, the starfield with 23 stars moved). They are Bomberman '94's title screen, converted cell for cell: in '94, once the logo has flown in as sprites, $9C02 copies its left part into the background and these maps draw it beside the planets. Mega Bomberman has its own title and neither the logo set nor the copy routine, so its tiles $600-$6F3 are never loaded. Drawn with '94's tiles, the shape is the start of the '94 logo (\"BO\" on a cloud). The colours of the logo are a guess.",
   "section": "unused",
   "img": "unused_planet_logo.png"
+ },
+ {
+  "code": "Boot screen font 2:$2D, tiles $103 $109 $10C $110 $119",
+  "effect": "The letters C I L P Y on the power-on screen, never shown: the ones a LICENSED BY SEGA ENTERPRISES LTD. line would need",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "List $9300 ($928E) loads font 2:$2D (= 1:$4D, 50 tiles at VRAM $100) and map 2:$2C, MEGA BOMBERMAN(TM) / (c)1994 HUDSON SOFT. The map names every letter of the font but these five, and no other list loads the font. They are exactly the letters LICENSED BY SEGA ENTERPRISES LTD. adds to the two lines shown. In BizHawk, all of VRAM read every frame from power-on to the title, no plane named any of them. Drawn from the ROM.",
+  "section": "unused",
+  "img": "unused_boot_license_letters.png"
+ },
+ {
+  "code": "Planet screen tiles $403, $3A0-$3DD",
+  "effect": "An H from PUSH START BUTTON!, a second C, S, R and DU, a (c) sign and part of a digit on the planet screen, never shown",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The planet screen loads 1:$05 (VRAM $300) and 1:$06 ($400) only through list $18800. Its maps (1:$08-1:$0F) and frame table $DC3D8 never name 14 of their tiles: $403, an H in the letter row P U S H R A B T O N ! (exactly the letters of PUSH START BUTTON!; the screen says PRESS START BUTTON!, so the line was likely first PUSH, a guess); a second C ($3A9/$3B9), S ($3AB/$3BB), R ($3C9/$3D9) and D U ($3C2/$3C3/$3D2/$3D3) no area name needs; a (c) ($3DD); and the left edge of a digit before 534 ($3A0/$3B0). In BizHawk, all of VRAM read every 5 frames for 900 frames in areas 1-5, none of them appeared. Drawn from the ROM; the never-shown tiles are bright, the others dimmed.",
+  "section": "unused",
+  "img": "unused_planet_letters.png"
+ },
+ {
+  "code": "Palettes 0:$72-0:$76",
+  "effect": "Five palettes no list loads, one per area tint; in the hub they recolour only the AREA sign cleanly",
+  "versions": [
+   "US",
+   "EU"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "Directory entries 0:$72-0:$76 ($5BEA0-$5C331) are one 13-line palette in five colourings (green, red-brown, blue, dark, grey-lavender: the order of the five areas), stored just before the hub tiles, which take their colours from 1:$10-1:$18 per area ($18CB0). None of the 63 calls to the list reader $94D8 names them. Forced in BizHawk into the area 1 hub (64 colours of each written to CRAM and its buffer $FF5800): the floor and walls come out wrong, but the AREA sign is a clean recolouring in each of the five tints. What they were for is not known. Shown: 0:$74.",
+  "section": "unused",
+  "img": "unused_hub_palette_0-74.png"
  },
  {
   "code": "Graphics 1:$1D, tiles $5F8, $5FC",

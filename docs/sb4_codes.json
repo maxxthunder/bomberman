@@ -530,14 +530,14 @@
  },
  {
   "code": "5656",
-  "effect": "Riders never get tired after a super attack",
+  "effect": "Battle characters never get tired after a super attack",
   "versions": [
    "JP",
    "en"
   ],
   "status": "known",
   "verified": "mesen",
-  "note": "GameFAQs (as \"super attacks without getting tired\"); $7F70B7 = 1 skips STA $E2,X = $A0 at $C2:4479/$C2:455D/$C2:45F8. Played in 1-1 with the rider type set in $0322: without the code one super attack per ~640 frames, with it one every 120 frames (tools/sb4/super5656.lua)"
+  "note": "GameFAQs (as \"super attacks without getting tired\"); $7F70B7 = 1 skips STA $E2,X = $A0 at $C2:4479/$C2:455D/$C2:45F8. The super attacks belong to battle characters 1-5 ($22,X, dispatched at $C2:43D3); the normal game plays as character 0, which has none. Played in 1-1 with $0322 set to 1 (character 1): without the code one super attack per ~640 frames, with it one every 120 frames (tools/sb4/super5656.lua)"
  },
  {
   "code": "0164",
@@ -696,6 +696,54 @@
   "note": "Battle stage records (34 bytes, $C3:62DB-$C3:686E) are picked from four sets at $C4:0074. One more record follows them at $C3:686F, and nothing points to it: stage 6's start positions and background with its own layout stream ($D7:5576, between stage 6's two) and no gimmick objects. Pointing set 0, entry 0 at it ($024A = 0) loads it in Mesen. Image: retail stage 6 (left), the unreferenced record (right). Static: the English ROM has the battle records $C3:62DB-$C3:68A0, the set table $C4:0074 and the layout stream $D7:5576 byte-identical; not run in Mesen. As Game Genie codes: 1E17-8DAA + 1617-8FDA, run in Mesen on the Japanese ROM.",
   "section": "unused",
   "img": "unref_battle_C3686F.png"
+ },
+ {
+  "code": "Rider 7 (item $37)",
+  "effect": "An unused rider, a pink creature that no enemy, pool or stage gives",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "A rider is item $30-$3F; picking it up sets $5C = id & $0F and $32 = 1 ($C1:6417 for $30-$37). No enemy record ($C4:6FAA) gives $37, neither battle pool ($C1:5DA4, $C1:5D87) holds it, and no stage list places it. Its Y-button entry ($C2:4674) is null and no code compares $5C with 7, so it has no ability. Forced in Mesen: tile $0977 written next to player 1 in 1-1 ($7E:2800+$0046) and walked onto; $035C = 7, $035D = 1, $0332 = 1, and Bomberman rides it. The English ROM was not checked.",
+  "section": "unused",
+  "img": "rider_37_unused.png"
+ },
+ {
+  "code": "Rider 8 (item $38)",
+  "effect": "An unused rider that looks like rider 9's striped mount",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "Items $38-$3F go to $C1:63F9, which sets $5C = id & $0F and $32 = 2. Like rider 7, no enemy record, battle pool or stage list gives $38, its Y-button entry ($C2:4677) is null and no code compares $5C with 8. Forced in Mesen: tile $0978 written next to player 1 in 1-1 and walked onto; $035C = 8, $035D = 1, $0332 = 2, and Bomberman rides it. The English ROM was not checked.",
+  "section": "unused",
+  "img": "rider_38_unused.png"
+ },
+ {
+  "code": "Rider 0 (item $30)",
+  "effect": "Rider 0's own mount, a pink round one, which play never shows",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "In battle item lists $30 is a random-rider egg: $C1:5CB9 sends it to $C1:5DB2, which swaps it for a draw from $C1:5DA4 (or $C1:5D87 after 0164) before it is shown. An enemy can't give rider 0 either, since $C0:73BE skips a rider type of 0. So its mount and its null Y-button entry ($C2:465F) are never reached. Forced in Mesen: tile $0940 written next to player 1 in 1-1 and walked onto; $035C = 0, $035D = 1, $0332 = 1, and Bomberman rides it. The English ROM was not checked.",
+  "section": "unused",
+  "img": "rider_30_unused.png"
+ },
+ {
+  "code": "Item $0F in the normal game",
+  "effect": "The battle costume item: Bomberman turns into a girl in a hat or an old man and can take one hit",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "$C1:624F sets $45 = $E8 | (random & 7); even values play sound $13 and show the girl, odd values play sound $11 and show the old man (the palette table $C2:0718 alternates $CA:2852 / $CA:4852). Bit $80 absorbs one hit ($C2:112B), and the costume flies off as item $0F ($C2:5594). Super attacks are off while $45 is set. Only battle item lists place $0F (stage 10 in every set); no normal stage does, and 8 values give only two looks. Forced in Mesen in 1-1: $0345 = $E8-$EF (picture: an even value, then an odd one). The English ROM was not checked.",
+  "section": "unused",
+  "img": "costume_item0F.png"
  },
  {
   "code": "BGM 0E; sound effects 06, 1F, 23, 29",

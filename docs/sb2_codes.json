@@ -208,7 +208,7 @@
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "Flips the disabled switch at $C1:5B40. Same byte as patches/sb2_debug_menu_<ver>.ips (ROM offset $15B40 = 01). Up/Down picks a line (wraps over 9 lines), Right/Left steps the value, START closes it (and pauses; START again to play). NO DEATH sets 144 hearts, which never decrease ($C0:A644 only takes hearts below $80). BOMB TYPE 4 = spike bomb (burns through soft blocks), 8 = an unnamed fifth type. The last three lines (-) do nothing. Every line checked on the patched ROMs in Mesen. The Game Genie code patches the same ROM byte.",
+  "note": "Flips the disabled switch at $C1:5B40. Same byte as patches/sb2_debug_menu_<ver>.ips (ROM offset $15B40 = 01). Up/Down picks a line (wraps over 9 lines), Right/Left steps the value, START closes it (and pauses; START again to play). NO DEATH sets 144 hearts, which never decrease ($C0:A644 only takes hearts below $80). BOMB TYPE 4 = spike bomb (burns through soft blocks), 8 = the type-8 bomb, also an ordinary Battle item. The last three lines (-) do nothing. Every line checked on the patched ROMs in Mesen. The Game Genie code patches the same ROM byte.",
   "section": "debug",
   "devices": {
    "Pro Action Replay": "C15B4001",
@@ -317,7 +317,7 @@
  },
  {
   "code": "BOMB TYPE 4 / 8 in the debug menu",
-  "effect": "Spike bomb (4): the blast burns through every soft block in range. Type 8: a fifth bomb type that bounces off in random directions when thrown",
+  "effect": "Spike bomb (4): the blast burns through every soft block in range. Type 8: the bomb from a Battle item; thrown, it bounces off in random directions",
   "versions": [
    "us",
    "eu",
@@ -328,7 +328,7 @@
   "status": "new",
   "verified": "mesen",
   "section": "debug",
-  "note": "$80F3 values; each has its own item counter ($80E5 type 4, $80E8 type 8) and pickup handler ($C0:9965, $C0:9C19). Type 4 checked in Mesen next to soft blocks; type 8 checked in Mesen (7E80F308 + glove): a thrown type-8 bomb takes a new random direction on its bounces, a type-0 bomb keeps the throw direction; kicking not exercised.",
+  "note": "$80F3 values; each has its own item counter ($80E5 type 4, $80E8 type 8) and pickup handler ($C0:9965, $C0:9C19). Type 4 checked in Mesen next to soft blocks; type 8 checked in Mesen (7E80F308 + glove): a thrown type-8 bomb takes a new random direction on its bounces, a type-0 bomb keeps the throw direction; kicking not exercised. Both are items in the game too: type 8 is item type 10 (tile $28, handler $C0:9C19), in the Battle item lists of stages 5, 6, 8, 9 and 10 (and 11); the spike bomb (item type 1) and the remote (type 5) are in the Normal Game lists, and in Battle only in stage 11's list, which has no soft blocks, so they never appear there.",
   "img": "debug_bomb_types.png"
  },
  {
@@ -482,6 +482,25 @@
   "img": "cheat_7e1c68ff_7e1c69ff.png"
  },
  {
+  "code": "C0FB2B01",
+  "devices": {
+   "Pro Action Replay": "C0FB2B01"
+  },
+  "effect": "Soft reset in Battle Mode: pause with START, hold SELECT and press START",
+  "versions": [
+   "us",
+   "eu",
+   "jp",
+   "beta",
+   "caravan"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "section": "cheat",
+  "note": "Disabled switch at $C0:FB29 (LDA #$0000 / BEQ) in the Battle main loop; with it on, pad 1 held = SELECT+START ($C0:FB30) runs JML $C0:FA48 ($C0:FB35) and the game restarts at the intro. Pressing SELECT and START together does nothing, because START pauses first. The Normal Game twin is C0FCAF01 ($C0:FCAD). Mesen, USA, battle stage 1: the restart ran and the intro's space scene came up; without the code nothing happened. The same 4 bytes are at $C0:FB29 in all five ROMs; only USA was run.",
+  "img": "cheat_c0fb2b01.png"
+ },
+ {
   "code": "Unused scroll test",
   "effect": "Unreferenced test code: pad 1 R adds $0400, L subtracts $0200 from each entry of the HDMA scroll tables $7E:393C / $7E:3730 (set up for BG1 by $C0:0EDB from $C5:FD57)",
   "versions": [
@@ -590,5 +609,37 @@
   "section": "unused",
   "note": "$C0:3FAD (unreferenced). $C0:3FAD has no reference of any kind. On a timer ($7E:5CCC, flag $7E:5CCE) it picks one of 8 position sets from $C5:E714 at random and starts tile animations from script $C5:E7D3 (tiles $18C0-$18C6, ending as cell type $D6, a hole) or $C5:E7F5 (the reverse, closing it). The per-frame animator $C0:DA53 (717 bytes, list $7E:2860 over the pool $7E:3D88) writes each frame's tile to $7F:A000/$B000 and the cell type to $7F:C000/$D000; nothing else ever adds to that list. Forced in Mesen by pointing the battle stage's handler entry ($C0:3707 + 4 x $1A) at $C0:3FAD for one session: black pits open in a T shape and in pairs. Image: normal (left), then 60 and 900 frames in. Static: Europe, Japan and beta have the routine, the pattern data ($C5:E714, $C5:E7D3), the handler table ($C0:3707) and the animator ($C0:DA53) byte-identical at the same addresses, still unreferenced; Caravan has the same routine and data with the animator moved to $C0:DAB0, but forcing it there showed no pits in 1500 frames, so it is left out.",
   "img": "unused_floor_pits.png"
+ },
+ {
+  "code": "Unused item slots: vest, question mark, clock, tile $42",
+  "effect": "Four items with a pickup slot but an empty handler; no stage ever places them",
+  "versions": [
+   "us",
+   "eu",
+   "jp",
+   "beta",
+   "caravan"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "section": "unused",
+  "note": "Item types 0-15 map to icon tiles through $C5:F205, and picking an item up ($C0:9872) takes a handler for its tile from $C5:F145. The Normal Game lists ($C5:D5DA) and Battle lists ($C5:F225) between them use all 16 types. Tiles $0C (vest), $2C (question mark), $2E (clock) and $42 have a handler but no type: $C0:9B1A, $C0:9C75, $C0:9C16 and $C0:9C78, each a bare JMP $C0:98B0 that does nothing. Mesen, USA: in 1-1 a question-mark cell next to player 1 was walked over four times and nothing changed (score, hearts, kit); in Battle stage 1, with $C5:F205 pointed at the unused tiles, the game placed and drew them like any item. The vest, clock and $42 handlers were read from the code, not run. Not placed by either item table or any code immediate; the other writes to $7F:A000 were not each traced. Tables and code are the same in all five ROMs. Image: 4x crops from those Battle stage 1 screenshots.",
+  "img": "unused_items_vest_question_clock_42.png"
+ },
+ {
+  "code": "Unused score items: tiles $44 $46 $48 $4E",
+  "effect": "Four bonus-score items with a working pickup (+$10 score) that no stage ever places",
+  "versions": [
+   "us",
+   "eu",
+   "jp",
+   "beta",
+   "caravan"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "section": "unused",
+  "note": "Tiles $44, $46, $48 and $4E have no item type in $C5:F205, but their slots in the pickup table $C5:F145 point at $C0:9BC2, the live handler of item type 14: sound $61 and score $7E:5DEE + $10. Mesen, USA: in 1-1 a $44 cell next to player 1 was picked up four times and the score went from 0 to $40 (seen in RAM, not on the HUD); a heart (type 11) control gave 4 hearts. In Battle stage 1, with $C5:F205 pointed at the four tiles, the game placed and drew them like any item. $46, $48 and $4E were not picked up. Not placed by either item table or any code immediate; the other writes to $7F:A000 were not each traced. Tables and code are the same in all five ROMs. Image: 4x crop from that Battle stage 1 screenshot.",
+  "img": "unused_items_score_44_46_48_4E.png"
  }
 ]

@@ -577,5 +577,122 @@
   "section": "hidden",
   "note": "The chain check ($81:C612 -> $81:C65D -> $81:EA48) picks an entry of table $81:EAA9 from the player's chain value $64,X minus $37F8 (normally 6). Only entry 0 ($81:EECE) ran in the coverage play; entries 1-4 ($81:ECFC, $81:EF21, $81:EBB3, $81:EC49) take a much longer chain. Mesen, Story match, the chain value raised by k at $81:C612: each handler ran and drew its effect. Image: effects 1-4.",
   "img": "chain_effects.png"
+ },
+ {
+  "code": "DDA5-6DA4",
+  "devices": {
+   "Game Genie": "DDA5-6DA4"
+  },
+  "effect": "The L+R passwords work without holding L and R.",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "File $4A73 ($00:CA73): 06 -> 00. The branch offset of the L+R test ($0041 & $0030 at $80:CA69) becomes 0, so the test goes on to the cheat code either way. Mesen's cheat engine on the unpatched ROM, from a reset: 3445 typed with no button held opens the sound test; without the code the same entry is refused.",
+  "section": "cheat",
+  "img": "cheat_dda5_6da4_sound_test_no_lr.png"
+ },
+ {
+  "code": "DEA3-A764",
+  "devices": {
+   "Game Genie": "DEA3-A764"
+  },
+  "effect": "The round-1 passwords 0001-0005 start the Story at stage $0F, the match against Bagular in SPACE.",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "File $4BEE ($00:CBEE): 00 -> 0F. The round-1 password handler ($00:CBD5) stores this byte as the Story stage $3484. Mesen's cheat engine on the unpatched ROM, from a reset, password 0003: the intro shows SPACE and なまえ バグラー. Other stages would take other values in this byte (not tried).",
+  "section": "cheat",
+  "img": "cheat_dea3_a764_stage_0f_bagular.png"
+ },
+ {
+  "code": "FDA3-A764",
+  "devices": {
+   "Game Genie": "FDA3-A764"
+  },
+  "effect": "The round-1 passwords 0001-0005 start the Story at stage $10, the last opponent, Space Bomber.",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "File $4BEE ($00:CBEE): 00 -> 10. The same byte as DEA3-A764: the Story stage $3484. Mesen's cheat engine on the unpatched ROM, from a reset, password 0003: the intro shows SPACE and なまえ スペースボンバー (???).",
+  "section": "cheat",
+  "img": "cheat_fda3_a764_stage_10_space_bomber.png"
+ },
+ {
+  "code": "DFA2-AF64",
+  "devices": {
+   "Game Genie": "DFA2-AF64"
+  },
+  "effect": "The falling pieces are Funya from round 1.",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "File $4BD6 ($00:CBD6): 00 -> 01. The round-1 password handler ($00:CBD5) loads 0 into $37CC, the falling-piece character, so a round code always resets the pieces to Bombermen; the code makes it load 1. Mesen's cheat engine on the unpatched ROM, from a reset, password 0003: $37CC read back as 1, and the round-1 board shows Funya in the next-piece box. No character password needed.",
+  "section": "cheat",
+  "img": "cheat_dfa2_af64_funya.png"
+ },
+ {
+  "code": "D4A2-AF64",
+  "devices": {
+   "Game Genie": "D4A2-AF64"
+  },
+  "effect": "The falling pieces are balloons from round 1.",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "File $4BD6 ($00:CBD6): 00 -> 02. The round-1 password handler ($00:CBD5) loads 0 into $37CC, the falling-piece character, so a round code always resets the pieces to Bombermen; the code makes it load 2. Mesen's cheat engine on the unpatched ROM, from a reset, password 0003: $37CC read back as 2, and the round-1 board shows balloons in the next-piece box. No character password needed.",
+  "section": "cheat",
+  "img": "cheat_d4a2_af64_balloons.png"
+ },
+ {
+  "code": "D7A2-AF64",
+  "devices": {
+   "Game Genie": "D7A2-AF64"
+  },
+  "effect": "The falling pieces are Takahashi Meijin from round 1.",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "File $4BD6 ($00:CBD6): 00 -> 03. The round-1 password handler ($00:CBD5) loads 0 into $37CC, the falling-piece character, so a round code always resets the pieces to Bombermen; the code makes it load 3. Mesen's cheat engine on the unpatched ROM, from a reset, password 0003: $37CC read back as 3, and the round-1 board shows Takahashi Meijin in the next-piece box. No character password needed.",
+  "section": "cheat",
+  "img": "cheat_d7a2_af64_takahashi_meijin.png"
+ },
+ {
+  "code": "D0A2-AF64",
+  "devices": {
+   "Game Genie": "D0A2-AF64"
+  },
+  "effect": "The falling pieces are baby Bombermen from round 1.",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "File $4BD6 ($00:CBD6): 00 -> 04. The round-1 password handler ($00:CBD5) loads 0 into $37CC, the falling-piece character, so a round code always resets the pieces to Bombermen; the code makes it load 4. Mesen's cheat engine on the unpatched ROM, from a reset, password 0003: $37CC read back as 4, and the round-1 board shows baby Bombermen in the next-piece box. No character password needed.",
+  "section": "cheat",
+  "img": "cheat_d0a2_af64_baby_bombermen.png"
+ },
+ {
+  "code": "$00AB = 1 and [$AD] = $7F:F000 at the start of the how-to-play demo",
+  "effect": "A cut demo recorder: pad 1 plays the attract demo, and its presses are written out as demo data.",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "The attract demo's player step ($81:FDAF) tests $00AB at $81:FDB2. It is only ever written 0 ($80:87B4). With 0 it plays the recorded pad data ($00:EC33). Set, it runs $00:EC80: it reads the pad word $0047, keeps the two rotate buttons as bits $10/$20 and the d-pad as the low nibble, and writes run-length bytes through the pointer [$AD]. The demo init ($00:EC20) points [$AD] at the ROM demo data ($00:ED08), so it only worked when pointed at RAM. Mesen, forced at $00:EC31 with [$AD] = $7F:F000 and pad 1 held Left: the pieces go to the left wall instead of the middle, and $7F:F000-$7F:F029 fill with run-length bytes. Start still ends the demo. Playing that buffer back has not matched the run yet.",
+  "section": "unused",
+  "img": "demo_recorder.png"
  }
 ]

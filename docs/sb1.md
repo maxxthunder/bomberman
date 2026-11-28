@@ -335,6 +335,7 @@ from almost any state (999,900 points), and the fire extinguisher sets 9 directl
 | Title logo | ™ | same as US | no ™, other colours | same as US |
 | Debug menu code (bank `$C6`) | uncalled | same | same | same |
 | Music and samples | | same | same | same |
+| Palette tables `$C2:0000-$C2:23FF` | | same | SP30-37, 3F, 43, 4D-55 differ | same |
 
 Screen by screen (`tools/sb1/region_shots.lua`: each scene reached by writing `$00A4` from a Normal Game, screenshots
 at the same frame counts; EU runs at 50 Hz, so its shots fall at other moments):
@@ -344,10 +345,12 @@ at the same frame counts; EU runs at 50 Hz, so its shots fall at other moments):
 | Title | JP: no ™ and only "©1993 HUDSON SOFT" (US/EU/beta: "TM & ©1993 HUDSON SOFT / Licensed by Nintendo"), other logo colours. Beta = US ![Region title screen beta (US) (Europe) (Japan)](img/sb1/region_title_us_eu_jp_beta.png) | Known |
 | Prologue (`$33`) | Same scene in all four when reached; only JP's attract loop plays it | Known |
 | Normal Game, world 3 | JP Moguchan brown/red with a mouth, US/EU/beta green/purple (US left, JP right) ![Normal Game, world 3](img/sb1/region_3-1_moguchan_us_jp.png) | Known |
-| Normal Game 1-1, 2-1, 6-1, 6-8, map, continue, password | no difference seen (apart from random codes and timing) | ★ New (checked) |
+| Normal Game 1-1, 2-1, 6-1, 6-8, map at a new game, continue, password | no difference seen (apart from random codes and timing) | ★ New (checked) |
 | Battle setup, battle stages 1 and 8 | no difference seen | ★ New (checked) |
 | Battle victory | JP Bomberman yellow with red hands; US/EU/beta white ![Battle victory](img/sb1/region_victory_us_eu_jp_beta.png) | Known |
-| Battle draw | not reached this way (the scene needs a finished battle) | not re-checked (Known) |
+| Battle draw | Played from the battle setup, clock set to 0:02. US, EU and beta show the letters only; JP adds the four Bombermen. The US/EU/beta draw scene (`$3A`) still loads their palettes SP49-4C (and SP7A) ![Battle draw](img/sb1/region_draw_us_eu_jp_beta.png) | Known; the palette load ★ New |
+| Normal Game 5-1 to 5-8 | The Mecha Bombers (SP30-37): JP colours differ, US/EU/beta the same. US row over JP row, 5-1 to 5-4, then 5-5 to 5-8 (gold) ![Mecha Bombers 5-1 to 5-8, US over JP](img/sb1/region_mecha_bombers_us_jp.png) | Known |
+| Map with the NPC Bombermen | After 3-8 (top) and before 6-8 (bottom): JP highlights differ, US/EU/beta the same; US left, JP right ![Map after 3-8 and before 6-8, US and JP](img/sb1/region_map_npc_bombermen_us_jp.png) | Known |
 | Ending credits | JP's heading reads **"game planner"**; US, EU and beta read "game planners" ![Ending credits](img/sb1/region_credits_us_eu_jp_beta.png) | ★ New |
 | Sound test | same | ★ New (checked) |
 | Text | Apart from the credits heading, no other text difference found: the only ASCII differences are the multitap library strings, and the debug text is identical | ★ New |
@@ -399,10 +402,60 @@ then the non-empty runs of the graphics banks `$C0-$C2` that were never read.
 | `$C1:0E40-$C1:17BF` (74 tiles, 4bpp) | Right after the world-4 enemy sheet `$C1:0800-$C1:0E3F` (read by DMA in 4-1, 4-3, 4-6 and a demo); the DMA stops at `$C1:0E3F`. Small round faces with eyes and teeth (4 + 6 frames), a ring that shrinks to a dot over 7 frames and a larger ring. Never read in the sweep; identical in US, EU, JP and beta. Red boxes = never read; the right half uses 4-1's sprite palette 0, which may not be the intended one ![C10E40 unread sprite tiles new](img/sb1/unused/C10E40_unread_sprite_tiles_new.png) | ★ New (could be the known unnamed "strange graphic") |
 | `$C1:A1DA`, `$C1:AEA1`, `$C1:C193`, 32-192-byte pieces in `$C2:0100-$C2:2400`, `$C2:8E57` | never read, but they don't decode as 4bpp tiles (compressed or other data) | not graphics as far as checked |
 
-Not covered: palettes. The CPU copies palettes in blocks, so an unused colour set inside a used block counts as read,
-and no never-read region of banks `$C3-$C7` looks like BGR555 colours. So the known green bomb, Starnuts and gold Mecha
-Bomberman palettes (Known) were not re-found, and no new palette is claimed. The debug font (Known) is loaded at boot
-and used by the restored menu.
+Palettes are not in this sweep: the CPU copies them in blocks, so an unused colour set inside a used block counts as
+read. They are checked request by request under [Palettes](#palettes). The debug font (Known) is loaded at boot and used
+by the restored menu.
+
+## Palettes
+
+How colours reach the screen (US; the same code in all four):
+
+- CGRAM is a DMA copy (`$C6:24AF` / `$C6:24DF`) of a 512-byte buffer at `$7F:0400`.
+- The buffer has 16 slots of 16 colours: slots 0-7 are the BG palettes, 8-15 the sprite palettes. Each slot's state is
+  at `$1F80` + slot × 8.
+- A request is `JSL $C6:2436` with A = slot, `$40` = palette index and Y = fade class (0 = at once).
+- The fader `$C6:2137` runs every frame and copies or fades the slot's 16 colours from one of two tables: slots 0-7 from
+  `$C2:0000` + index × 32 (BG00-8F), slots 8-15 from `$C2:1200` + index × 32 (SP00-8F). From `$C2:2400` on it is other data.
+
+Where the requests come from (225 call sites):
+
+- **Scene lists:** 16 bytes, one index per slot (`$FF` = keep), copied to `$7F:0660` and loaded by `$C4:75C8`. They are
+  scene data in bank `$C3`: battle stages at `$C3:277F` + n × 16, other scenes at `$C3:2E6F-$C3:2EEF`, and the stage
+  headers (`$C3:102C`, `$C3:135F`, `$C3:1D5E` ...).
+- **Constant loads** (`LDA #index`, `STA $40`): the title (`$C5:42BB-$C5:4363`), the bosses (`$C7:1147`, `$C7:2515`,
+  `$C7:47B6`, `$C7:5FEB` ...), the ending (`$C7:7497-$C7:7555`) and the fades to BG0F (`$C4:6439`, `$C4:68D4` ...).
+- **Small index tables:** `$C4:3985`, `$C4:3D3C`, `$C5:5E4E`, `$C5:614E` (battle victory, one row per winner `$0D13`),
+  `$C5:6696`, `$C7:155A`, `$C7:26B5`, `$C7:3FF0`, `$C7:4A14`, `$C7:604A`. `$C4:3985` has 4 rows, but the code ANDs the
+  row with 1, so rows 2-3 (row 2 names BG80) are never used.
+- SP52 and SP53 are the player-4 row of `$C5:614E`: red Bomberman when player 4 or COM 4 wins. ![Victory screen with the winner forced to player 4: red Bomberman](img/sb1/palette_SP52-53_victory_player4.png)
+
+Regions: both tables (`$C2:0000-$C2:23FF`) are the same byte for byte in US, EU and the beta. JP changes only SP30-37
+(the eight Mecha Bombers; the map's NPC Bombermen use 32, 33 and 36), SP3F (title cursor), SP43 (Moguchan) and
+SP4D-55 (battle victory). See [Regions](#regions).
+
+### Unused palettes
+
+Method: Mesen logged every `$C6:2436` request and the first read of each palette, scene by scene (`$00-$33`,
+`$37-$48`, the demos `$35`/`$36`), ORed with every earlier US code/data log. A palette counts as unused when nothing
+requests it and no log reads more than 1 of its 32 bytes (BG08/BG09 below are requested, but never shown). Forced pictures (US): the stage's own request at `$C6:2436` changed to the unused
+index, normal on the left where there are two.
+
+- Placeholders, all 16 colours magenta (`$7C1F`): BG56-5A, 7B, 7C, 83-8F and SP69, 7B-8F. Known (deleted palettes).
+
+| Palette | What it fits | Status |
+|---|---|---|
+| SP46 (`$C2:1AC0`) | The green bomb: the layout of the sprite bomb palette SP29, greens for blues. Only the battle-stage list row `$C3:27EF` names it, in the bomb slot; no battle stage uses that row, which also names the placeholders BG56-5A. Its bytes over the battle bomb palette BG4A (the corners are magenta: its upper colours are sprite-only) ![Battle 1 bombs: normal BG4A, then SP46's bytes in BG4A](img/sb1/palette_SP46_green_bomb_battle1.png) | Known; the row `$C3:27EF` ★ New |
+| SP6D (`$C2:1FA0`) | Old Starnuts: 9 of 15 colours equal SP6F, the 1-3 Starnuts palette ![1-3 Starnuts: normal SP6F, then SP6D](img/sb1/palette_SP6D_starnuts_1-3.png) | Known |
+| SP16, SP2B, SP2C, SP59 | Also fit the Starnuts: black and yellow (16), bright yellow-orange (2B), the same darker (2C; SP2D is a third, darker step), all yellow (59) ![1-3 Starnuts with SP16, SP2B, SP2C and SP59](img/sb1/palette_SP16_2B_2C_59_starnuts_1-3.png) | ★ New |
+| SP3D (`$C2:19A0`) | Old gold Mecha Bomberman; the nearest palette is JP's gold SP34 ![5-8: normal SP34, then SP3D](img/sb1/palette_SP3D_gold_mecha_5-8.png) | Known |
+| SP17 (`$C2:14E0`) | The Japanese Moguchan: the same bytes as JP's SP43, left unused at SP17 in all four ROMs, JP too ![3-1 Moguchan: US SP43, then SP17](img/sb1/palette_SP17_moguchan_3-1_compare.png) | ★ New (JP colours Known) |
+| SP1D, SP1E, SP0B | Fit the Mecha Bomberman: grey and brown (1D), red, orange and yellow (1E; 6 colours equal 1D), purple and blue (0B) ![5-6 Mecha Bomberman: normal SP36, then SP1D, SP1E and SP0B](img/sb1/palette_SP1D_1E_0B_mecha_bomber_5-6.png) | ★ New (SP0B may be the known unnamed purple palette) |
+| SP22 (`$C2:1640`) | The bald villain in 3-8 (SP13's layout, 7 colours equal): a purple face ![3-8 bald villain: normal SP13, then SP22](img/sb1/palette_SP22_bald_villain_3-8_compare.png) | ★ New |
+| BG1F-23 (`$C2:03E0-$C2:047F`) | A 5-palette stage set right after BG1A-1E, the set of 2-1 to 2-5; BG22/23 are near copies (13/16) of the shared BG4F/50. No list or code names them. On 2-1 in place of BG1A-1E they don't fit ![2-1: normal BG1A-1E, then BG1F-23](img/sb1/palette_BG1F-23_2-1.png) | Known |
+| BG08, BG09 | In the battle-setup list (`$C3:2EA0`, fade class 6), but the next list replaces slots 1-3 80 frames later, before the fade has run: never shown | ★ New |
+| BG5F | 12 of 16 colours equal BG3F (2-8 boss); swapped into 2-8, nothing visible changes | ★ New (minor) |
+| SP38, SP3E, SP18 | Copies: SP38 = BG3E, SP3E = SP45, SP18 = BG34 in 13 of 16 | ★ New (minor) |
+| SP1C, SP48, SP58 | No object found. Strips top to bottom: SP1C, SP48, SP58, colour 0 on the left ![SP1C, SP48 and SP58 as colour strips](img/sb1/palette_SP1C_SP48_SP58_swatches.png) | ★ New |
 
 ## Dead code
 
@@ -452,7 +505,7 @@ Never-run code falls in two groups:
 | `$C5:3B7C`, `$C5:3C16` | 123, 618 | the battle HURRY UP! banner at 1:00 (`$C4:0883`) and the TIME UP! banner at 0:00 (`$C4:087A` → `$C4:0769`, every live player dies, a DRAW); reached through `$C4:08xx`, not unreferenced. TIME UP! is almost never seen because the blocks end the round first ([img](img/sb1/battle_time_up.png)) | used | ★ identified (coverage round) |
 | `$C4:4FCB` | 325 | walks the four blast arms from a cell and clears bit `$0800` (fire) in each map cell until a wall: the old end-of-explosion routine. The same code runs in the Japanese version (`$C4:48A3`); US/EU/beta use a replacement | superseded | ★ New |
 | `$C4:5F89`, `$C5:59A7` | 257, 279 | two byte-identical copies of a "pick a random cell in the 13 × 11 field" routine (RNG `$C6:1F13`) | unreferenced | ★ New (minor) |
-| `$C6:11BA`, `$C7:786A`, `$C7:7897` | 370 ... 136 | palette loaders (colours 1-13 through `$C6:2436`) | unreferenced | not identified |
+| `$C6:11BA`, `$C7:786A`, `$C7:7897` | 370 ... 136 | palette loaders (colours 1-13 through `$C6:2436`): `$C6:11BA` sets every slot to BG2E / SP0E, `$C7:7897` puts BG7D-83 in slots 1-7 | unreferenced | not identified |
 | `$C4:8085`-`$C4:8150` | 89, 45 | entry stubs of the "BOOT VER1.03" sound-driver library (`$C4:8002`) that the game never calls | library | ★ New (minor) |
 | `$C6:1F68`, `$C6:207D` | 40, 185 | distance-to-player-1 check (`$40` pixels), a loop over 4 players | unreferenced helpers | not identified |
 | `$C7:1396`, `$C7:184C`, `$C7:1B2C`, `$C7:12EE`, `$C6:3BF9`, `$C6:326B`, `$C7:73D7` | 456 ... 397 | boss code reached through state pointers: the 3-8 boss's hit and defeat sequence (above), the 6-8 second form's hit test, the boss explosion | used | ran in Mesen with forced hits |
@@ -621,5 +674,7 @@ In this game:
 
 ## Open
 
-- Unused palettes: needs the palette tables mapped (see Unused graphics).
-- Regions: the battle DRAW screen and the NPC / Mecha Bomberman palettes (Known) not re-shot.
+- Palettes SP1C, SP48 and SP58, BG1F-23 and BG5F: no object found that they fit.
+- SP46 shown only through the BG bomb palette, not on a moving (sprite) bomb.
+- The ending's own world map not reached (`$30` goes straight to the credits); the map before 6-8 stands in.
+- A single stray byte read of some unused palettes (BG09, BG23, SP0B, SP46 ...) in old logs: cause not traced.

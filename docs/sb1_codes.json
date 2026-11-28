@@ -3487,5 +3487,65 @@
   "section": "cheat",
   "note": "$0304 is a frame-skip mask the palette fader reads ($C6:22E7) but nothing ever counts up, so it stays 0. With bit 0 set, fade speed classes 6 and up never take a step; every stage fade-in is class 6. Writing 0 lets the stalled fade finish within 120 frames. Image: 1-2 played on the black field. Game Genie: points the fade's mask read at a ROM byte that is FF; the same black field in Mesen.",
   "img": "fade_mask_black.png"
+ },
+ {
+  "code": "Sprite palette SP17",
+  "effect": "The Japanese Moguchan colours (brown and red) left unused in every version",
+  "versions": [
+   "US",
+   "EU",
+   "JP",
+   "beta"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "section": "unused",
+  "note": "$C2:14E0, the same bytes as JP's live SP43 (the Moguchan palette there); present at SP17 in US, EU, JP and the beta. No request at $C6:2436 asks for it in the US logs of every scene. Mesen, US 3-1: the Moguchan request (slot 13, $43) changed to $17 shows the Moguchan in the Japanese colours.",
+  "img": "palette_SP17_moguchan_3-1.png"
+ },
+ {
+  "code": "Sprite palettes SP16, SP2B, SP2C, SP59",
+  "effect": "Four unused colour sets that fit the Starnuts: black and yellow, bright yellow-orange, the same darker, all yellow",
+  "versions": [
+   "US",
+   "EU",
+   "JP",
+   "beta"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "section": "unused",
+  "note": "$C2:14C0, $C2:1760, $C2:1780, $C2:1D20 (SP2D at $C2:17A0 is a third, darker step of SP2B). Same table bytes in all four. No request at $C6:2436 asks for them in the US logs of every scene. Mesen, US 1-3: the Starnuts request (slot 12, $6F) changed to each one; all four fit the sprite. Image: SP2B.",
+  "img": "palette_SP2B_starnuts_1-3.png"
+ },
+ {
+  "code": "Sprite palettes SP1D, SP1E, SP0B",
+  "effect": "Three unused colour sets that fit the Mecha Bomberman: grey and brown, red-orange-yellow, purple and blue",
+  "versions": [
+   "US",
+   "EU",
+   "JP",
+   "beta"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "section": "unused",
+  "note": "$C2:15A0, $C2:15C0, $C2:1360 (SP1E shares 6 colours with SP1D). Same table bytes in all four. No request at $C6:2436 asks for them in the US logs of every scene. Mesen, US 5-6: the Mecha Bomberman request (slot 12, $36) changed to each one; all three fit the sprite. SP0B may be the known unnamed purple palette. Image: SP1E.",
+  "img": "palette_SP1E_mecha_bomber_5-6.png"
+ },
+ {
+  "code": "Sprite palette SP22",
+  "effect": "An unused colour set for the bald villain in 3-8: a purple face",
+  "versions": [
+   "US",
+   "EU",
+   "JP",
+   "beta"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "section": "unused",
+  "note": "$C2:1640, the layout of his palette SP13 (7 colours equal). Same table bytes in all four. No request at $C6:2436 asks for it in the US logs of every scene. Mesen, US 3-8: his request (slot 12, $13) changed to $22.",
+  "img": "palette_SP22_bald_villain_3-8.png"
  }
 ]

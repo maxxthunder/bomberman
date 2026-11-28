@@ -211,8 +211,7 @@ order as N) and `6429` `0139` `5739` `9349` `0059` `4659` `9269` `3969` `5279` `
   same stick), `$C1D00`, `$C4180` (an orange arrow), `$C8180`, `$C9B80`, `$D1F00` `$D2080` (body pieces), `$D2B80`,
   `$D5B00`-`$D5D00` (sticks or legs). Most look like parts of other frames; what they were for is not known:
   ![Most look like parts of other frames; what they were for is not known](img/mega/unused/pieces.png)
-  Only the player sheets were swept. The rest of the graphics are compressed or loaded in bulk, and which of their
-  tiles reach the screen was not tracked, so unused tiles and palettes there are still unchecked.
+  These sheets are raw. The compressed graphics are covered below.
 - ★ **New:** white Bomberman's animation block `$EC9E4`-`$ECAA4` (scripts are `duration, frame` pairs ending
   `FF 00` = loop or `00 00` = stop; ticked by `$1336`) has scripts no table or code points at: `$ECA5C` (frames
   `$2F`/`$30`, loop), `$ECA64` (`$31`/`$32`, loop), `$ECA6A` (`$33`, hold), `$ECA8C` (`$3D`-`$3F`), `$ECA94`
@@ -223,6 +222,20 @@ order as N) and `6429` `0139` `5739` `9349` `0059` `4659` `9269` `3969` `5279` `
   ![Shown in battle by writing the frame number to the sprite object and setting its "load tiles" bit (+5 bit 4, which makes $A1E DMA the…](img/mega/unused_frames_white.png) (`$2F` `$30` `$31` `$32` `$33` `$3D`-`$42`). What they were meant for is a
   guess; the other 8 characters' sets (`$B5D4`-`$B7B0`) have the same layout.
 
+- ★ **Compressed graphics.** Graphics load through the list reader `$94D8`. A list is `entry, command, arguments`
+  items; `$FE n` picks one of four directories (table `$9554`: `$F0760`, `$F17CA`, and `$F188A`/`$F19A4`, which are
+  `$F17CA` from entry `$20` and `$4F` on), `$FF` ends it. A directory entry is 6 bytes: a data pointer and a size or
+  VRAM word. Bit 31 of the pointer picks the decoder: clear = the stage maps' LZSS (`$CBA`), set = a mask RLE (`$D7A`,
+  used only for maps: 16-byte groups, one mask byte for the 8 even bytes and one for the 8 odd bytes, bit set =
+  repeat the last byte). Each of the 301 entries ends where the next one starts, and with the 59 stage maps they fill
+  `$40000`-`$BD000` apart from zero fill, so these are all the compressed blocks. Every block was unpacked and drawn.
+- ★ **17 directory entries no list loads.** The 63 calls to `$94D8` name 279 of the 301 entries. Of the other 22, five
+  are the continue screen and '94 title entries below. The other 17 have no pointer anywhere else in the ROM: 16
+  palettes (0:`$00`, 0:`$01`, 0:`$22`, 0:`$39`, 0:`$72`-0:`$77`, 0:`$7E`, 0:`$83`, 1:`$39`, 1:`$3B`, 1:`$3C`, 1:`$40`)
+  and one map, 0:`$79` (`$5C3C8`). 0:`$83` and 1:`$40` repeat the start of the loaded 0:`$7C` and 1:`$3E`. Most of the
+  palettes have 128-256 colours, but the loader takes at most 64. Map 0:`$79` is a framed strip of 4x32 cells (tiles
+  `$74`-`$9B`, stored with the hub tiles); no tile set the game loads there draws a sensible picture with it, so what
+  it showed is not known.
 - ★ **An unused continue screen.** Graphics load through the list reader `$94D8` (directories at `$9554`). Its 63
   calls (fixed lists, menu and tileset tables, lists built in RAM) never name entry 2:`$14` (= 1:`$34`, `$A059E`).
   It is the continue screen's sheet (2:`$15`) with its colours renumbered, but with big outlined countdown digits in
@@ -235,6 +248,29 @@ order as N) and `6429` `0139` `5739` `9349` `0059` `4659` `9269` `3969` `5279` `
   title and neither the logo set nor the routine. With '94's tiles the shape is the start of the '94 logo on a cloud
   (logo colours a guess):
   ![Maps 2:$05](img/mega/unused_planet_logo.png)
+- ★ **Boot screen letters for a license line.** At power-on, list `$9300` (`$928E`) loads font 2:`$2D` (= 1:`$4D`, 50
+  tiles at VRAM `$100`) and map 2:`$2C`: MEGA BOMBERMAN™ / ©1994 HUDSON SOFT. The map names every letter of the font
+  but five, C I L P Y (tiles `$103` `$109` `$10C` `$110` `$119`), and no other list loads the font. These are exactly
+  the letters that LICENSED BY SEGA ENTERPRISES LTD. adds to the two lines shown, the line the title's unused
+  license sprite also has (below). In BizHawk, all of VRAM read every frame from power-on to the
+  title, no plane named any of the five: ![Boot screen letters](img/mega/unused_boot_license_letters.png)
+- ★ **Planet screen letters never shown.** The planet (area select) screen loads 1:`$05` (VRAM `$300`) and 1:`$06`
+  (`$400`), only through list `$18800`. Its maps (1:`$08`-1:`$0F`) and frame table `$DC3D8` never name 14 of their
+  tiles, and none of them appeared in BizHawk (all of VRAM read every 5 frames for 900 frames, areas 1-5):
+  - `$403`, an H. 1:`$06`'s letter row is P U S H R A B T O N !, exactly the letters of PUSH START BUTTON!, with the E
+    stored apart further down. The screen says PRESS START BUTTON!, so the line was likely first PUSH (a guess).
+  - a second C (`$3A9`/`$3B9`), S (`$3AB`/`$3BB`), R (`$3C9`/`$3D9`) and D U pair (`$3C2`/`$3C3`/`$3D2`/`$3D3`); no
+    area name needs them;
+  - a © sign (`$3DD`), and the left edge of a digit before "534" (`$3A0`/`$3B0`).
+
+  Bright tiles are never shown; dimmed ones are shown or blank:
+  ![Planet screen letters](img/mega/unused_planet_letters.png)
+- ★ **Five unused hub palettes.** Entries 0:`$72`-0:`$76` (`$5BEA0`-`$5C331`) are one 13-line palette in five
+  colourings: green, red-brown, blue, dark and grey-lavender, the order of the five areas. They sit just before the
+  hub tiles (0:`$78`-0:`$7B`), which take their colours from 1:`$10`-1:`$18` per area (`$18CB0`). Forced into the
+  area 1 hub in BizHawk (64 colours of each written to CRAM and its buffer `$FF5800`), they make the floor and walls
+  wrong, but recolour the AREA sign cleanly in each of the five tints. What they were for is not known. Here 0:`$74`:
+  ![Hub palette 0:$74](img/mega/unused_hub_palette_0-74.png)
 - ★ **A creature in the area 3 boss fight.** Graphics 1:`$1D` (loaded only by list `$198D0`, the crab boss fight)
   has two pieces, tiles `$5F8` and `$5FC`, that no frame table active there (`$DC3D8`, `$D9386`, `$DA5EA`, the
   players') and no map names: a round blue one-eyed creature in two frames (palette line a guess):
@@ -362,8 +398,11 @@ widened by the operand size; `lea`/`move.l #` bases count as records written thr
   code still writes to `$A40A` (`$9328`, and `$1B7E8` in the intro), but nothing calls it and the H-int vector is a
   stub. With the interrupt patched in, the intro's list turns the display off at line `$C0`, blanking a band at
   the bottom of the intro.
-- ★ **New (coverage round):** `$A936` is only ever cleared; set, the stage-start sound changes from `$2F` to `$35`
-  (`$1FB8`, `$46BA`).
+- ★ **New (coverage round):** `$A936` is only ever cleared (`$E9E`). It is Bomberman '94's water-walk flag
+  (`$3BB2`): its two readers pick the walking sound, `$35` (walking in water) when it is set instead of `$2F` (`$1FB8`)
+  or `$3B` (`$46BA`). Both readers run only when `$A93C` is set and the player's `+$24` is 1. Held at 1 in BizHawk
+  (stages in areas 1 and 5, the hub, entering a stage, the final area, the area 1 boss), `$A93C` was never set, so
+  the readers never ran and every sound stayed the same. What sets `$A93C` there was not found.
 - No dormant debug or cheat flag, so still no IPS patch.
 
 ## Text
@@ -374,8 +413,9 @@ widened by the operand size; `lea`/`move.l #` bases count as records written thr
   `81` ends. `tools/mega/text.py` decodes it: `disasm/mega/text.txt`, 21 blocks. The reader has no branches, so
   every block is shown: **no unused text**. The spellings are the ROM's ("PROGRAMERS", "KESUKE MATSUURA").
 - Everything else on screen (menus, planet names, PASSWORD, PAUSE, TIME UP, DRAW GAME, the AREA/STAGE signs) is
-  graphics: 10 of those words searched in ASCII and in 8- and 16-bit relative encodings were not found. Whether the
-  (compressed) graphics hold unused words was not checked.
+  graphics: 10 of those words searched in ASCII and in 8- and 16-bit relative encodings were not found. In the
+  compressed graphics (all unpacked and drawn) the words are the ones the game shows; the unused letters are under
+  [Unused content](#unused-content).
 
 ## Maps
 
@@ -409,6 +449,12 @@ codes for RAM only, so those ran the same tests with the word written to `MD CAR
 | `HC0A-AYZ0` | `HC0A-AYZT` | Clock stops | `$ACB6` (Europe `$ACB0`) frame counter `subq` → `tst` | 600 frames: 3:57 stayed 3:57 | `00ACB6:4A38` (Europe `00ACB0:4A38`) |
 | `HCXT-DEV6` `DJV6` `DNV6` `DTV6` `DYV6` | `HCXT-DEV0` `DJV0` `DNV0` `DTV0` `DYV0` | Normal Game starts at area 2, 3, 4, 5, 6 | `$1A73C` (Europe `$1A736`) `clr.b $953B` → `addq.b #n,$953B` | all five from the title: planet map shows AREA n, play starts in that area's first stage (`$953A` = n-1, map `$04`, `$0B`, `$13`, `$1C`, `$25`; area 6 after the final-area intro scene). Use from power-on (it adds to the old value) | `01A73C:5238` `5438` `5638` `5838` `5A38` (Europe `01A736:...`) |
 
+★ **New:** a RAM code, `FF9548:02` (the byte `$FF9548` held at `$02`), makes the player invincible to fire. `$02` is
+Bomberman '94's INV_MODE bit: this game never sets it, but its hit check `$3032` treats any bit of `$9548` as "not
+hit". BizHawk, the byte written every frame: own bombs, 1,200 frames, 2 lives lost without, none with; standing in
+its own flame, the player keeps all 3 lives. Enemy contact was not tested (the contact check `$3506` reads the same
+byte).
+
 Battle Game has nothing locked (see above), so there is no unlock code.
 
 ## Unused sounds
@@ -417,6 +463,56 @@ Battle Game has nothing locked (see above), so there is no unlock code.
   `$FA1EF` has IDs 00-9B (88-9B are silent). The call sites and the tables at `$4B58`, `$69B2`, `$9C74` and `$C868`
   never give 2E, 43, 55 or 63: 2E is a three-second effect in parts, 43 a short sound that runs into 42's data, 55 a
   short high blip, 63 a short low one. Every tune is used.
+
+## ★ Code and data shared with Bomberman '94
+
+Compared byte for byte and routine by routine. "Identical" = the same bytes; "converted" = the same values or
+algorithm re-encoded for the 68000; "changed" = the same layout with other content. '94 addresses are HuCard file
+offsets, or bank:address for code.
+
+| Item | Mega | '94 | Shared as |
+|---|---|---|---|
+| Map table and 59 maps | `$EB556` | `$37DBE` | converted table; 44 maps have the same cells, 15 differ (mostly tile renumbering; battle stages `$35` and `$39` move blocks) |
+| Map LZSS decoder | `$CF4`/`$D4C` | `$00:EA40`/`$EA60` | converted (window cleared to `$00` here, filled with `$20` in '94) |
+| Mask RLE decoder | `$D7A`/`$D8E` | `$00:EAB7`/`$EAC2` | converted |
+| Enemy room records (43 rooms x 48 bytes) | `$F4E8` | `$C0000` | identical, 2,064 bytes |
+| Enemy type table (41 types) | `$3704` (10 bytes a row) | `$3646E` (6 bytes a row) | converted pointers; flags and values identical |
+| Type `$1C` splitting into four `$1D` | `$EE4C`-`$EEE2` | `$0E:8E77`-`$8EEB` | converted line by line |
+| Special item per room | `$15C26` | `$36D72` | identical, 43 bytes |
+| Soft-block item template | `$65AE` | `$36CFC` | identical, 7 bytes |
+| Battle item lists | `$65A0`, pointers `$6578` | `$36CEF`, pointers `$36CDB` | lists identical, pointers converted |
+| Item handler table (15 items) | `$69B2` | `$16CB5` | converted, same order and limits |
+| RNG (24-bit ROL/EOR), seed, range | `$1BE2`, `$1C16`, `$1BC0` | `$00:E9FF`, `$EA2A`, `$E9EC` | converted instruction for instruction |
+| Password check / encode | `$1BE32` / `$1BA3C` | `$1B27C` / `$1AF48` | converted |
+| Password step tables | `$1BE00`-`$1BE1B` | `$1B488`-`$1B4A3` | identical, 28 bytes |
+| Staff roll | `$16A8C` | `$255F7` | changed: the title line, three job titles and SPECIAL THANKS edited, the rest identical |
+| Sound numbers | effect = '94 effect + `$20` | `$F9DF` requests | converted numbering |
+| Hit check, no-damage byte | `$3032`, `$9548` | `$01:DA5A`, `$3709` | converted |
+| Water-walk sound flag | `$1FB8`/`$46BA`, `$A936` | `$16064`/`$175A9`, `$3BB2` | converted readers; only '94 sets it |
+| Curve, sine and animation tables | `$4190` `$42AC` `$177E8` `$D8FBD` … | `$1DA64` `$1DB2D` `$181A8` `$37D91` … | identical |
+
+With the sound numbering, '94's Sound Room names this game's four unused effects: `$2E` SHOUT_OF_JOY, `$43`
+ROOI_DANCE_SHOUT3, `$55` BAT_CRY, `$63` BOSS1_LANDING.
+
+Super Bomberman 1 and 2 share nothing with this game or with '94: no data in common, and their RNG, passwords, maps
+and item tables are different designs.
+
+Leftovers carried over from '94:
+
+- **L1** Effect `$63` = '94's BOSS1_LANDING (E:43): requested in neither game.
+- **L2** `$A936` = '94's water-walk flag `$3BB2`: both games have the two readers (here `$1FB8`/`$46BA`, '94
+  `$16064`/`$175A9`); only '94 sets it (`$09:B974`). See [Unset flags](#unset-flags).
+- **L3** `$9548` bit 1 = '94's INV_MODE (`$3709` bit 1, set there only by the cut pause menu, `$135D6`). This game has
+  no writer for bit 1, but its hit check tests the whole byte, so `FF9548:02` still works (see
+  [Cheat codes](#cheat-codes)).
+- **L4** Enemy type `$1D`: no room record uses it in either game, but type `$1C`'s code (here `$EE4C`, '94 `$0E:8E77`)
+  spawns four objects with `$1D`'s code and graphics pointers `$76` (118) frames after a hit. Forced in BizHawk in
+  area 5 stage 1 (`8114`; the branch at `$EE50` skipped for one frame on its second `$1C` enemy): 118 frames later
+  four objects with the `$1D` routine `$EEE4` appeared in RAM (`$A830`-`$A8F0`) at the parent's position, facing
+  directions 3 to 0. Nothing new was drawn, as the parent's own death code did not run, so they were seen in RAM, not
+  on screen.
+- **L5** '94's 1-up handler loads `LDA $000F` (`$0B:AD51`, a read of the hardware page where `#$0F` was meant); this
+  game has the plain value (`$6AC2` `move.b #$2F`).
 
 ## Regions
 

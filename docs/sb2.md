@@ -171,6 +171,7 @@ stage-select one in bank `$CC`.
 | `$C0:22F1` | `C022F301` | R in Normal Game gives everything (`$C0:22A0`) | Known | Mesen: speed 3, 9 bombs, fire 9, remote, kick, glove, both pass items, 144 hearts. The 9 bombs are stored to `$80E1` twice (`$C0:22C9`, `$C0:22CD`) and never to the live `$80F1`, so the HUD shows 9 at once but the extra bombs arrive only after a bomb goes off and the count is redone (`$C0:E4A4`); same bytes in all five |
 | `$C1:5B3E` | `C15B4001` | **debug menu** on SELECT in Normal Game (below) | ★ New (only its text was known) | Mesen, all five ROMs |
 | `$CC:239F` | `CC23A101` (EU `CC23FC01`, JP `CC239001`) | stage select always offers 12 stages, no `$1CB5` needed | ★ New | Mesen: Left from 1 → 12 ([img](img/sb2/stage_switch_12.png)) |
+| `$C0:FB29` | `C0FB2B01` | soft reset in Battle Mode: pause with START, hold SELECT, press START; `$C0:FB35` jumps to `$C0:FA48` and the game restarts at the intro. SELECT+START together without the pause does nothing (START pauses first). The Normal Game twin is `$C0:FCAD`, `C0FCAF01` (Known) | ★ New | Mesen (USA): the intro's space scene ([img](img/sb2/cheat_c0fb2b01.png)); nothing without the code. Same bytes in all five |
 
 The Caravan version's stage select has its own switch at `$CC:250E` (`LDA #0` / `BNE` to `$CC:2527`, `LDA #$0B`):
 ★ New: **`CC251001`** skips both the 4-stage limit and the `$1CB5` clear and allows 12 stages. Verified in Mesen
@@ -194,7 +195,7 @@ so press START once more to play on. Handlers come from the table at `$C1:61C4`:
 | NO DEATH | Right: hearts `$80EF` = `$90`, Left: 0. A hit only takes a heart while the count is below `$80` (`$C0:A644`), so `$90` never runs out: explosions just flash Bomberman white | OFF/ON | own bomb: OFF dies ("1-1 START!" again), ON flashes white and plays on, `$80EF` stays 144 ([img](img/sb2/debug_no_death.png), top OFF, bottom ON) |
 | FIRE | `$80E2`/`$80F2` (the HUD shows value + 1) | 0-9, wraps 9 ↔ 0 | both wraps |
 | BOMB | `$80E1`/`$80F1` | 1-9, wraps 9 ↔ 1 | both wraps |
-| BOMB TYPE | `$80F3`: 0 normal, 1 remote control, 2 power bomb, 4 spike bomb, 8 a fifth type (below) | Right 0 → 1 → 2 → 4 → 8 → 0, Left back | both directions; a bomb laid with each ([img](img/sb2/debug_bomb_types.png)) |
+| BOMB TYPE | `$80F3`: 0 normal, 1 remote control, 2 power bomb, 4 spike bomb, 8 the type-8 bomb (below) | Right 0 → 1 → 2 → 4 → 8 → 0, Left back | both directions; a bomb laid with each ([img](img/sb2/debug_bomb_types.png)) |
 | ITEM FULL | Right: `$80FA` `$80FB` `$80FE` `$80FF` = 1 (pass items, glove, kick) and speed `$80E0`/`$80F0` = 3; Left: all 0 and speed 1 | OFF/ON | RAM as listed, both ways |
 | - (×3) | nothing: the handler `$C1:5DE3` is a bare `RTL` | | Left/Right change no RAM |
 
@@ -208,6 +209,12 @@ glove `7E80FE01`, bomb thrown down): **a thrown type-8 bomb changes direction on
 same way bounced 4 times, all down (08), then went off. Kicking was not exercised (the kick test never moved the
 bomb). Each type has its own item counter (`$80E5` type 4, `$80E6` remote, `$80E7` power,
 `$80E8` type 8) and pickup handler (`$C0:9965` sets 4, `$C0:9C19` sets 8).
+
+Type 8 is an ordinary Battle pickup: item type 10 (tile `$28`, row 2, 5th icon in
+[items_C80002.png](img/sb2/unused/items_C80002.png), handler `$C0:9C19`) is in the Battle item lists of stages 5, 6,
+8, 9 and 10, one to three each. Stage 11's list has it too, but the boxing ring has no soft blocks. The spike bomb
+(item type 1) and the remote control (type 5) are in the Normal Game lists; of the Battle lists only stage 11's has
+them, so in Battle they never appear (item lists: Unused item slots below).
 
 The known text also lists "NORMAL GAME" and "BATTLE GAME", which this menu never draws.
 
@@ -240,8 +247,38 @@ Nothing in the sweep could be confirmed as never-used art, so no ★ New unused 
 items are a different kind: they are **loaded but never shown**, which a data log cannot see. The item icon
 block `$C8:0002-$C8:0F11` (DMA'd to VRAM `$4000` in every stage) is drawn in
 [items_C80002.png](img/sb2/unused/items_C80002.png) (16 × 16 icons, rows of 8). In it are the known unused
-clock (row 2, 8th) and question mark (row 2, 7th) (**Known**). The early icon set (fire extinguisher, early
-glove, ice cream, spike bomb) and the filler icons were not located. Palettes were not swept.
+clock (row 2, 8th), question mark (row 2, 7th) and flameproof vest (row 1, 7th) (**Known**). The early icon set
+(fire extinguisher, early glove, ice cream, spike bomb) and the filler icons were not located. Palettes were not
+swept, so the unused black Robo Bomber and ending palettes were not located either.
+
+### ★ Unused item slots
+
+Item types 0-15 point at icon tiles through the word table `$C5:F205`. Normal Game stages list item types to hide
+under random soft blocks (pointers at `$C5:D5DA`, placed by `$C1:2166`); Battle stages give a count of each type
+(`$C5:F225`, read at `$C0:1CF3`). Picking an item up (`$C0:9872`) takes the handler for its tile from the 48-entry
+table `$C5:F145`. The Normal lists use types 0, 1, 2, 4, 5, 7, 8 and 11-15, the Battle lists 0-10, so every type is
+placed somewhere. Eight tiles have a handler but no type, so no list can place them:
+
+| Tile | Icon | Handler |
+|---|---|---|
+| `$0C` | vest (row 1, 7th) | `$C0:9B1A`, a bare `JMP $98B0`: does nothing |
+| `$2C` | question mark (row 2, 7th) | `$C0:9C75`, does nothing |
+| `$2E` | clock (row 2, 8th) | `$C0:9C16`, does nothing |
+| `$42` | row 3, 2nd | `$C0:9C78`, does nothing |
+| `$44` `$46` `$48` `$4E` | row 3, 3rd-5th and 8th | `$C0:9BC2`: sound `$61` and score `$7E:5DEE` + `$10`, the handler of item type 14 |
+
+So the question mark and the clock had item slots wired to empty handlers, and four more bonus-score items share
+the working score handler but are never placed.
+
+Forced in Mesen (USA). In 1-1, item cells written around player 1 and walked over: tile `$44` ran its handler four
+times and the score went from 0 to `$40`; the question mark ran its stub four times and nothing changed; the heart
+(type 11) as a control gave 4 hearts. In Battle stage 1, with `$C5:F205` pointed at the eight tiles, the game places
+and draws them like any item. ![Vest, question mark, clock and $42](img/sb2/unused_items_vest_question_clock_42.png)
+![$44, $46, $48 and $4E](img/sb2/unused_items_score_44_46_48_4E.png)
+
+The tables and the pickup code are the same bytes in all five dumps. Limits: "never placed" holds for the two item
+tables and the code immediates (the other writes to `$7F:A000` were not each traced); only `$44` and the question
+mark were picked up, the other six handlers are read from the code; the score change was seen in RAM, not on the HUD.
 
 ## Dead code
 
@@ -250,6 +287,8 @@ glove, ice cream, spike bomb) and the filler icons were not located. Palettes we
   as cell type `$D6`; `$C5:E7F5` closes them) run by `$C0:DA53`, which nothing else feeds. Pointing a battle stage's
   handler (`$C0:3707` + 4 × `$1A`) at it in Mesen makes black pits open and close in the arena.
   ![Normal, then 60 and 900 frames in](img/sb2/unused_floor_pits.png)
+- Normal Game is 1-player only in the code too: `$C0:1BFF` returns before the setup of players 2-5 unless `$B9`
+  bit 15 (battle) is set.
 
 Method (`tools/sb2/coverage2.lua`, `tools/sb1/sweep.py dead2`, listing `disasm/sb2/dead_usa.txt`): code/data logs of
 the USA ROM from portable Mesen copies that never had a ROM-code cheat loaded except the debug-menu switch, merged:
@@ -262,7 +301,8 @@ shifted back when loaded). 115,233 bytes of code ran. Because the debug menu was
 
 - **Reachable, not covered:** 581 places (32,822 bytes) where a conditional branch in code that ran leads to code
   that did not: rare enemy, boss and battle cases (the largest, `$C0:6A30` and `$C0:C56B`, are battle-player code
-  for situations the random play never produced).
+  for situations the random play never produced). The enemy and boss handler tables were not compared with the
+  stages' enemy lists.
 - **Islands:** 94 runs of plausible code no code that ran leads to (19,050 bytes). 68 of them are referenced by a
   24-bit pointer, a 16-bit table entry or an `LDA #addr` object-state load: object handlers of enemies, bosses and
   battle items that the runs did not trigger (for example `$CC:CC4B`, 1,559 bytes, the state a battle-result object
@@ -290,7 +330,7 @@ Most are fields of the player structs at `$7E:8000`+`$100`·n (`+$52`, `+$A8`, `
 | Address | Tested at | Written by | Result | Status |
 |---|---|---|---|---|
 | `$1CB5` | `$CC:23AB` | only the turbo-X code `$CC:1505` | stages 11/12 | Known |
-| `$1C76` | `$CC:96C4` | only never-run object code (`$CC:96D4`, `$CC:CC50`) | part of the uncovered battle-result object above | |
+| `$1C76` | `$CC:96C4` | only never-run object code (`$CC:96D4`, `$CC:CC50`) | an input lock: every frame `$CC:96BB` (called from `$C0:160A` in both loops) copies `$1C76` AND `$FFF0` into pad 1 held (`$C3`) and clears it; the one setter `$CC:CC50` stores `$000F`, which empties the pad for a frame while that object runs. Not a feature | |
 
 No debug or invincibility switch is hidden behind an unset RAM flag; SB2's switches are the `LDA #0` constants in
 ROM (Disabled debug switches).
@@ -312,7 +352,8 @@ lost its place (stage select reached, battle not started).
 The stage data is packed with two simple run-length schemes: per-world background layers (table `$C5:F86B`, unpacked
 by `$C0:F2A0`) and per-area layouts (Normal Game structs at `$C5:DF41`, battle at `$C5:F9E5`; each layout is a header
 of three words, a 64 x 64 map of (count - 1) << 10 | tile words, and two attribute tables). All 12 battle layouts and
-every world's areas 1-7 are used.
+every world's areas 1-7 are used. The struct table also has a "world 0" (`$1A` = `$00-$07`) that points at 1-1's
+structs, and the battle handler table `$C0:3707` has 16 entries, 12-15 a bare `RTL`; nothing extra in either.
 
 - ★ **Four unused boss arenas.** Worlds 2-5 each have an eighth layout of their own (`$C3:8FA6`, `$C4:2105`,
   `$C4:4A82`, `$C4:724B`), but every boss stage points at world 1's (`$C3:6ACE`), so all bosses fight in the grey
@@ -335,7 +376,7 @@ Checked with Mesen's cheat engine (`emu.addCheat`) on the unpatched USA ROM, rea
 |---|---|---|---|---|
 | `7E80EF90` | invincible in Normal Game (144 hearts that never drop, the debug menu's NO DEATH) | own bomb: flashed and played on; control run died | ★ New | `0C67-E70D` `6767-E76D` `D8C9-8D0F` `D806-5D00` `5191-54D9` `9991-5409`: the three no-heart hit branches go to the heart-loss flash; own bomb: played on, all five ROMs |
 | `7E80F003` `7E80F109` `7E80F209` | speed 3, 9 bombs, fire 9 | applied velocity 2 (1 without), two bombs at once, full-length blast | ★ New | none: written at game start and by pickups |
-| `7E80F304` | spike bombs (`01` remote, `02` power bomb, `08` the fifth type) | with fire 9: 7 soft blocks per arm, 3 without | ★ New | `CB7D-54AF` `D07D-57DF` (`$C0:350B` type load → `LDA #$04`): new bombs get type 4, all five |
+| `7E80F304` | spike bombs (`01` remote, `02` power bomb, `08` the type-8 bomb) | with fire 9: 7 soft blocks per arm, 3 without | ★ New | `CB7D-54AF` `D07D-57DF` (`$C0:350B` type load → `LDA #$04`): new bombs get type 4, all five |
 | `7E80FA01` `7E80FB01` `7E80FE01` `7E80FF01` | both pass items, power glove, kick | RAM | ★ New | none built (four separate tests) |
 | `7E1CB5FF` `7E1CB6FF` | battle stages 11 and 12 (not in Caravan) | Left on the stage select: 1 → 12 | ★ New (`7E1CCD0A/0B` was known) | `DD48-ED7D` (Europe `DD4D-74EF`, Japan `DD4B-E7ED`): the `$1CB5` test `BEQ +0`; 1 → 12, all four |
 | `7E1CCD0A` / `7E1CCD0B` | battle stage 11 / 12 | stage select shows 11 / 12, the battle is the boxing ring / trampolines | **Known** | none (no ROM form built) |
@@ -357,7 +398,7 @@ Europe, Japan, beta and Caravan (each disassembly grown from that version's code
 | `$CC:14E6` (EU `$CC:1541`, JP `$CC:14D5`, Caravan `$CC:167E`) | the turbo-X rhythm (gap 7-9 frames, counter `$1CD1`): stages 11/12 | Known |
 | `$CC:13A4` | pad 5 A/START on the title menu: battle jump | Known |
 | `$CC:2154`-`$CC:21B4` | SELECT on pads 1-4 at the player screen: colours | Known |
-| `$C0:FB30`, `$C0:FCB4` | `$C3` = SELECT+START exactly: the two disabled soft resets | Known / ★ New |
+| `$C0:FB30`, `$C0:FCB4` | `$C3` = SELECT+START exactly: the two disabled soft resets, Battle (`C0FB2B01`, see Disabled debug switches) and Normal Game (`C0FCAF01`) | ★ New / Known |
 | `$C0:0E9B` | pad 1 R / L shift the HDMA scroll tables `$7E:393C` / `$7E:3730` (+`$0400` / −`$0200` per frame); never called (see Dead code) | ★ New |
 | `$C1:0A12`-`$C1:0B51` | each pad's START pauses Battle Mode; `$FFFF` (no pad) skipped | ordinary |
 | `$C1:13F2` ... (`#$2800`), `$C0:DF72`, `$C1:1FF9`, `$C1:C069` | player-struct flags and map counters, not pads | false hits |
