@@ -214,7 +214,9 @@ so for the screenshots `FONT=1` copies the ASCII tiles from the title screen (`f
   `$DB6D`), and no record has type `$1D`; the other `A9 1D` loads in the ROM don't spawn enemies. Put into area 5-1's
   records (password 8114), it is a small blue frog-like creature that walks the stage. Mega Bomberman's records are
   the same (not run). Mega Bomberman's matching code makes a type `$1C` enemy spawn four of them after a hit, and '94
-  has the same code at `$0E:8E77`, so the creature is likely seen in play there (not confirmed on screen).
+  has the same code at `$0E:8E77`, converted line by line. Mega Bomberman runs it and shows it: a `$1C` killed by a
+  bomb in its 5-1 turns into four small blue creatures like these (see [`mega.md`](mega.md)). '94 itself was not
+  played for this.
   ![Area 5-1 as shipped (left) and with type $1D in its records (centre, right)](img/pce94/enemy_1D.png)
 
 ## Demo vs retail
@@ -394,6 +396,18 @@ Patches (IPS, built and checked against the ROM by `tools/pce94/mkpatch.py`):
 - ★ Effect 43, named "BOSS1 LANDING" in the ROM's own sound list, is never requested: of 210 calls to `$F9DF`, 204
   have the number written in and the rest come from `$01:C0A1`, `$0A:9536`, `$08:86F5` and the item handlers. Only
   the Sound Room plays it, a loud thud of about 80 ms. Every tune is used.
+- ★ Effect 15, BOMBERMAN WALK WATER, is asked for by code but was never heard in play. The two footstep readers
+  (`$0B:A05F`, and file `$175A5`) test the gate `$3BE0`, then the player's `$3606,X` = 1 and `$361A,X` bit 1, then
+  the water flag `$3BB2`: effect 15 when it is set, else 0F (1B on Louie). Each stage set-up clears `$3BB2`
+  (`$00:F00E`) and runs its scene's routine; `$09:AB50` turns the battle stage into the scene number through the table
+  `$09:AB7A` (`07 02 08 00 04 09 03 01 0A 0B`), and only scene `$0B`'s routine, `$09:B974`, sets the flag. Scene
+  `$0B` is battle stage 10 (map 58), the arena whose whole floor is water. But `$3BE0` is set only by the stage-exit
+  state (`$0B:A9DC`) and the hub walks in bank `$0C`, none of them in battle. Played in Mesen with battle stage 10
+  forced: `$B974` ran and set `$3BB2`, `$3BE0` stayed 0, and in 1,500 frames of random walking the reader never ran
+  and no footstep was asked for; with `$3BE0` held at 1 the reader ran and effect 15 was asked for 25 times. Open: a
+  battle path that sets `$3BE0` (a search of the whole HuCard found none; one stage-10 run was played), and whether a
+  `$3BB2` left at 1 by battle stage 10 could last into a later hub walk. Mega Bomberman keeps the readers but its
+  routine for that stage is empty (`mega.md`).
 
 ## ★ Unused text, translated
 

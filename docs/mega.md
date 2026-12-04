@@ -400,9 +400,24 @@ widened by the operand size; `lea`/`move.l #` bases count as records written thr
   the bottom of the intro.
 - ★ **New (coverage round):** `$A936` is only ever cleared (`$E9E`). It is Bomberman '94's water-walk flag
   (`$3BB2`): its two readers pick the walking sound, `$35` (walking in water) when it is set instead of `$2F` (`$1FB8`)
-  or `$3B` (`$46BA`). Both readers run only when `$A93C` is set and the player's `+$24` is 1. Held at 1 in BizHawk
-  (stages in areas 1 and 5, the hub, entering a stage, the final area, the area 1 boss), `$A93C` was never set, so
-  the readers never ran and every sound stayed the same. What sets `$A93C` there was not found.
+  or `$3B` (`$46BA`). Both readers run only when `$A93C` is set and the player's `+$24` is 1 (what `+$24` means was
+  not worked out).
+  - `$A93C` is set only while the game itself walks the player: the hub set-up `$18D48` and the scripted-walk task
+    `$1966A` (to x `$88` y `$90`, cleared again at `$196E2`), the hub's walk to the boss (`$18AE4`) and the
+    stage-exit state `$32AE`. Played in BizHawk (password 2200, the walk into the area 1 hub): the walk-in sets it
+    every frame for 60 frames, the reader `$1FB8` runs once and asks for `$2F`; with `$A936` held at 1 the same
+    frame asks for `$35` instead. The boss walk and the exit state were read, not played.
+  - Bomberman '94 sets its flag in one place, `$09:B974`, the scene routine of battle stage 10 (map `$3A`, the arena
+    whose whole floor is water). Each stage set-up clears the flag and runs its scene's routine, and the scene
+    number comes from the battle stage through the table `$09:AB7A` (`07 02 08 00 04 09 03 01 0A 0B`).
+  - This game has the same table (`$112FE`) and the same scene slot for battle stage 10 (`$953A` = 11, record
+    `$A4A4`, run through `$E9E`, which also clears `$A936`), but that record's routine `$BCC2` is a bare `rts`: the
+    port of `$B974` with its body removed. The 16 bytes after it are '94's word table `$09:B9E8` byte-swapped, and
+    nothing references them. Right after them, `$BCD4` is live and acts only on map `$3A`: called at the end of the
+    player set-up (`$1E24`), it starts a task (`$BD14`) that gives each player an extra sprite following him, its
+    frame picked from his facing. What that sprite shows was not seen (battle stage 10 was not played here).
+  - In '94 the footstep gate (`$3BE0`, this game's `$A93C`) is never opened in battle, so even there the water
+    footstep went unheard in play: see [`pce94.md`](pce94.md), Unused sounds.
 - No dormant debug or cheat flag, so still no IPS patch.
 
 ## Text
@@ -449,11 +464,15 @@ codes for RAM only, so those ran the same tests with the word written to `MD CAR
 | `HC0A-AYZ0` | `HC0A-AYZT` | Clock stops | `$ACB6` (Europe `$ACB0`) frame counter `subq` → `tst` | 600 frames: 3:57 stayed 3:57 | `00ACB6:4A38` (Europe `00ACB0:4A38`) |
 | `HCXT-DEV6` `DJV6` `DNV6` `DTV6` `DYV6` | `HCXT-DEV0` `DJV0` `DNV0` `DTV0` `DYV0` | Normal Game starts at area 2, 3, 4, 5, 6 | `$1A73C` (Europe `$1A736`) `clr.b $953B` → `addq.b #n,$953B` | all five from the title: planet map shows AREA n, play starts in that area's first stage (`$953A` = n-1, map `$04`, `$0B`, `$13`, `$1C`, `$25`; area 6 after the final-area intro scene). Use from power-on (it adds to the old value) | `01A73C:5238` `5438` `5638` `5838` `5A38` (Europe `01A736:...`) |
 
-★ **New:** a RAM code, `FF9548:02` (the byte `$FF9548` held at `$02`), makes the player invincible to fire. `$02` is
-Bomberman '94's INV_MODE bit: this game never sets it, but its hit check `$3032` treats any bit of `$9548` as "not
-hit". BizHawk, the byte written every frame: own bombs, 1,200 frames, 2 lives lost without, none with; standing in
-its own flame, the player keeps all 3 lives. Enemy contact was not tested (the contact check `$3506` reads the same
-byte).
+★ **New:** a RAM code, `FF9548:02` (the byte `$FF9548` held at `$02`), protects the player from fire and from
+enemies. `$02` is Bomberman '94's INV_MODE bit: this game never sets it, but its hit check `$3032` and its enemy
+contact check (`$34DE`/`$3554` → `$3506`) treat any bit of `$9548` as "not hit". BizHawk, the byte written every
+frame: own bombs, 1,200 frames, 2 lives lost without, none with; standing in its own flame, the player keeps all 3
+lives. In area 5-1 (`8114`), walking into the small `$1D` creatures from the same saved state: without the code the
+first touch kills him; with it, 632 frames, 397 of them within 12 pixels of one, and no life lost. Running out of time
+still costs a life: TIME UP! starts the death directly (`$B346` → `$320A`, no `$9548` test), and with the code on the
+lives went from 3 to 2. Other enemy types and the bosses go through the same contact check but were not played.
+![FF9548:02 in 5-1: a $1D creature on top of Bomberman, and he stands](img/mega/ff9548_02_enemy_contact.png)
 
 Battle Game has nothing locked (see above), so there is no unlock code.
 
@@ -488,7 +507,8 @@ offsets, or bank:address for code.
 | Staff roll | `$16A8C` | `$255F7` | changed: the title line, three job titles and SPECIAL THANKS edited, the rest identical |
 | Sound numbers | effect = '94 effect + `$20` | `$F9DF` requests | converted numbering |
 | Hit check, no-damage byte | `$3032`, `$9548` | `$01:DA5A`, `$3709` | converted |
-| Water-walk sound flag | `$1FB8`/`$46BA`, `$A936` | `$16064`/`$175A9`, `$3BB2` | converted readers; only '94 sets it |
+| Water-walk sound flag | `$1FB8`/`$46BA`, `$A936` | `$16064`/`$175A9`, `$3BB2` | converted readers; only '94 sets it (battle stage 10) |
+| Battle stage → scene table | `$112FE` | `$09:AB7A` | identical, 10 bytes; the stage 10 scene routine is an empty `rts` here (`$BCC2`, '94 `$09:B974`) |
 | Curve, sine and animation tables | `$4190` `$42AC` `$177E8` `$D8FBD` … | `$1DA64` `$1DB2D` `$181A8` `$37D91` … | identical |
 
 With the sound numbering, '94's Sound Room names this game's four unused effects: `$2E` SHOUT_OF_JOY, `$43`
@@ -501,16 +521,20 @@ Leftovers carried over from '94:
 
 - **L1** Effect `$63` = '94's BOSS1_LANDING (E:43): requested in neither game.
 - **L2** `$A936` = '94's water-walk flag `$3BB2`: both games have the two readers (here `$1FB8`/`$46BA`, '94
-  `$16064`/`$175A9`); only '94 sets it (`$09:B974`). See [Unset flags](#unset-flags).
+  `$16064`/`$175A9`); only '94 sets it (`$09:B974`, the scene routine of battle stage 10, the water arena). This
+  game's routine for that stage, `$BCC2`, is an empty `rts` with the '94 routine's data still after it. See
+  [Unset flags](#unset-flags).
 - **L3** `$9548` bit 1 = '94's INV_MODE (`$3709` bit 1, set there only by the cut pause menu, `$135D6`). This game has
   no writer for bit 1, but its hit check tests the whole byte, so `FF9548:02` still works (see
   [Cheat codes](#cheat-codes)).
 - **L4** Enemy type `$1D`: no room record uses it in either game, but type `$1C`'s code (here `$EE4C`, '94 `$0E:8E77`)
-  spawns four objects with `$1D`'s code and graphics pointers `$76` (118) frames after a hit. Forced in BizHawk in
-  area 5 stage 1 (`8114`; the branch at `$EE50` skipped for one frame on its second `$1C` enemy): 118 frames later
-  four objects with the `$1D` routine `$EEE4` appeared in RAM (`$A830`-`$A8F0`) at the parent's position, facing
-  directions 3 to 0. Nothing new was drawn, as the parent's own death code did not run, so they were seen in RAM, not
-  on screen.
+  spawns four objects with `$1D`'s code and graphics pointers `$76` (118) frames after a hit. Played in BizHawk in
+  area 5 stage 1 (`8114`): the player walked up to a `$1C` enemy and bombed it (`$FF9548` held at `$02` so he survived
+  his own bombs; it touches only the player's hit checks). The big blue creature dies, and at about +120 frames four
+  small blue frog-like creatures (the `$1D` routine `$EEE4`) pop out where it stood, with 400 points; they walk off
+  in four directions and stay alive. The other `$1C` in the stage was left alone. So in normal play a `$1C` killed by
+  a bomb turns into four `$1D`.
+  ![A $1C hit by a bomb turns into four $1D](img/mega/split_1C_to_four_1D.png)
 - **L5** '94's 1-up handler loads `LDA $000F` (`$0B:AD51`, a read of the hardware page where `#$0F` was meant); this
   game has the plain value (`$6AC2` `move.b #$2F`).
 

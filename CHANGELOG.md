@@ -2,6 +2,14 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.15.1 (2026-12-04)
+- Mega Bomberman: the big blue enemy splitting into four small frogs, seen with a real bomb; water walking traced
+  to battle stage 10 in Bomberman '94; the invincibility code shown to stop enemies but not TIME UP.
+- Super Bomberman 4: what Y does on five riders, with pictures.
+- Panic Bomber W: how a recorded demo plays back, the debug hex printers on screen, and a code that clears two
+  heads in a line.
+- Long text in a card's details wraps on phones.
+
 ## 2.15.0 (2026-11-28)
 - Super Bomberman: the palette tables mapped, with the unused palettes shown on the objects they fit, and the
   regions compared on the draw screen, the Mecha Bombers and the map.

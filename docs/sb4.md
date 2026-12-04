@@ -259,6 +259,37 @@ What each rider does. The Y button runs the table `$C2:465F` (16 entries of 3 by
 | E | `$C2:46D0`: spawns `$C1:2CFF`, one at a time | |
 | F | `$C2:471E`: spawns `$C1:2F21`, one at a time | |
 
+Y in play (Mesen, 1-1, each rider forced through its tile as above, player 1 turned to a free cell, Y pressed once):
+
+- **4: a dash.** Bomberman charges in the facing direction (player state `$C2:26E0` for about 8 frames). Down a lane
+  of 2 free cells he went from y `$30` to `$4F`, about 31 pixels in 8 frames, and stopped at the hard block; both
+  lanes tried ended at a block. Dashing into a dinosaur cost the rider and left the dinosaur unhurt.
+  ![Rider 4: facing down, then 2, 6 and 10 frames after Y](img/sb4/rider_34_dash.png)
+- **5: every soft block on the map burns.** Y spawns `$C1:6A3F` while `$90`, the soft-block count (counted at stage
+  start by `$C4:189E`, lowered at `$C1:42D9`), is not 0. Flames break out on blocks all over the stage, one after
+  another, until none are left, and the hidden items lie in the open: one press burned all 28 blocks. With no blocks
+  left, Y does nothing.
+  ![Rider 5: before Y, then 24, 64 and 128 frames after](img/sb4/rider_35_burn.png)
+- **C: a line of bombs.** One normal bomb on the player's own cell, then one on each free cell in the facing
+  direction, until a block (tile bit `$0800`, `$C2:4824`) or the player's free bombs (`$0341`) run out. With 1 bomb
+  it laid 1; with `$0341`/`$0342` forced to 5 it laid 3, down to the hard block. They go off like any bomb.
+  ![Rider C with 5 bombs: facing down, then 6, 48 and 96 frames after Y](img/sb4/rider_3C_bombs.png)
+- **E: a fireball.** A flame flies down the facing lane (object `$C1:2CFF`) and ends as a white puff at the lane's
+  end; it lasts as long as the lane is long (15 frames for 2 cells). One at a time: Y is refused while `$03C6` = 1
+  and works again once it is over. Fired at a dinosaur, it stopped there and the dinosaur was drawn faded for a
+  moment, then normal again; it lived.
+  ![Rider E: facing down, then 6, 16 and 32 frames after Y](img/sb4/rider_3E_fireball.png)
+- **F: music notes.** Dark notes with red flecks come out around the rider (object `$C1:2F21`, 46 frames here), one at
+  a time like E. Aimed at a dinosaur, the notes reached its cell, a white ring and then grey specks showed there, and
+  the dinosaur lived.
+  ![Rider F: facing down, then 6, 16 and 32 frames after Y](img/sb4/rider_3F_notes.png)
+- **D:** Bomberman jumps off, and the mount moves ahead a little and blows up in a big cross-shaped blast, which
+  killed a dinosaur in one run and burned a soft block in another.
+
+Open: how far the dash goes in an open lane, and whether it kicks bombs or hurts other enemies; what E's and F's
+hits do to an enemy (no kill seen). The Y routines read so far (`$C2:4691`-`$C2:488F`) don't touch `$48`/`$4A`/`$4C`,
+so which of those is kick, punch or push stays open.
+
 **Riders have no super attack.** The super attack belongs to the battle character in `$0322`: `$C2:43D3` returns
 at once while a costume is on (`$45` ≠ 0), then jumps through the table `$C2:43FB` on `$22 & 7`: character 0
 (Bomberman) has none (`$C2:4416`), 1-5 go to `$C2:4418`, `$C2:449E`, `$C2:44FC`, `$C2:4582` and `$C2:45CF`. A
@@ -355,8 +386,8 @@ absorbs one hit (`$C2:112B`), and the costume then flies off as item `$0F` (`$C2
   each stage would give them.
 - **The power-up abilities.** `$43`, `$48-$4B` and `$D8` are set by the power-up codes, and rider A also stands in
   for `$4C`. `$49` is the glove (`$C2:3CFC`); which of the others is kick, punch, push or remote was not mapped.
-- **Y actions 4, 5, C, E and F in play.** Forced, Y did nothing for them, probably for lack of a target or `$90`.
-  Only D was seen.
+- **Rider Y actions against enemies.** The dash's range in an open lane, and what the fireball (E) and the notes (F)
+  do to an enemy (see Riders).
 - **Battle characters 5-7 and their names**, and the 2-player start on boss stages in play.
 - No sound test or other debug entry was found in the title, password or battle-menu input code; the rest
   of the game was not searched for button combinations.

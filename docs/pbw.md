@@ -109,10 +109,24 @@ step (`$81:FDAF`) tests `$00AB` at `$81:FDB2`; the game only ever writes 0 there
 - Forced in Mesen at `$00:EC31` (`$00AB` = 1, `[$AD]` = `$7F:F000`), pad 1 held Left: the pieces go to the left wall
   instead of the middle, and `$7F:F000-$7F:F029` fill with run-length bytes. Start still ends the demo.
   ![The demo driven by pad 1](img/pbw/demo_recorder.png)
+- A longer recording (pad 1: Left, B taps, Right, Down, A taps, Left) came to 66 bytes, `$7F:F000-$7F:F041`. One
+  step is one call of the player step, every 2 frames (the demo loop `$81:FD4F` waits two frames a pass). A run of 1
+  is a bare value byte, a run of exactly 2 the value written twice, a longer run a count byte `$80` + (run − 1),
+  at most `$FF` (a longer run starts again with its value). B and Y are stored as `$20`, A and X as `$10`.
 
-Open:
-- Playing the recorded buffer back did not repeat the run (`$AD` moved only 4 bytes). The buffer was probably
-  overwritten before the first read; restoring it at the first `$00:EC33` should tell.
+Playback has no switch of its own: it is the normal attract demo. With `$00AB` = 0 the player step reads its pad data
+through `[$AD]` (`$00:EC33`), and the demo init always points `[$AD]` at `$00:ED08`, so a recording plays back when
+its bytes are where `[$AD]` points. Both ways were tried from a reset, with no input and the demo left to start by
+itself:
+
+- the 66 bytes written over the ROM data at `$00:ED08` (file `$6D08`): the plain attract demo plays the recording;
+- `[$AD]` = `$7F:F000` at `$00:EC31` and the bytes copied to `$7F:F000` at the first `$00:EC33` call (the game
+  overwrites `$7F:F000` between `$00:EC20` and that first read).
+
+Both repeat the run: at demo frames 300 to 1000 the screens are pixel-identical to the recording, and the read
+pointer moves in step with the writer. At frame 150 the ROM-slot playback has the falling pair a few pixels lower
+(cause not looked at); it is back in step by frame 300.
+![The unchanged demo, the recording and both playbacks at demo frame 600](img/pbw/demo_playback.png)
 
 ## ★ Cheat codes (Game Genie)
 
@@ -130,12 +144,20 @@ password was not checked. All in `pbw_codes.json` (`section: "cheat"`).
 | `D4A2-AF64` | `$4BD6`: `00` → `02` | pieces are balloons | `$37CC` = 2, seen |
 | `D7A2-AF64` | `$4BD6`: `00` → `03` | pieces are Takahashi Meijin | `$37CC` = 3, seen |
 | `D0A2-AF64` | `$4BD6`: `00` → `04` | pieces are baby Bombermen | `$37CC` = 4, seen |
+| `D4A3-A4D4` | `$4BE8`: `03` → `02` | two same-coloured heads in a line clear instead of three, on player 1's board | player 1's count 2, the COM's 3; runs of 2 cleared, none without the code |
 
 Without the piece codes, a round password resets `$37CC` to 0, so the character passwords only last until one is typed.
 
+`D4A3-A4D4` changes the `LDA #$0003` that the round-1 password handler stores in `$37C4`. A board's set-up
+(`$81:BFEA`) copies `$37C4` into its clear count `$C5,X`, and the line check (`$81:95EA`, run on the SA-1) clears a
+line of same-coloured heads when it reaches that count. In Story only player 1's board takes `$37C4`; the COM's
+board gets 3 (`$81:BFF3`). With the same input, 9 runs of 2 cleared with the code and none without. `$37C4` is I-RAM
+and keeps the value through a soft reset: with the code removed and the console reset, a 4-player VS still gave all
+four boards 2 (in VS every board takes `$37C4`). Not tried from power-on.
+![D4A3-A4D4: two white heads in player 1's board clear](img/pbw/cheat_d4a3_a4d4_two_heads_clear.png)
+
 Open:
 - Other stages through the `$4BEE` byte, and the bonus stages `$11`/`$12`, were not tried.
-- A code for `$37C4` = 2 (two bombs in a row to clear) sets the value, but its effect in play was not seen yet.
 
 ## ★ Dead code
 
@@ -144,7 +166,7 @@ warm boot `$80:805F`, STAGE CLEAR and the attacks and chain effects above, these
 
 | Address | What it does |
 |---|---|
-| `$81:8D6B`, `$81:8D76`, `$81:8DB0`, `$81:8DBB` | ★ four debug hex printers: each writes the word at `$34` as 4 hex digits into the BG1 buffer `$7E:0928`, at two screen positions in each of two fonts (tables `$81:AB79`, `$81:BEDC`). A removed value readout |
+| `$81:8D6B`, `$81:8D76`, `$81:8DB0`, `$81:8DBB` | ★ four debug hex printers: each writes the word at `$34` as 4 hex digits into the BG1 buffer `$7E:0928`, at two screen positions in each of two fonts (tables `$81:AB79`, `$81:BEDC`). Most likely a removed CPU-time meter (below) |
 | `$81:A3E2`, `$81:A417`, `$81:A443` | ★ add to a two-word base-100 counter at `$5C,X`/`$5E,X` per player, and a decimal splitter; nothing else touches it. Probably a cut score |
 | `$80:D8A0` | ★ a near copy of the text drawer `$80:D827`; `$80:D79C`, `$80:D7D8` are two more tilemap writers beside it |
 | `$80:8375` | a second SPC700 upload routine; the game loads its driver through another |
@@ -156,8 +178,23 @@ warm boot `$80:805F`, STAGE CLEAR and the attacks and chain effects above, these
 Reached only from code that never ran: the demo recorder `$00:EC80` (Debug) and the COM routine `$81:DB87` / strategy
 `$81:D9AA` (Unset flags).
 
-Open:
-- The hex printers were not forced on screen; they need a call patched into a frame loop.
+★ **The hex printers, forced.** In Mesen a call to all four was patched in before each board's per-frame pad step
+(`$81:BF40`), so they ran every frame:
+
+- `$81:8D6B` writes row 7, columns 14-17, and `$81:8D76` the same digits one row lower, with the font at `$81:AB79`;
+- `$81:8DB0` and `$81:8DBB` write rows 2 and 3, columns 2-5, with the font at `$81:BEDC`.
+
+Only one pair is readable on a screen, as each layout loads one font set (the same switch the live digit drawer
+`$81:A3B4` uses, the high byte of `$349C`). In Story and the how-to-play demo the middle pair shows clean digits
+between the boards and the top-left pair is a red block; in the 4-player VS the top-left pair is clean and the middle
+pair comes out as striped tiles.
+
+`$34`/`$35` are written in one place, inside the frame wait (`$80:828A`): when the CPU gets there before the NMI, it
+latches the PPU counters and stores the dot (`$213C`) in `$34` and the scanline (`$213D`) in `$35`, low bytes. So
+the four digits are the scanline and dot at which the frame's work was done (85C9, C277, ...), and they change every
+frame. That makes it most likely a CPU-time meter; the reading is from the code, the screens only show the digits
+changing.
+![The hex printers forced: Story (middle pair) and 4-player VS (top-left pair)](img/pbw/hex_printers.png)
 
 ## ★ Unset flags
 
@@ -205,7 +242,7 @@ I-RAM (`$00:3000-$37FF`, shared by both CPUs):
 | `$3484` | Story stage `0-$10` (round r starts at 3·(r−1)); `$3490` holds a bonus stage (`$11`/`$12`) to play next |
 | `$37CE` | difficulty 0-4 (Easiest-Hardest) |
 | `$37CC` | falling pieces: 0 Bombermen, 1 Funya, 2 balloons, 3 Takahashi Meijin, 4 baby Bombermen |
-| `$37C4` | bombs in a row to clear (3; `4404` sets 4) |
+| `$37C4` | same-coloured heads in a line to clear (3; `4404` sets 4) |
 | `$37F6`, `$37F8` | fuse and chain thresholds (5/6; `2200` sets 1/2); `$37F8` also offsets the chain effects |
 | `$37D0` | CONTROLLER TYPE A/B |
 | `$37D4`, `$37F4` | BOSS BATTLE NORMAL/DOKURO, SOUND STEREO/MONO |

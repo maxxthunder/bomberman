@@ -1456,14 +1456,14 @@
  },
  {
   "code": "FF9548:02",
-  "effect": "Invincible to fire (RAM code)",
+  "effect": "Invincible to fire and enemies, but TIME UP still costs a life (RAM code)",
   "versions": [
    "US",
    "EU"
   ],
   "status": "new",
   "verified": "emu",
-  "note": "One byte of RAM, $FF9548, held at $02. $02 is Bomberman '94's INV_MODE bit ($3709 bit 1 there): this game never sets it, but its hit check $3032 treats any bit of $9548 as 'not hit'. BizHawk (US), the byte written every frame: own bombs in area 1 stage 1, 1,200 frames: 2 lives lost without, none with; standing in its own flame the player keeps all 3 lives. Fire tested; enemy contact not tested (the contact check $3506 reads the same byte).",
+  "note": "One byte of RAM, $FF9548, held at $02. $02 is Bomberman '94's INV_MODE bit ($3709 bit 1 there): this game never sets it, but its hit check $3032 and its enemy contact check ($34DE/$3554 -> $3506) treat any bit of $9548 as 'not hit'. BizHawk (US), the byte written every frame: own bombs in area 1 stage 1, 1,200 frames: 2 lives lost without, none with; standing in its own flame the player keeps all 3 lives. Area 5-1, walking into the small $1D creatures from the same saved state: without the code the first touch kills; with it, 632 frames, 397 of them within 12 pixels of one, no life lost. Running out of time still costs a life: TIME UP! starts the death directly ($B346 -> $320A, no $9548 test), lives 3 -> 2 with the code on. Other enemy types and the bosses use the same contact check but were not played.",
   "section": "cheat",
   "img": "cheat_ff9548_02.png"
  },

@@ -684,6 +684,21 @@
   "img": "cheat_d0a2_af64_baby_bombermen.png"
  },
  {
+  "code": "D4A3-A4D4",
+  "devices": {
+   "Game Genie": "D4A3-A4D4"
+  },
+  "effect": "Two same-coloured heads in a line clear instead of three, on player 1's board in Story.",
+  "versions": [
+   "jp"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "note": "File $4BE8 ($00:CBE8): 03 -> 02, the operand of LDA #$0003 / STA $37C4 in the round-1 password handler ($00:CBD5). A board's set-up ($81:BFEA) copies $37C4 into its clear count $C5,X, and the line check ($81:95EA, run on the SA-1) clears a line of same-coloured heads when it reaches that count. In Story the COM's board gets 3 instead ($81:BFF3). Mesen's cheat engine on the unpatched ROM, from a reset, password 0003, the same input with and without the code: player 1's count 2, the COM's 3; 9 runs of 2 cleared with the code, none without. $37C4 is I-RAM and keeps the value through a soft reset: with the code removed and the console reset, a 4-player VS still gave all four boards 2 (in VS every board takes $37C4). Not tried from power-on; a new game without a password was not checked.",
+  "section": "cheat",
+  "img": "cheat_d4a3_a4d4_two_heads_clear.png"
+ },
+ {
   "code": "$00AB = 1 and [$AD] = $7F:F000 at the start of the how-to-play demo",
   "effect": "A cut demo recorder: pad 1 plays the attract demo, and its presses are written out as demo data.",
   "versions": [
@@ -691,7 +706,7 @@
   ],
   "status": "new",
   "verified": "emu",
-  "note": "The attract demo's player step ($81:FDAF) tests $00AB at $81:FDB2. It is only ever written 0 ($80:87B4). With 0 it plays the recorded pad data ($00:EC33). Set, it runs $00:EC80: it reads the pad word $0047, keeps the two rotate buttons as bits $10/$20 and the d-pad as the low nibble, and writes run-length bytes through the pointer [$AD]. The demo init ($00:EC20) points [$AD] at the ROM demo data ($00:ED08), so it only worked when pointed at RAM. Mesen, forced at $00:EC31 with [$AD] = $7F:F000 and pad 1 held Left: the pieces go to the left wall instead of the middle, and $7F:F000-$7F:F029 fill with run-length bytes. Start still ends the demo. Playing that buffer back has not matched the run yet.",
+  "note": "The attract demo's player step ($81:FDAF) tests $00AB at $81:FDB2. It is only ever written 0 ($80:87B4). With 0 it plays the recorded pad data ($00:EC33). Set, it runs $00:EC80: it reads the pad word $0047, keeps the two rotate buttons as bits $10/$20 and the d-pad as the low nibble, and writes run-length bytes through the pointer [$AD]. The demo init ($00:EC20) points [$AD] at the ROM demo data ($00:ED08), so it only worked when pointed at RAM. Mesen, forced at $00:EC31 with [$AD] = $7F:F000 and pad 1 held Left: the pieces go to the left wall instead of the middle, and $7F:F000-$7F:F029 fill with run-length bytes. Start still ends the demo. Playback has no switch of its own: it is the attract demo itself, reading pad data through [$AD]. A recording written over the ROM demo data at $00:ED08, or copied to $7F:F000 at the first $00:EC33 call (the game overwrites $7F:F000 before that), replays the run: from demo frame 300 on the screens are pixel-identical to the recording.",
   "section": "unused",
   "img": "demo_recorder.png"
  }
