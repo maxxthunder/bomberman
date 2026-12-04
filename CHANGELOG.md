@@ -2,6 +2,10 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.15.2 (2026-12-04)
+- Mega Bomberman: the water ripple at the players' feet on battle stage 10, and the invincibility code tested
+  against more enemies and a boss.
+
 ## 2.15.1 (2026-12-04)
 - Mega Bomberman: the big blue enemy splitting into four small frogs, seen with a real bomb; water walking traced
   to battle stage 10 in Bomberman '94; the invincibility code shown to stop enemies but not TIME UP.

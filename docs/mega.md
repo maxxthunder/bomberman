@@ -415,7 +415,10 @@ widened by the operand size; `lea`/`move.l #` bases count as records written thr
     port of `$B974` with its body removed. The 16 bytes after it are '94's word table `$09:B9E8` byte-swapped, and
     nothing references them. Right after them, `$BCD4` is live and acts only on map `$3A`: called at the end of the
     player set-up (`$1E24`), it starts a task (`$BD14`) that gives each player an extra sprite following him, its
-    frame picked from his facing. What that sprite shows was not seen (battle stage 10 was not played here).
+    frame picked from his facing. Played from a battle stage 10 state: it is a dark-blue water ripple drawn over his
+    feet, covering his shadow, three frames (`D3`-`D5`, about 10 frames each) whether he stands or walks. So this
+    game does show the player wading on that stage, without the footstep sound.
+    ![Battle stage 10: the ripple over Bomberman's feet (left), and moved 32 pixels away to show it alone (right)](img/mega/battle10_water_ripple.png)
   - In '94 the footstep gate (`$3BE0`, this game's `$A93C`) is never opened in battle, so even there the water
     footstep went unheard in play: see [`pce94.md`](pce94.md), Unused sounds.
 - No dormant debug or cheat flag, so still no IPS patch.
@@ -471,7 +474,8 @@ frame: own bombs, 1,200 frames, 2 lives lost without, none with; standing in its
 lives. In area 5-1 (`8114`), walking into the small `$1D` creatures from the same saved state: without the code the
 first touch kills him; with it, 632 frames, 397 of them within 12 pixels of one, and no life lost. Running out of time
 still costs a life: TIME UP! starts the death directly (`$B346` → `$320A`, no `$9548` test), and with the code on the
-lives went from 3 to 2. Other enemy types and the bosses go through the same contact check but were not played.
+lives went from 3 to 2. Two other enemy types (`$07` and `$01`, area 1) and an area boss were walked into with the code
+on too: 37, 9 and 24 contacts, no life lost; the same boss without it took a life on the first touch.
 ![FF9548:02 in 5-1: a $1D creature on top of Bomberman, and he stands](img/mega/ff9548_02_enemy_contact.png)
 
 Battle Game has nothing locked (see above), so there is no unlock code.
