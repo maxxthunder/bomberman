@@ -515,8 +515,13 @@ In this game:
   `$C1:63B9`) are all in Super Bomberman 5 too, just as unreachable there (`$C0:0AFC`, `$C0:0012`, `$C0:F8E6` /
   `$C1:4EE2`).
 - ★ The boss-dead freeze `$7E:17EA` is in Super Bomberman 5 as `$0E23`, read the same way but never set.
-- ★ `$0343` (set at `$C2:55C4`, read at battle set-up `$C4:0481` to make a player state 2) sits where Super Bomberman 5
-  keeps its cut computer-only battle flag `$1D1C`; whether it gives a computer-only battle here was not played.
+- `$0343` is the title demo number: the script (`$C2:0C2E`) sets 1, 2 and 3 in turn while the title sits idle, and
+  demo 2 is a battle where every player is the computer. While it is non-zero, battle set-up (`$C4:0481`) makes all
+  five players computers (state 2; 1 is a person, 0 is off), the clock reads 3:00 (`$C4:2DC5`), and `$C2:55A7` feeds
+  recorded pad bytes from `$D0:0000` for `$800` frames. Any button sets it to `$FF` (`$C2:55C4`) and returns to the
+  title. Written to 1 before a battle from the menu (Europe, Mesen), the round played itself with all five computers
+  on a 3:00 clock. Super Bomberman 5's never-set `$1D1C` does the same job there, so it is probably what is left of
+  a battle demo.
 
 ## Tools
 

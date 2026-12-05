@@ -33,7 +33,7 @@ game's own text (the title menu is in English: NORMAL GAME / BATTLE GAME / PASSW
 | `$035C` / `$035D` / `$0332` (+`$100`) | rider type 0-15 / rider slot 1 or 2 (0 = on foot) / rider family, 1 for items `$30-$37` and 2 for `$38-$3F` | `$C1:6417`, `$C1:63F9`, `$C2:41C8` |
 | `$0345` (+`$100`) | costume (item `$0F`): `$E8`-`$EF`, bit `$80` absorbs one hit; super attacks are off while it is set | `$C1:624F`, `$C2:43D3`, `$C2:112B` |
 | `$03E2` (+`$100`) | "tired" timer after a battle character's super attack, `$A0` = 160 ticks of 4 frames (about 640 frames); no new super attack until 0 | `$C2:447B` |
-| `$0340-$034B`, `$03D8` | player 1 power-ups: `$40` speed, `$41`/`$42` fire, `$43`, `$44` extra bombs, `$48-$4B` and `$D8` ability flags | `$C2:0540` |
+| `$0340-$034B`, `$03D8` | player 1 power-ups: `$40` speed, `$41`/`$42` fire, `$43` bomb type, `$44` extra bombs, `$48-$4B` and `$D8` ability flags (see Riders) | `$C2:0540` |
 
 ## The password
 
@@ -251,8 +251,8 @@ What each rider does. The Y button runs the table `$C2:465F` (16 entries of 3 by
 | 4 | `$C2:4691` (state `$C2:26E0`) | |
 | 5 | `$C2:46AF` (spawns `$C1:6A3F` when `$90` ≠ 0) | |
 | 6 | none | its bombs get the fire cap minus 1 (`$C2:5111`, cap `$C0:0B48`) |
-| 9 | none | acts as the `$48` ability (`$C2:48E5`) |
-| A | none | acts as the `$4A` and `$4C` abilities (`$C2:4345`, `$C0:52BE`, `$C2:193C`, `$C2:219F`, `$C2:33A9`) |
+| 9 | none | acts as the `$48` punch (`$C2:48E5`) |
+| A | none | acts as the `$4A` kick (`$C2:434F`); only `$C0:52BE` also treats it as `$4C` bomb pass, while `$C2:193C`, `$C2:219F`, `$C2:25EA`, `$C2:33A9` and `$C2:4EA1` treat it as without |
 | B | none | top speed (`$C2:2F44` → `$C0:0B50`) |
 | C | `$C2:47D3`: a row of bombs in the facing direction | |
 | D | `$C2:476C`: spawns `$C1:3238`, sound `$2B`, and uses up the rider (forced: gone after Y) | |
@@ -261,9 +261,16 @@ What each rider does. The Y button runs the table `$C2:465F` (16 entries of 3 by
 
 Y in play (Mesen, 1-1, each rider forced through its tile as above, player 1 turned to a free cell, Y pressed once):
 
-- **4: a dash.** Bomberman charges in the facing direction (player state `$C2:26E0` for about 8 frames). Down a lane
-  of 2 free cells he went from y `$30` to `$4F`, about 31 pixels in 8 frames, and stopped at the hard block; both
-  lanes tried ended at a block. Dashing into a dinosaur cost the rider and left the dinosaur unhurt.
+- **4: a dash.** Bomberman charges in the facing direction (player state `$C2:26E0`) at 4 pixels a frame (table
+  `$C2:2840`), about 4.5 times his walking speed on the mount. Y (`$C2:4691`) gives the dash `$58` = `$38`, 56 frames,
+  so at most 224 pixels or 14 cells; it ends at `$C2:2786` when the time runs out or a frame's move is blocked. Down a
+  lane of 2 free cells he went from y `$30` to `$4F` in 8 frames and stopped at the hard block. Across the open 1-8
+  boss arena he crossed 7 cells (x `$8D` to `$1F`) in 29 frames and stopped at the wall with 27 frames left, so in a
+  real lane the dash ends at the first block, wall, bomb or enemy. A bomb is a block to it: dashing at his own bomb
+  he stopped beside it, and the bomb stayed put until it went off. The dash state never runs the kick check
+  (`$C2:4307`), so it does not kick even with the kick ability; holding the direction through the dash kicks the
+  bomb only on the next frame, when he is walking again. Dashing into a dinosaur cost the rider and left
+  the dinosaur unhurt.
   ![Rider 4: facing down, then 2, 6 and 10 frames after Y](img/sb4/rider_34_dash.png)
 - **5: every soft block on the map burns.** Y spawns `$C1:6A3F` while `$90`, the soft-block count (counted at stage
   start by `$C4:189E`, lowered at `$C1:42D9`), is not 0. Flames break out on blocks all over the stage, one after
@@ -276,19 +283,50 @@ Y in play (Mesen, 1-1, each rider forced through its tile as above, player 1 tur
   ![Rider C with 5 bombs: facing down, then 6, 48 and 96 frames after Y](img/sb4/rider_3C_bombs.png)
 - **E: a fireball.** A flame flies down the facing lane (object `$C1:2CFF`) and ends as a white puff at the lane's
   end; it lasts as long as the lane is long (15 frames for 2 cells). One at a time: Y is refused while `$03C6` = 1
-  and works again once it is over. Fired at a dinosaur, it stopped there and the dinosaur was drawn faded for a
-  moment, then normal again; it lived.
+  and works again once it is over. It slows the enemy it reaches: the dinosaur's own code (`$C1:CB29`) looks for the
+  fireball's end puff on its cell (`$C1:CB4D`, the only such check in the game) and sets `$31` bit 0 with `$56` = `$F0`; `$C1:F703` counts `$56` down, blinking the
+  sprite every 8 frames, and `$C1:F2F8` lets it move only 1 frame in 8 meanwhile. In play the dinosaur crept about 15
+  pixels in 240 frames, where one not hit walked 1 pixel every 2 frames, then walked at full speed again. No kill, no
+  points. The check is shared: 67 calls reach it, from the common enemy walkers (`$C1:C96E`, `$C1:CA1A`, `$C1:EF59`)
+  and the enemy code at `$C4:75C7`-`$C4:A70D`. The enemies of 2-1 and 4-1 were slowed the same way, creeping 13 and
+  14 pixels in 224 frames against 64 and 89 without Y. Bosses are not: their code never calls `$C1:CB29`, and in 1-8
+  the fireball flew past the boss to the wall while it moved as it did without Y.
   ![Rider E: facing down, then 6, 16 and 32 frames after Y](img/sb4/rider_3E_fireball.png)
 - **F: music notes.** Dark notes with red flecks come out around the rider (object `$C1:2F21`, 46 frames here), one at
-  a time like E. Aimed at a dinosaur, the notes reached its cell, a white ring and then grey specks showed there, and
-  the dinosaur lived.
+  a time like E. Aimed at a dinosaur, the notes reached its cell and ended in a white ring and grey specks (their own
+  end graphics); the dinosaur's record stayed the same as in a run without Y. No enemy code checks for the notes.
   ![Rider F: facing down, then 6, 16 and 32 frames after Y](img/sb4/rider_3F_notes.png)
 - **D:** Bomberman jumps off, and the mount moves ahead a little and blows up in a big cross-shaped blast, which
   killed a dinosaur in one run and burned a soft block in another.
 
-Open: how far the dash goes in an open lane, and whether it kicks bombs or hurts other enemies; what E's and F's
-hits do to an enemy (no kill seen). The Y routines read so far (`$C2:4691`-`$C2:488F`) don't touch `$48`/`$4A`/`$4C`,
-so which of those is kick, punch or push stays open.
+Against another player (battle, player 2 moved in line): E halves player 2's speed (+`$E4` = 2 and +`$E6` = `$40`
+at `$C1:2ED0`, speed level 7 at `$C3:2C10`): it walked 1 pixel every 2 frames instead of 1 a frame, and the flag
+cleared about 272 frames after the hit. F makes player 2 dance in place (+`$C0` bit `$20` at `$C2:59BF`, then states
+`$C2:0D83` and `$C2:0DDC`): it turns to face the screen and dances for 198 frames, unable to move. Neither does
+damage. The Y routines (`$C2:4691`-`$C2:488F`) don't touch the ability flags below.
+
+**Power-up abilities.** Mapped from the code that drops a dead player's items (`$C2:3A17`, `$C2:537A`) and played
+with the flags written in:
+
+- `$4A`, item `$0E`: **kick.** `$C2:4307` runs every frame on foot; walking into a bomb (tile `$C900`) while holding
+  the direction sends it sliding (+`$1C` = 2, `$C2:43C4`), 2 pixels a frame, until something stops it. The bomb slid
+  4 cells to a soft block; with the flag clear it stayed put.
+- `$48`, item `$0D`: **punch.** Y next to a bomb (`$C2:48E1`, +`$1C` = 1 at `$C2:4943`) throws it 3 cells in a short
+  arc (about 15 frames), over a soft block if one is in the way; the fuse stops while it flies. Bomberman stands
+  still for about 10 frames.
+- `$D8`, item `$12`: **a shove.** Y lunges Bomberman about 14 pixels into the cell in front (`$C2:2216`, about 36
+  frames). A player there (`$C2:49DD`) flashes white and is stunned for 15 frames (`$C2:1F36`) but not moved. With a
+  bomb in front nothing happens, unless `$48` is held too: then the bomb is punched and he lunges into the freed cell.
+- `$49`, item `$07`: the glove (`$C2:3CFC`).
+- `$4B`, item `$0A`: walk through soft blocks (`$C2:4ECA`, `$C2:217D`); code only.
+- `$4C`, item `$0B`: walk over bombs (`$C2:4EA6`); code only. Picking up kick clears it and picking it up clears kick
+  (`$C1:62F5`, `$C1:6339`).
+- `$43`: the bomb type, copied into each bomb (`$C2:5122`).
+  - Type 1, item `$06`: **remote.** The bomb has an antenna and waits (`$C1:1F8C`, fuse held) until the owner presses
+    B (`$C1:37E9`); it went off the frame after B, 216 and 362 frames after it was laid, where a normal bomb goes off
+    at 127.
+  - Type 2, item `$02`, also forced by rider 3: **piercing.** The flame went on past a burning soft block
+    (`$C1:4065`), where a normal bomb's stopped at it.
 
 **Riders have no super attack.** The super attack belongs to the battle character in `$0322`: `$C2:43D3` returns
 at once while a costume is on (`$45` ≠ 0), then jumps through the table `$C2:43FB` on `$22 & 7`: character 0
@@ -384,10 +422,8 @@ absorbs one hit (`$C2:112B`), and the costume then flies off as item `$0F` (`$C2
   never caught one in play.
 - **Enemy names for the `$C4:6FAA` indices.** Not matched; a hook on `$C4:4882` and the enemy object's `$18` in
   each stage would give them.
-- **The power-up abilities.** `$43`, `$48-$4B` and `$D8` are set by the power-up codes, and rider A also stands in
-  for `$4C`. `$49` is the glove (`$C2:3CFC`); which of the others is kick, punch, push or remote was not mapped.
-- **Rider Y actions against enemies.** The dash's range in an open lane, and what the fireball (E) and the notes (F)
-  do to an enemy (see Riders).
+- **Power-up details.** Which of `$48` and `$D8` the game calls punch in its own text, the lunge's hit state on a
+  player (`$C2:1F36`), and the piercing bomb against a row of several soft blocks.
 - **Battle characters 5-7 and their names**, and the 2-player start on boss stages in play.
 - No sound test or other debug entry was found in the title, password or battle-menu input code; the rest
   of the game was not searched for button combinations.

@@ -2,6 +2,14 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.15.3 (2026-12-04)
+- Super Bomberman 4: the power-up abilities mapped and played (kick, punch, a shove, remote and piercing bombs),
+  the rider dash's range and how it meets bombs, and what the fireball and the notes riders do to enemies, bosses
+  and other players.
+- Super Bomberman 3: the all-computer battle is the title screen's battle demo.
+- Mega Bomberman 8 Player: the item borders' colour cycle, the line bomb and the burnt-item fire in play, and the
+  unused slide start shown to be a kick that relights the fuse.
+
 ## 2.15.2 (2026-12-04)
 - Mega Bomberman: the water ripple at the players' feet on battle stage 10, and the invincibility code tested
   against more enemies and a boss.

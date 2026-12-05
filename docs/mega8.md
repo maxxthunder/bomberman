@@ -127,8 +127,9 @@ not apply and there is nothing to fuzz. The retail RAM map in `mega.md` does not
   table at `$78`/`$70` (only useful when the program runs from RAM, as on a development kit) and restarts; `$280`
   turns the display off and executes `ILLEGAL` (`$4AFC`, a breakpoint trap).
 - **Sprite overflow hang**: `$1F8A` loops forever (`bra.b $1F92`) if more than 63 sprites are queued.
-- Palette 0 colour 8 is stepped through a colour cycle every frame (`$35DA`). No background cell uses it; bombs and
-  burning bricks are sprites on palette 0, so it is probably their flash (not checked).
+- Palette 0 colour 8 is stepped from blue to violet every frame (`$35DA`, an 8-frame cycle in RAM `$1A0`): it is the
+  flashing 1-pixel border of the item panels. Held at one colour in play, only the item borders stopped flashing;
+  lit bombs and burning bricks (background tiles written by `$2250` and `$2820`) were unchanged.
 - PAL: the driver is told the console is 50 Hz (`$40C`, VDP status bit 0, call `$D8014`), but the game itself counts
   fixed frames, so play would run at 5/6 speed on PAL. Not seen on a PAL machine.
 - No debug menu, button codes or locked content: the only pad reads are the splash's Start and the players'
@@ -145,7 +146,7 @@ random input on all 8 pads, once with two Team Players and once with two plain p
 |---|---|
 | routine-level candidates (entries that are not plain branch targets, plus gap runs) | 93 |
 | ran | 76 |
-| never ran but referenced: the 6-button and mouse readers (`$32A6`, `$337A`) and the empty-socket `rts` (`$34FC`) from the device table `$31D2` (no such devices in BizHawk's Team Player); line bomb `$20F6` and the flame effect `$256C`/`$2592` (called from the flame code `$2894` and 7 more), which random play did not trigger | 7 |
+| never ran but referenced: the 6-button and mouse readers (`$32A6`, `$337A`) and the empty-socket `rts` (`$34FC`) from the device table `$31D2` (no such devices in BizHawk's Team Player); line bomb `$20F6` and the burnt-item fire `$256C`/`$2592` (called from the flame code `$2894` and 7 more), which random play did not trigger; both run in play (below) | 7 |
 | never ran, boot code that runs before the coverage starts (`$28E`, `$35FC`, `$36DC`) or `#$2500, sr` immediates that only look like pointers | 5 |
 | exception handler `$200` (loops forever) | 1 |
 | **no reference anywhere** | 4 |
@@ -156,10 +157,19 @@ The 4 unreferenced pieces:
 - ★ `$30C`-`$360`: a **CPU-time meter**. It sets the backdrop colour (CRAM 0) to red (`$00E`), waits 16 `nop`s,
   sets it back to black, waits again and returns, the usual way to see on screen how much of a frame the code uses.
   Nothing calls it.
-- ★ `$22A4`-`$22D0`: a second way to start a sliding bomb: it sets the bomb's routine to `$22D2` (the slide the kick
-  uses), resets the fuse to 150 frames and snaps the position to the 48-unit cell grid. The kick code (`$16A8` and
-  3 copies) sets `$22D2` directly and keeps the fuse running, so this entry (a kick that relights the fuse?) is
-  unused.
+- ★ `$22A4`-`$22D0`: a second way to start a sliding bomb: it resets the fuse to 150 frames, stores the bomb's place
+  within its 48-unit cell for the slide, and falls straight into `$22D2`, the slide the kick uses. The kick code
+  (`$16A8` and 3 copies) sets `$22D2` directly and keeps the fuse running. Pointed at it 40 frames after laying, a
+  bomb slid in its layer's facing direction to the next brick and went off 150 frames later instead of 98: a kick
+  that relights the fuse.
+
+The two referenced routines random play missed, played with the power-ups written in:
+
+- Line bomb `$20F6`: A on a bomb you stand on (`$164E`) lays the rest of your bombs in a row in the facing direction
+  (table `$21C2`), one per free cell, until a brick; with 4 bombs it laid 2 more before the brick. A flame cell
+  in the way gets one bomb and ends the row (`$214E`, code only).
+- Burnt-item fire `$256C`/`$2592`: when a flame reaches a hidden item (`$286E`) the item is cleared and a fire sprite
+  burns on its cell for 55 frames (tiles from `$261E`).
 
 ## Input codes
 
