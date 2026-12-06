@@ -1590,5 +1590,21 @@
   "section": "cheat",
   "note": "The flag a boss's death sets, so nothing runs out or kills the player while it dies. Mesen cheat engine, all three versions: 1-1 stayed at 3:00 for 900 frames (2:45 without), a battle at 2:00 (1:50), and standing in his own bomb's blast he blinked for 120 frames and lived. Touching an enemy goes through the same routine: he stood on one for 400 frames and lived (Europe). Enemies still move and die. Game Genie: 6D9C-7DAC (beta 6D9B-770C) stops only the clock, 6DDB-8FFF only the fire death; together they match the RAM code. Enemy contact not tested.",
   "img": "boss_freeze_flag.png"
+ },
+ {
+  "code": "7E0368:D8",
+  "devices": {
+   "Pro Action Replay": "7E0368:D8 (eu) / 7E0368:E0 (jp)"
+  },
+  "effect": "Two blank rows under OPTIONS on the title menu: the 4th plays the staff roll, the 5th the ending",
+  "versions": [
+   "eu",
+   "jp"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "section": "cheat",
+  "note": "$0368 is the title menu's cursor limit; the menu sets it to 3 rows. Confirm on row 4 sets $0367 = $40 (scene $47, the staff roll), row 5 sets $50 (scene $7E, the ending); the handlers at $C6:8A64 are still there and the rows have no text. Mesen, written every frame from power-on: EU $1C8E $98-$D8, JP $A0-$E0 (JP rows sit 8 lower, hence E0), staff roll and ending start on both.",
+  "img": "cheat_7e0368.png"
  }
 ]

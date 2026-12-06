@@ -2,6 +2,16 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.15.4 (2026-12-05)
+- Super Bomberman 3: the script engine decoded; two cut rows on the title menu that start the staff roll and the
+  ending, with a code to reach them; the title battle demo pictured.
+- Super Bomberman 4: cheat codes for kick, punch, shove, remote and piercing bombs; the piercing bomb burning a
+  whole row of soft blocks; pictures of each ability and of two riders hitting another player.
+- Super Bomberman 5: the three rank titles read, and the arrow panels that push bombs.
+- Mega Bomberman 8 Player: pictures of the item border flash, the burning item and the fuse-relighting kick.
+- Bomberman '94: the water ring on battle stage 10.
+- Panic Bomber W: demo playback matches the recording frame for frame.
+
 ## 2.15.3 (2026-12-04)
 - Super Bomberman 4: the power-up abilities mapped and played (kick, punch, a shove, remote and piercing bombs),
   the rider dash's range and how it meets bombs, and what the fireball and the notes riders do to enemies, bosses

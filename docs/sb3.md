@@ -390,8 +390,9 @@ through a helper that returns one) and then compares it with a constant or a tab
 counter. It gets 42 hits, including both known codes: the title X counter (`$C1:6E4D`/`$C1:6ECD`) and the
 soft-reset check (`$C0:013A`). The rest are the pad driver, multitap detection (`$C0:F4EE`-`$C0:F50E`), "any
 button" checks (`$C1:1A9F`, `$C2:55B5`) and player movement in `$C4`. **No new button code in native code.**
-Menus run on the script VM, and its pad reads go through the VM's generic load. Scripts were not decoded, so a
-code hidden inside a script would not show up here.
+Menus run on the script VM, which reads the pads with its own ops (`$6F`-`$74`, table `$C2:11C5`). None of the
+98 pad tests in the scripts feeds a counter or a chain of compares, so the scripts hold no button code either
+(see the script VM below).
 
 ### Unset flags
 
@@ -465,8 +466,39 @@ Each code was checked in Mesen's cheat engine (`emu.addCheat`, `tools/sb3/par.lu
 | `7E2901:01` | full equipment at every stage start | EU: bombs 8, fire 8, speed 2, `$48D1`=7 at 1-1 | `DDDC-E7FD`: `$C4:03AB` `BEQ` -> branch of 0; 8/8/2/7 at 1-1 in EU, JP, beta |
 | `7E2902:01` | hard mode (enemies take one more hit) | EU: the flag holds. The effect itself was checked with 6514 in round 1 | `DDD8-7FAA`: `$C3:00B6` `BEQ` -> branch of 0; JP and beta enemies start with 2 HP instead of 1 (as with the PAR code) |
 | `7E6C6E:0B` / `0C` | pick stage 11 / 12 | Known, not re-run | none (no ROM form built) |
+| `7E0368:D8` (JP `7E0368:E0`) | two blank rows under OPTIONS: row 4 plays the staff roll, row 5 the ending | EU and JP, written every frame from power-on: both start from the title menu | none |
 
 No invincibility code: no tested-but-unset flag guards the death path, so there is nothing to point one at.
+
+## ★ The script VM and two cut menu rows
+
+Menus, the intro, the ending and the stage scripts run on a bytecode VM that looks like compiled C (push/pop,
+stack locals, switch tables, compares that leave -1/0).
+
+- **Run loop** `$C2:01DE`, step `$C2:02D3`. PC `$B0`-`$B2`, accumulator `$0FF1/$0FF2`, data and call stack at
+  `$7E:2000`. Ops `$01`-`$86` dispatch through `$C2:043C` (operand counts `$C2:08BC`); `FF nn` calls one of 205
+  natives (`$C2:054A`), `FE nn` yields (`$C2:07B1`), `FD nn` starts a native task (`$C2:07D2`).
+- **Pads**: ops `$6F`-`$74` pick a pad (or all of them) and test new, held or repeat bits through `$C2:11C5`.
+- **Scripts**: the scene table at `$C6:0000` (`$84` scenes) points to lists of event tables, each a run of
+  [key, pointer]. Following every entry, call, branch and switch gives 9,972 instructions with none undecodable,
+  and every byte from `$C6:0421` to the end of the scripts (`$C6:90CE`) is accounted for: no orphan script.
+
+**Two cut rows on the title menu.** The NORMAL GAME / BATTLE GAME / OPTIONS menu (scene `$81`) moves its cursor
+`$1C8E` in steps of `$10` up to a limit in `$0368`, which the menu always sets to 3 rows. Confirming any row stores
+the cursor minus `$88` in `$0367`, and the exit code at `$C6:8A64` still handles two values no row can give: `$40`
+starts scene `$47`, the staff roll, and `$50` starts scene `$7E`, the ending. With the limit raised (EU `$D8`, JP
+`$E0`, since the JP rows sit 8 pixels lower), Down goes past OPTIONS onto two blank rows: A on the fourth plays the
+staff roll and A on the fifth the whole ending, without playing the game. The cheat table above has the code.
+![Row 5 starts the ending (left), row 4 the staff roll (right)](img/sb3/menu_cut_rows.png)
+
+Smaller leftovers:
+- Scene `$7C` (the NORMAL GAME intro) has three handlers nothing calls (`$C6:5FAE`-`$C6:6129`, keys `$0B`-`$0D`),
+  and scene `$7E` one more (`$C6:8055`). Two of them read like a rotate-and-zoom viewer (d-pad turns and scales
+  a picture through native `$9E`, A exits). From the code only: nothing reaches them.
+- Scene `$82` is not named by any fixed scene change. Forced, it shows an empty bordered panel over a checked
+  background and goes back to the opening on a button press.
+- On the 1 PLAYER menu, A or Start on controller 2 sets `$034B` = 2 instead of 1 (`$C6:8934`), so story mode
+  seems to be playable from the second pad. From the code only.
 
 ## Unused sounds
 
@@ -522,6 +554,7 @@ In this game:
   title. Written to 1 before a battle from the menu (Europe, Mesen), the round played itself with all five computers
   on a 3:00 clock. Super Bomberman 5's never-set `$1D1C` does the same job there, so it is probably what is left of
   a battle demo.
+  ![A battle from the menu (left) and the same battle with $0343 = 1 (right), 363 frames in: every player is the computer, on a 3:00 clock](img/sb3/title_battle_demo.png)
 
 ## Tools
 

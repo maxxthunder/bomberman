@@ -408,6 +408,12 @@ Patches (IPS, built and checked against the ROM by `tools/pce94/mkpatch.py`):
   battle path that sets `$3BE0` (a search of the whole HuCard found none; one stage-10 run was played), and whether a
   `$3BB2` left at 1 by battle stage 10 could last into a later hub walk. Mega Bomberman keeps the readers but its
   routine for that stage is empty (`mega.md`).
+- The players do wade on that stage, silently: `$0B:B024`, called for each player at the end of the player set-up
+  (`$0A:9D7D`), acts only on map `$3A` and starts a task, `$0B:B058`, that draws an extra sprite at the player's
+  position with a frame picked from his facing, until he is gone. Played with battle stage 10 forced: it is a pale
+  water ring over his feet, covering his shadow, and it follows him as he walks. Besides the flag, `$09:B974` starts
+  two objects with 4-step tables (`$B9E8`, `$B9F0`), probably the water's animation (not played).
+  ![Battle stage 10: the ring over Bomberman's feet (left), and moved 32 pixels away to show his shadow under it (right)](img/pce94/battle10_water_ripple.png)
 
 ## ★ Unused text, translated
 

@@ -123,9 +123,8 @@ itself:
 - `[$AD]` = `$7F:F000` at `$00:EC31` and the bytes copied to `$7F:F000` at the first `$00:EC33` call (the game
   overwrites `$7F:F000` between `$00:EC20` and that first read).
 
-Both repeat the run: at demo frames 300 to 1000 the screens are pixel-identical to the recording, and the read
-pointer moves in step with the writer. At frame 150 the ROM-slot playback has the falling pair a few pixels lower
-(cause not looked at); it is back in step by frame 300.
+Both repeat the run frame for frame: the read pointer `[$AD]`, the player steps and the board match the recording at
+every frame from 0 to 320, and the screens at demo frames 300 to 1000 are pixel-identical.
 ![The unchanged demo, the recording and both playbacks at demo frame 600](img/pbw/demo_playback.png)
 
 ## ★ Cheat codes (Game Genie)

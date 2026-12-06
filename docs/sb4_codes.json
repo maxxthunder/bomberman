@@ -672,6 +672,81 @@
   "img": "cheat_7f202b.png"
  },
  {
+  "code": "7E034A:FF",
+  "devices": {
+   "Pro Action Replay": "7E034A:FF"
+  },
+  "effect": "Kick: walking into a bomb sends it sliding",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "section": "cheat",
+  "note": "Player 1's kick flag ($034A, item $0E; the pickup writes $FF). In 5-1 with the code on from the password screen, holding Left into a bomb sent it sliding 3 cells (bomb +$1C = 2, 2 pixels a frame) to the soft block; without the code it stayed put. Still $FF after a death, and the bomb slid again after the respawn. Game Genie: none; the ROM tests the flag once for every player record, so a branch patch would give it to the computer players as well.",
+  "img": "cheat_7e034a.png"
+ },
+ {
+  "code": "7E0348:FF",
+  "devices": {
+   "Pro Action Replay": "7E0348:FF"
+  },
+  "effect": "Punch: Y beside a bomb throws it 3 cells, over blocks",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "section": "cheat",
+  "note": "Player 1's punch flag ($0348, item $0D; the pickup writes $FF). In 5-1, Y beside a bomb with a soft block behind it threw it 3 cells in an arc, over the block ($0256 -> $025C); without the code Y did nothing. Game Genie: none; the ROM tests the flag once for every player record, so a branch patch would give it to the computer players as well.",
+  "img": "cheat_7e0348.png"
+ },
+ {
+  "code": "7E03D8:FF",
+  "devices": {
+   "Pro Action Replay": "7E03D8:FF"
+  },
+  "effect": "Shove: Y lunges into the cell in front and stuns a player there",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "section": "cheat",
+  "note": "Player 1's flag $03D8 (item $12; the pickup writes $FF). In a battle, Y with player 2 in front: Bomberman lunged into its cell and player 2 flashed and was stunned for 15 frames; without the code Y did nothing. Player 2 was placed in front by the test script. Game Genie: none; the ROM tests the flag once for every player record, so a branch patch would give it to the computer players as well.",
+  "img": "cheat_7e03d8.png"
+ },
+ {
+  "code": "7E0343:01",
+  "devices": {
+   "Pro Action Replay": "7E0343:01"
+  },
+  "effect": "Remote bombs: they wait until B",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "section": "cheat",
+  "note": "Player 1's bomb type ($0343, item $06). In 5-1 the bomb had an antenna, its fuse stopped, and it went off only on B (B at 230 frames after laying, flame 3 frames later); without the code it went off at about 130 frames. Game Genie: none; the ROM tests the flag once for every player record, so a branch patch would give it to the computer players as well.",
+  "img": "cheat_7e0343_01.png"
+ },
+ {
+  "code": "7E0343:02",
+  "devices": {
+   "Pro Action Replay": "7E0343:02"
+  },
+  "effect": "Piercing bombs: the flame goes on past a soft block",
+  "versions": [
+   "JP"
+  ],
+  "status": "new",
+  "verified": "mesen",
+  "section": "cheat",
+  "note": "Player 1's bomb type ($0343, item $02). Checked in 5-1 together with 7E0344:02 (more fire, so the flame reaches past the block): the flame burned the soft block beside the bomb and went on 2 cells to the wall, where with only 7E0344:02 it stopped at the block. Game Genie: none; the ROM tests the flag once for every player record, so a branch patch would give it to the computer players as well.",
+  "img": "cheat_7e0343_02.png"
+ },
+ {
   "code": "C358B2A8 C358B35F (or C358B2D8 C358B35F) on slot 38",
   "effect": "Two cut World 5 stages, between 5-4 and 5-5, with their own layout",
   "versions": [

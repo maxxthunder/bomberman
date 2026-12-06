@@ -304,6 +304,8 @@ at `$C1:2ED0`, speed level 7 at `$C3:2C10`): it walked 1 pixel every 2 frames in
 cleared about 272 frames after the hit. F makes player 2 dance in place (+`$C0` bit `$20` at `$C2:59BF`, then states
 `$C2:0D83` and `$C2:0DDC`): it turns to face the screen and dances for 198 frames, unable to move. Neither does
 damage. The Y routines (`$C2:4691`-`$C2:488F`) don't touch the ability flags below.
+![Rider E against player 2: top without Y, bottom with Y, every 16 frames; the hit player walks at half speed](img/sb4/rider_3E_player.png)
+![Rider F against player 2: top without Y, bottom with Y, up to 64 frames after; the hit player dances in place](img/sb4/rider_3F_player.png)
 
 **Power-up abilities.** Mapped from the code that drops a dead player's items (`$C2:3A17`, `$C2:537A`) and played
 with the flags written in:
@@ -311,12 +313,15 @@ with the flags written in:
 - `$4A`, item `$0E`: **kick.** `$C2:4307` runs every frame on foot; walking into a bomb (tile `$C900`) while holding
   the direction sends it sliding (+`$1C` = 2, `$C2:43C4`), 2 pixels a frame, until something stops it. The bomb slid
   4 cells to a soft block; with the flag clear it stayed put.
+  ![Walking into a bomb: top without kick, bottom with kick, 0, 6, 12 and 24 frames on](img/sb4/power_kick.png)
 - `$48`, item `$0D`: **punch.** Y next to a bomb (`$C2:48E1`, +`$1C` = 1 at `$C2:4943`) throws it 3 cells in a short
   arc (about 15 frames), over a soft block if one is in the way; the fuse stops while it flies. Bomberman stands
   still for about 10 frames.
+  ![Y beside a bomb with a soft block behind it: top without punch, bottom with punch, every 4 frames](img/sb4/power_punch.png)
 - `$D8`, item `$12`: **a shove.** Y lunges Bomberman about 14 pixels into the cell in front (`$C2:2216`, about 36
   frames). A player there (`$C2:49DD`) flashes white and is stunned for 15 frames (`$C2:1F36`) but not moved. With a
   bomb in front nothing happens, unless `$48` is held too: then the bomb is punched and he lunges into the freed cell.
+  ![Y facing player 2: top without the shove, bottom with it, every 4 frames](img/sb4/power_shove.png)
 - `$49`, item `$07`: the glove (`$C2:3CFC`).
 - `$4B`, item `$0A`: walk through soft blocks (`$C2:4ECA`, `$C2:217D`); code only.
 - `$4C`, item `$0B`: walk over bombs (`$C2:4EA6`); code only. Picking up kick clears it and picking it up clears kick
@@ -325,8 +330,13 @@ with the flags written in:
   - Type 1, item `$06`: **remote.** The bomb has an antenna and waits (`$C1:1F8C`, fuse held) until the owner presses
     B (`$C1:37E9`); it went off the frame after B, 216 and 362 frames after it was laid, where a normal bomb goes off
     at 127.
-  - Type 2, item `$02`, also forced by rider 3: **piercing.** The flame went on past a burning soft block
-    (`$C1:4065`), where a normal bomb's stopped at it.
+    ![Top a normal bomb, bottom a remote bomb, at the same moments after laying: the normal one goes off on its fuse, the remote only after B](img/sb4/power_remote.png)
+  - Type 2, item `$02`, also forced by rider 3: **piercing.** The flame burns every soft block in its path and goes on
+    to the end of its range; only a hard block stops it. In the flame loop (`$C1:403A`) a soft block (`$C1:4107`) or
+    a burning one (`$C1:4065`) ends a normal flame, while type 2 jumps on to `$C1:40E5` and spends one step of range.
+    With fire 6 along a top row of 4 soft blocks, a gap and one more block, a normal bomb burned 1 block and a
+    piercing bomb all 5.
+    ![The same battle row 128, 140, 152 and 168 frames after laying: a normal bomb (top) burns one soft block, a piercing bomb (bottom) burns all five](img/sb4/power_pierce.png)
 
 **Riders have no super attack.** The super attack belongs to the battle character in `$0322`: `$C2:43D3` returns
 at once while a costume is on (`$45` ≠ 0), then jumps through the table `$C2:43FB` on `$22 & 7`: character 0
@@ -422,8 +432,8 @@ absorbs one hit (`$C2:112B`), and the costume then flies off as item `$0F` (`$C2
   never caught one in play.
 - **Enemy names for the `$C4:6FAA` indices.** Not matched; a hook on `$C4:4882` and the enemy object's `$18` in
   each stage would give them.
-- **Power-up details.** Which of `$48` and `$D8` the game calls punch in its own text, the lunge's hit state on a
-  player (`$C2:1F36`), and the piercing bomb against a row of several soft blocks.
+- **Power-up details.** Which of `$48` and `$D8` the game calls punch in its own text, and the lunge's hit state on a
+  player (`$C2:1F36`).
 - **Battle characters 5-7 and their names**, and the 2-player start on boss stages in play.
 - No sound test or other debug entry was found in the title, password or battle-menu input code; the rest
   of the game was not searched for button combinations.
@@ -613,6 +623,14 @@ English ROM where marked:
 | `C2AEE8:E2` + `C2AEE9:16` | password **5858** starts filler 5-8 (index 39) | JP: `$0092`=39 | `34C3-84D8` `F1C3-8408`: JP and EN `$0092`=39 |
 | `7E0274:01` | pause without the PAUSE! label | JP and EN | `6DD1-E7D9` (`$C1:076C` `BNE` -> `BRA`): JP and EN |
 | `7F202B:0A` / `0B` | stage 11 / 12 at the select | Known, not re-run | none (no ROM form built) |
+| `7E034A:FF` | kick: walking into a bomb sends it sliding | JP: from the password screen into 5-1, the bomb slid 3 cells to a soft block (none without the code); again after a death | none |
+| `7E0348:FF` | punch: Y beside a bomb throws it 3 cells, over blocks | JP: 5-1, the bomb flew over the soft block behind it (Y did nothing without the code) | none |
+| `7E03D8:FF` | shove: Y lunges into the next cell and stuns a player there | JP: battle, player 2 in front flashed and was stunned for 15 frames (Y did nothing without the code) | none |
+| `7E0343:01` | remote bombs: they wait until B | JP: 5-1, the bomb with an antenna waited 230 frames and went off on B (about 130 frames without the code) | none |
+| `7E0343:02` | piercing bombs: the flame goes past a soft block | JP: 5-1 with `7E0344:02` for more fire, the flame went 2 cells past the burning block (stopped at it with `7E0344:02` alone) | none |
+
+The ability codes have no Game Genie form: the ROM tests each flag once for every player, so a patch would give
+the ability to the computer players too.
 
 The two filler codes rewrite table slots 38/39, which hold 7777 and 4622. Both are caught as special codes before
 the table is searched, so the slots were dead.

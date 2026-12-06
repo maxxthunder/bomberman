@@ -555,7 +555,7 @@ sweep and logged every nonzero write with its PC. The ones that matter, each set
 | **`$0E23`** | `$C4:2D31` (right after the `$6253` check), `$C5:0460` | **nothing**: only `STZ` at `$C5:0404` | **invincible and the stage clock stops**: `$C5:0460` skips the clock tick (`$0E1C-$0E1E`) while `$0E23`, `$0E20` or `$0E21` is nonzero. Same address in all three ROMs. It is Super Bomberman 3's boss-dead freeze, which that game sets when a boss dies | ★ New |
 | `$0E20`/`$0E21` | `$C5:041A`, `$C3:4C36` | a countdown (`DEC $0E20`) | a clock-stop timer; `$0E21`=1 held the clock to one second in 300 frames | reachable |
 | **`$6258`** | `$C5:3FAD`; saved per file (`$C0:491C`), loaded at `$C0:49DE` | the certificate script, `7B 58 62` (INC) at `$C6:E08F`, only when the clear rate is 100 and `$6258` is 0 | a per-file **100% flag**. When set (outside Battle) the soft-block item lists come from the second half of the table at `$C4:E5C7` (room index + 155). Holding it with PAR changed nothing visible at the start of 1-1, 2-1 and 5-1 (soft blocks are random anyway). The certificate's うらめん ("back side") comments below go with it | ★ New (item effect not verified in play) |
-| `$0F64` | `$C5:1FC8` | the native at `$C0:450D` (=2) | held at 2 in 1-1 for 900 frames: no visible change | unclear |
+| `$0F64` | `$C5:1FC8`, `$C5:2278` | the natives at `$C0:450D` (fixed arrows) and `$C1:5468` (turning arrows), both =2; cleared each room (`$C5:1365`) | **the arrow panels**: while set, a bomb resting on an arrow tile (`$1BB2`) is sent off that way like a kick (`$C5:2257`). Used on battle stage 7 (rooms `$8C`-`$8F`) and Normal 4-10 to 4-13 (`$43`-`$46`). In room `$8C` bombs on the arrows were pushed; in 1-1 there are no arrow tiles, so holding it there did nothing | identified |
 | `$1FF3` | `$C3:4BCA` | `$C3:4C13` (the clock item's freeze) | set and cleared within each frozen enemy's step; holding it alone does nothing visible | identified |
 | `$1D1F` | `$C5:680F` | orphan `$C5:6934` | lookup table empty, so no effect is possible | dead (above) |
 | `$6254` | `$C4:2908` | script (`$C2:1AF1`) in the Normal menu; 0719 on Caravan | boss-rush full power (round 1) | Known |
@@ -580,14 +580,17 @@ messages through a VRAM/CGRAM snapshot taken in Mesen (21 scenes). The undrawn o
 zone-map maps (the sweep never played the cutscenes) whose fonts are in no snapshot, so they render as junk and
 could not be read. The readable block is the certificate (認定状):
 
-- Table 4 `$64`-`$85`: the rank titles, each + ボンバー: あかちゃん (baby), だざだ? (unclear), へなへな (feeble),
-  チキン (chicken), リーダー (leader), グッド (good), よわよわ (weakling), はやどき? (unclear), ボスキラー (boss
+- Table 4 `$64`-`$85`: the rank titles, each + ボンバー: あかちゃん (baby), ださださ (totally lame), へなへな (feeble),
+  チキン (chicken), リーダー (leader), グッド (good), よわよわ (weakling), はやどき (rushed through?), ボスキラー (boss
   killer), おみごと (splendid), へろへろ (worn out), つわもの (veteran), あまちゅあ (amateur), まあまあ (so-so),
   そろそろ (getting there), いまいち (not quite), ちゃくじつ (steady), よくばり (greedy), いじん (great man),
   へんじん (oddball), たつじん (expert), がまん (patient), ぎりぎり (just made it), ビクトリー (victory),
-  バッドエンド (bad end), まぬー? (unclear), パーフェクト (perfect), こんじょう (guts), しゅうさい (prodigy), めいじん
+  バッドエンド (bad end), まぬー (dimwit?), パーフェクト (perfect), こんじょう (guts), しゅうさい (prodigy), めいじん
   (master), てんさい (genius), せんにん (sage), かみさま (god). Only あかちゃん was drawn in our runs; the rest
-  depend on the clear rate and route, so they are not unused.
+  depend on the clear rate and route, so they are not unused. The certificate script (`$C6:E120`-`$C6:E449`) gives
+  ださださ for a clear rate under 5% (but not 0), はやどき for under 25% with boss 9 or 10 beaten (an ending reached
+  in a hurry), and まぬー for 100% when the last Normal room entered (`$1046`) is `$70`, the bad-ending boss; any
+  other 100% gets パーフェクト.
 - `$8A`-`$A8`: the comment lines, e.g. クリアするのに10ねんかかりそう ("looks like clearing it will take you 10
   years"), ボスとたたかってないぜ！にげたな ("you haven't fought the bosses, you ran away!"),
   ラストがバッドエンドなんてわらっちゃうね ("ending on the bad ending, that's a laugh"),
@@ -698,7 +701,7 @@ colon) on unpatched ROMs, and added to `sb5_codes.json` with `section: "cheat"`:
 
 ### Not verified (round 3)
 
-- What `$6258` changes in play (the item lists), and `$0F64`: set in Mesen, no visible change.
+- What `$6258` changes in play (the item lists): set in Mesen, no visible change.
 - The soft-reset combo `$C0:0AFC` never runs (nothing reaches it); read only.
 - Table 6 `$74`: no screen with its graphics found. The debug menu text `$F1`-`$F5`: its font (set 6/3) is never
   loaded. The three table-driven stores of the graphics group (`STA $0AE7`) can't load it either: `$C1:09C0` runs

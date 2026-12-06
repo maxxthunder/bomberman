@@ -130,6 +130,7 @@ not apply and there is nothing to fuzz. The retail RAM map in `mega.md` does not
 - Palette 0 colour 8 is stepped from blue to violet every frame (`$35DA`, an 8-frame cycle in RAM `$1A0`): it is the
   flashing 1-pixel border of the item panels. Held at one colour in play, only the item borders stopped flashing;
   lit bombs and burning bricks (background tiles written by `$2250` and `$2820`) were unchanged.
+  ![Left normal, right with colour 8 held: only the item borders change](img/mega8/item_border_flash.png)
 - PAL: the driver is told the console is 50 Hz (`$40C`, VDP status bit 0, call `$D8014`), but the game itself counts
   fixed frames, so play would run at 5/6 speed on PAL. Not seen on a PAL machine.
 - No debug menu, button codes or locked content: the only pad reads are the splash's Start and the players'
@@ -162,6 +163,7 @@ The 4 unreferenced pieces:
   (`$16A8` and 3 copies) sets `$22D2` directly and keeps the fuse running. Pointed at it 40 frames after laying, a
   bomb slid in its layer's facing direction to the next brick and went off 150 frames later instead of 98: a kick
   that relights the fuse.
+  ![Top a bomb left alone, bottom the same bomb sent to $22A4: it slides to the brick and goes off later](img/mega8/relight_kick.png)
 
 The two referenced routines random play missed, played with the power-ups written in:
 
@@ -170,6 +172,7 @@ The two referenced routines random play missed, played with the power-ups writte
   in the way gets one bomb and ends the row (`$214E`, code only).
 - Burnt-item fire `$256C`/`$2592`: when a flame reaches a hidden item (`$286E`) the item is cleared and a fire sprite
   burns on its cell for 55 frames (tiles from `$261E`).
+  ![A flame reaching a hidden item: the item burns, 8 frames apart](img/mega8/item_burn.png)
 
 ## Input codes
 

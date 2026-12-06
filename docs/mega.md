@@ -417,7 +417,8 @@ widened by the operand size; `lea`/`move.l #` bases count as records written thr
     player set-up (`$1E24`), it starts a task (`$BD14`) that gives each player an extra sprite following him, its
     frame picked from his facing. Played from a battle stage 10 state: it is a dark-blue water ripple drawn over his
     feet, covering his shadow, three frames (`D3`-`D5`, about 10 frames each) whether he stands or walks. So this
-    game does show the player wading on that stage, without the footstep sound.
+    game does show the player wading on that stage, without the footstep sound. '94 does the same from `$0B:B024`
+    and `$0B:B058`, with a paler ring (`pce94.md`).
     ![Battle stage 10: the ripple over Bomberman's feet (left), and moved 32 pixels away to show it alone (right)](img/mega/battle10_water_ripple.png)
   - In '94 the footstep gate (`$3BE0`, this game's `$A93C`) is never opened in battle, so even there the water
     footstep went unheard in play: see [`pce94.md`](pce94.md), Unused sounds.
