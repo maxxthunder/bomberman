@@ -409,11 +409,15 @@ Patches (IPS, built and checked against the ROM by `tools/pce94/mkpatch.py`):
   `$3BB2` left at 1 by battle stage 10 could last into a later hub walk. Mega Bomberman keeps the readers but its
   routine for that stage is empty (`mega.md`).
 - The players do wade on that stage, silently: `$0B:B024`, called for each player at the end of the player set-up
-  (`$0A:9D7D`), acts only on map `$3A` and starts a task, `$0B:B058`, that draws an extra sprite at the player's
-  position with a frame picked from his facing, until he is gone. Played with battle stage 10 forced: it is a pale
-  water ring over his feet, covering his shadow, and it follows him as he walks. Besides the flag, `$09:B974` starts
-  two objects with 4-step tables (`$B9E8`, `$B9F0`), probably the water's animation (not played).
+  (`$0A:9D7D`), acts only on map `$3A` (`$B7`; battle maps are `$31` + stage, so stage 10 alone; story rooms only reach `$30`; it has no other caller)
+  and starts a task, `$0B:B058`, that draws an extra sprite at the player's position every frame until he is gone.
+  Played with battle stage 10 forced: it is a pale water ring over his feet, covering his shadow, on both players,
+  standing or walking (nothing checks for water or movement). It loops sprite frames `$D2`, `$D3`, `$D4`, 15 frames
+  each, from the animation script `$1B:8E8F`. The water floor is animated separately: `$09:B974`, stage 10's start
+  routine (pointer at `$09:A18A`), starts two objects that copy tiles from `$B9E8` and `$B9F0` into video memory
+  every 8 frames, four images in a loop, over the whole arena.
   ![Battle stage 10: the ring over Bomberman's feet (left), and moved 32 pixels away to show his shadow under it (right)](img/pce94/battle10_water_ripple.png)
+  ![The ring's three frames](img/pce94/battle10_ring_frames.png)
 
 ## ★ Unused text, translated
 

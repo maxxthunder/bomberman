@@ -706,14 +706,14 @@
   "devices": {
    "Pro Action Replay": "7E03D8:FF"
   },
-  "effect": "Shove: Y lunges into the cell in front and stuns a player there",
+  "effect": "Shove: Y lunges into the cell in front and knocks a player there back",
   "versions": [
    "JP"
   ],
   "status": "new",
   "verified": "mesen",
   "section": "cheat",
-  "note": "Player 1's flag $03D8 (item $12; the pickup writes $FF). In a battle, Y with player 2 in front: Bomberman lunged into its cell and player 2 flashed and was stunned for 15 frames; without the code Y did nothing. Player 2 was placed in front by the test script. Game Genie: none; the ROM tests the flag once for every player record, so a branch patch would give it to the computer players as well.",
+  "note": "Player 1's flag $03D8 (item $12; the pickup writes $FF). In a battle, Y with player 2 in front: Bomberman lunged into its cell and player 2 flashed and was knocked back 4 pixels a frame for about 15 frames ($C2:1F36), one cell to the next soft block; without the code Y did nothing. Player 2 was placed in front by the test script. Game Genie: none; the ROM tests the flag once for every player record, so a branch patch would give it to the computer players as well.",
   "img": "cheat_7e03d8.png"
  },
  {

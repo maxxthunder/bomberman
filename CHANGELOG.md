@@ -2,6 +2,14 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.15.5 (2026-12-12)
+- Super Bomberman 3: Game Genie codes and the beta for the hidden title-menu rows; story mode from controller 2;
+  the unused Mode 7 saucer viewers and spinning star run; the actor scripts decoded; debug breaks and the unreachable
+  scene $82 explained.
+- Super Bomberman 4: the shove knocks a player back up to 3 cells; the glove and "P" item icons.
+- Panic Bomber W: the two-head clear code in VS mode, after a password and a reset.
+- Bomberman '94: the water ring's three frames and the animated water floor on battle stage 10.
+
 ## 2.15.4 (2026-12-05)
 - Super Bomberman 3: the script engine decoded; two cut rows on the title menu that start the staff roll and the
   ending, with a code to reach them; the title battle demo pictured.

@@ -152,7 +152,14 @@ Without the piece codes, a round password resets `$37CC` to 0, so the character 
 line of same-coloured heads when it reaches that count. In Story only player 1's board takes `$37C4`; the COM's
 board gets 3 (`$81:BFF3`). With the same input, 9 runs of 2 cleared with the code and none without. `$37C4` is I-RAM
 and keeps the value through a soft reset: with the code removed and the console reset, a 4-player VS still gave all
-four boards 2 (in VS every board takes `$37C4`). Not tried from power-on.
+four boards 2 (in VS every board takes `$37C4`). Only three places write `$37C4`: the power-on defaults (`$80:86E0`,
+3), this round-1 password handler (3, or 2 with the code) and another password entry (`$80:CC8E`, 4). A new game
+without a password writes nothing and uses what is there, so the code only acts once 0003 (or another round-1
+password) has been entered. On power-on the game finds RAM without its signature (a copy of the ROM title at
+`$00:37A0`) and `$80:8666` writes the defaults, so a power cycle brings back 3; a reset keeps the 2. So the way to
+get two-head clears in VS is: code on, password 0003, then reset (or leave Story) and start a VS match. Every board
+then clears pairs; one 4-player match gave 30 two-head clears and 1 of three.
+![Two-head clears on all four boards in a 4-player VS](img/pbw/two_head_clear_vs.png)
 ![D4A3-A4D4: two white heads in player 1's board clear](img/pbw/cheat_d4a3_a4d4_two_heads_clear.png)
 
 Open:

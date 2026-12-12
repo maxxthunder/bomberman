@@ -688,13 +688,13 @@
   "devices": {
    "Game Genie": "D4A3-A4D4"
   },
-  "effect": "Two same-coloured heads in a line clear instead of three, on player 1's board in Story.",
+  "effect": "Two same-coloured heads in a line clear instead of three, on player 1's board in Story after password 0003; on every board in VS after that.",
   "versions": [
    "jp"
   ],
   "status": "new",
   "verified": "mesen",
-  "note": "File $4BE8 ($00:CBE8): 03 -> 02, the operand of LDA #$0003 / STA $37C4 in the round-1 password handler ($00:CBD5). A board's set-up ($81:BFEA) copies $37C4 into its clear count $C5,X, and the line check ($81:95EA, run on the SA-1) clears a line of same-coloured heads when it reaches that count. In Story the COM's board gets 3 instead ($81:BFF3). Mesen's cheat engine on the unpatched ROM, from a reset, password 0003, the same input with and without the code: player 1's count 2, the COM's 3; 9 runs of 2 cleared with the code, none without. $37C4 is I-RAM and keeps the value through a soft reset: with the code removed and the console reset, a 4-player VS still gave all four boards 2 (in VS every board takes $37C4). Not tried from power-on; a new game without a password was not checked.",
+  "note": "File $4BE8 ($00:CBE8): 03 -> 02, the operand of LDA #$0003 / STA $37C4 in the round-1 password handler ($00:CBD5). A board's set-up ($81:BFEA) copies $37C4 into its clear count $C5,X, and the line check ($81:95EA, run on the SA-1) clears a line of same-coloured heads when it reaches that count. In Story the COM's board gets 3 instead ($81:BFF3). Mesen's cheat engine on the unpatched ROM, from a reset, password 0003, the same input with and without the code: player 1's count 2, the COM's 3; 9 runs of 2 cleared with the code, none without. $37C4 is I-RAM and keeps the value through a soft reset: with the code removed and the console reset, a 4-player VS still gave all four boards 2 (in VS every board takes $37C4). A new game without a password keeps 3: nothing but the power-on defaults ($80:86E0) and the password handlers ($80:CBEA, $80:CC8E) write $37C4. Power-on brings back 3 (the RAM signature check fails and $80:8666 writes the defaults). Code on, password 0003, then a 4-player VS: all four boards 2, 30 two-head clears in one match.",
   "section": "cheat",
   "img": "cheat_d4a3_a4d4_two_heads_clear.png"
  },

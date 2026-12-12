@@ -378,6 +378,13 @@ naming:
 - **Actor script commands.** `$C2:1541`-`$C2:1861` are about 15 small handlers that read their arguments through
   `($B8)` and return to the VM's argument loop (`$C2:14F4`/`$C2:14F8`). They are the commands of the actor script
   engine (`$C2:12C4`), whose 64-entry table is at `$80:B01B`; op `$14` (`$C2:1802`) is its sound request.
+  Each actor's script pointer is `$105B/$1073,X` (bank `$80`); the commands cover animation
+  (`$06`), waits (`$15`), moves (position, speed, acceleration, orbit), branches and jumps (`$2F`-`$34`), loops
+  (`$20`/`$29`), child actors (`$01`), native calls (`$35`) and ends (`$00`/`$1F`/`$37`); 16 slots are `BRK`. The only
+  script pointers are in 227 actor-type records at `$80:B0A2`, and 1,403 instructions are reachable from them. Nine
+  types nothing creates (`$0B`, `$12`, `$61`, `$76`, `$80`, `$81`, `$94`, `$95`, `$9E`) and a few orphan scripts
+  (`$80:B98A`, `$CD0E`, `$CD9B`, `$C8D5`-`$C921`, `$CBB9`) are small variants of live ones; the three tried in Mesen
+  showed nothing new. Static apart from those three.
 - The rest are one-instruction stubs (`RTL`, `NOP / RTS` at `$C2:631A`) and alternate entry points into live
   routines.
 
@@ -466,7 +473,7 @@ Each code was checked in Mesen's cheat engine (`emu.addCheat`, `tools/sb3/par.lu
 | `7E2901:01` | full equipment at every stage start | EU: bombs 8, fire 8, speed 2, `$48D1`=7 at 1-1 | `DDDC-E7FD`: `$C4:03AB` `BEQ` -> branch of 0; 8/8/2/7 at 1-1 in EU, JP, beta |
 | `7E2902:01` | hard mode (enemies take one more hit) | EU: the flag holds. The effect itself was checked with 6514 in round 1 | `DDD8-7FAA`: `$C3:00B6` `BEQ` -> branch of 0; JP and beta enemies start with 2 HP instead of 1 (as with the PAR code) |
 | `7E6C6E:0B` / `0C` | pick stage 11 / 12 | Known, not re-run | none (no ROM form built) |
-| `7E0368:D8` (JP `7E0368:E0`) | two blank rows under OPTIONS: row 4 plays the staff roll, row 5 the ending | EU and JP, written every frame from power-on: both start from the title menu | none |
+| `7E0368:D8` (JP and beta `7E0368:E0`) | two blank rows under OPTIONS: row 4 plays the staff roll, row 5 the ending | EU, JP and beta, written every frame from power-on: both start from the title menu. The ending also uses `$0368`, so with the code still on it stops at its first scene | EU `2663-E7FB` `2666-549C` `266D-87BC` `2667-8DFC` (JP `3D6C-E4FB` `3D64-54BC` `3D6C-572C` `3D62-5D9C`, beta `3D68-EDBB` `3D67-5FFC` `3D68-549C` `3D62-542C`): the four `LDA #$B8` (`#$C0`) before `STA $0368` in the menu script load `$D8` (`$E0`); the ending plays through on all three |
 
 No invincibility code: no tested-but-unset flag guards the death path, so there is nothing to point one at.
 
@@ -487,18 +494,32 @@ stack locals, switch tables, compares that leave -1/0).
 `$1C8E` in steps of `$10` up to a limit in `$0368`, which the menu always sets to 3 rows. Confirming any row stores
 the cursor minus `$88` in `$0367`, and the exit code at `$C6:8A64` still handles two values no row can give: `$40`
 starts scene `$47`, the staff roll, and `$50` starts scene `$7E`, the ending. With the limit raised (EU `$D8`, JP
-`$E0`, since the JP rows sit 8 pixels lower), Down goes past OPTIONS onto two blank rows: A on the fourth plays the
+and beta `$E0`, since their rows sit 8 pixels lower), Down goes past OPTIONS onto two blank rows: A on the fourth plays the
 staff roll and A on the fifth the whole ending, without playing the game. The cheat table above has the code.
 ![Row 5 starts the ending (left), row 4 the staff roll (right)](img/sb3/menu_cut_rows.png)
 
 Smaller leftovers:
-- Scene `$7C` (the NORMAL GAME intro) has three handlers nothing calls (`$C6:5FAE`-`$C6:6129`, keys `$0B`-`$0D`),
-  and scene `$7E` one more (`$C6:8055`). Two of them read like a rotate-and-zoom viewer (d-pad turns and scales
-  a picture through native `$9E`, A exits). From the code only: nothing reaches them.
-- Scene `$82` is not named by any fixed scene change. Forced, it shows an empty bordered panel over a checked
-  background and goes back to the opening on a button press.
-- On the 1 PLAYER menu, A or Start on controller 2 sets `$034B` = 2 instead of 1 (`$C6:8934`), so story mode
-  seems to be playable from the second pad. From the code only.
+- **Unused Mode 7 viewers.** Scene `$7C` (the NORMAL GAME intro) has three handlers nothing calls (keys `$0B`-`$0D`,
+  `$C6:5FAE`-`$C6:6129`), and scene `$7E` (the ending) one more (`$C6:8055`). Run by pointing the script at them in
+  Mesen: `$C6:607A` shows the intro's flying saucer alone on a flat green backdrop, starting as a dot; Up and Down
+  zoom, Left and Right turn it, A goes back to the intro. `$C6:8055` is the same viewer over the ending's saucer
+  and starfield. `$C6:5FAE` draws a thin pink four-pointed star that Left and Right turn, with no way out.
+  `$C6:6029` leaves the screen black.
+  ![The intro saucer viewer, the star, the ending saucer viewer](img/sb3/unused_viewers.png)
+- **Scene `$82` has no way in.** No scene change names it, and none of the 19 that take their number from RAM can
+  produce it: their sources hold only battle scenes (`$4BFF`, `$4D`-`$79`), stages (`$035F`, `$0B`-`$46`), world-map
+  entries (`$290A`, up to `$47`), password results (`$5430`) or demo numbers (`$0367`). Forced, it shows an empty
+  bordered panel over a checked background and goes back to the opening on a button press. Scene `$0A`, a copy of
+  the world hubs, has no way in either.
+- **Debug breaks.** 58 error paths in the native code (banks `$C0`-`$C4`) end in `BRK #$EA`, and three script
+  natives (`$15`, `$21`: load the operand, then break; `$20`: break with the script's value) exist only to do the
+  same; no script calls them. The BRK handler (`$C0:F103`) steps the return address back one byte, so the `$EA`
+  runs as a `NOP` and the game carries on: on a retail console they do nothing, which suggests they were stops for
+  a development debugger. None of the 58 ran in any coverage run.
+- **Story mode from controller 2.** On the 1 PLAYER menu the script tests controller 2 alone after a confirm
+  (`$C6:893F`): if A or Start came from it, `$034B` = 2 instead of 1, and the stage starts with Black Bomberman
+  (player 2) alone, moved by controller 2; player 1's side of the status bar shows PUSH START (played on EU; JP and beta also set `$034B` = 2 and start Black Bomberman alone).
+  ![1-1 played from controller 2](img/sb3/story_controller2.png)
 
 ## Unused sounds
 

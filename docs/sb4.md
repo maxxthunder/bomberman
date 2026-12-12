@@ -314,14 +314,22 @@ with the flags written in:
   the direction sends it sliding (+`$1C` = 2, `$C2:43C4`), 2 pixels a frame, until something stops it. The bomb slid
   4 cells to a soft block; with the flag clear it stayed put.
   ![Walking into a bomb: top without kick, bottom with kick, 0, 6, 12 and 24 frames on](img/sb4/power_kick.png)
-- `$48`, item `$0D`: **punch.** Y next to a bomb (`$C2:48E1`, +`$1C` = 1 at `$C2:4943`) throws it 3 cells in a short
+- `$48`, item `$0D`: **punch** (a red boxing glove). Y next to a bomb (`$C2:48E1`, +`$1C` = 1 at `$C2:4943`) throws it 3 cells in a short
   arc (about 15 frames), over a soft block if one is in the way; the fuse stops while it flies. Bomberman stands
   still for about 10 frames.
   ![Y beside a bomb with a soft block behind it: top without punch, bottom with punch, every 4 frames](img/sb4/power_punch.png)
-- `$D8`, item `$12`: **a shove.** Y lunges Bomberman about 14 pixels into the cell in front (`$C2:2216`, about 36
-  frames). A player there (`$C2:49DD`) flashes white and is stunned for 15 frames (`$C2:1F36`) but not moved. With a
-  bomb in front nothing happens, unless `$48` is held too: then the bomb is punched and he lunges into the freed cell.
+- `$D8`, item `$12`: **a shove** (a "P" icon). Y lunges Bomberman about 14 pixels into the cell in front (`$C2:2216`,
+  about 36 frames). A player there (`$C2:49E2`) flashes white and is knocked back 4 pixels a frame in the lunge's
+  direction for about 15 frames (`$C2:1F36`, 12 steps on 3 frames in 4), up to 3 cells, stopped by blocks; he can't
+  lay bombs, use Y or kick meanwhile, but still dies in a flame, and he loses no items. Nothing else in the game
+  uses this state. With a bomb in front nothing happens, unless `$48` is held too: then the bomb is punched and he
+  lunges into the freed cell.
   ![Y facing player 2: top without the shove, bottom with it, every 4 frames](img/sb4/power_shove.png)
+  ![The shove knocking player 2 down one cell to the next soft block, every 4 frames](img/sb4/shove_push.png)
+- **Item names.** The game never writes these items' names: its only item list (MANIAC mode's item settings) shows
+  icons and counts. Item `$0D` is a red boxing glove and item `$12` a "P"; the cut debug menu (`$C4:6E6A`) has the
+  words PUNCH and PUSH, which fit them.
+  ![Item $0D (left) and item $12 (right)](img/sb4/item_icons_glove_p.png)
 - `$49`, item `$07`: the glove (`$C2:3CFC`).
 - `$4B`, item `$0A`: walk through soft blocks (`$C2:4ECA`, `$C2:217D`); code only.
 - `$4C`, item `$0B`: walk over bombs (`$C2:4EA6`); code only. Picking up kick clears it and picking it up clears kick
@@ -432,8 +440,6 @@ absorbs one hit (`$C2:112B`), and the costume then flies off as item `$0F` (`$C2
   never caught one in play.
 - **Enemy names for the `$C4:6FAA` indices.** Not matched; a hook on `$C4:4882` and the enemy object's `$18` in
   each stage would give them.
-- **Power-up details.** Which of `$48` and `$D8` the game calls punch in its own text, and the lunge's hit state on a
-  player (`$C2:1F36`).
 - **Battle characters 5-7 and their names**, and the 2-player start on boss stages in play.
 - No sound test or other debug entry was found in the title, password or battle-menu input code; the rest
   of the game was not searched for button combinations.
@@ -625,7 +631,7 @@ English ROM where marked:
 | `7F202B:0A` / `0B` | stage 11 / 12 at the select | Known, not re-run | none (no ROM form built) |
 | `7E034A:FF` | kick: walking into a bomb sends it sliding | JP: from the password screen into 5-1, the bomb slid 3 cells to a soft block (none without the code); again after a death | none |
 | `7E0348:FF` | punch: Y beside a bomb throws it 3 cells, over blocks | JP: 5-1, the bomb flew over the soft block behind it (Y did nothing without the code) | none |
-| `7E03D8:FF` | shove: Y lunges into the next cell and stuns a player there | JP: battle, player 2 in front flashed and was stunned for 15 frames (Y did nothing without the code) | none |
+| `7E03D8:FF` | shove: Y lunges into the next cell and knocks a player there back | JP: battle, player 2 in front flashed and was stunned for 15 frames (Y did nothing without the code) | none |
 | `7E0343:01` | remote bombs: they wait until B | JP: 5-1, the bomb with an antenna waited 230 frames and went off on B (about 130 frames without the code) | none |
 | `7E0343:02` | piercing bombs: the flame goes past a soft block | JP: 5-1 with `7E0344:02` for more fire, the flame went 2 cells past the burning block (stopped at it with `7E0344:02` alone) | none |
 
