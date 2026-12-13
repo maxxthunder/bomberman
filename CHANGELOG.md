@@ -2,6 +2,11 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.15.6 (2026-12-13)
+- Super Bomberman 5: two hidden button codes that turn entered passwords back on (battle stage select and zone map);
+  a debug stage select and its cheat code; a cut OPTION page on the title menu; controller 2 on the title; unused
+  script leftovers.
+
 ## 2.15.5 (2026-12-12)
 - Super Bomberman 3: Game Genie codes and the beta for the hidden title-menu rows; story mode from controller 2;
   the unused Mode 7 saucer viewers and spinning star run; the actor scripts decoded; debug breaks and the unreachable

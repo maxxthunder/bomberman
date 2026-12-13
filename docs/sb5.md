@@ -354,6 +354,14 @@ any value works. A sweep of every scene `$00`-`$B2` through `$6248` showed `$A0`
 | `$AD` | `$C6:0309` | Single-player level test | battle stage 1 layout, Normal HUD, two enemies, soft blocks |
 | `$AE` | `$C6:03B8` (the last entry; `$AF` would read `$FFFFFF`) | Single-player enemy test | one enemy, broken HUD; black screen about 10 s later |
 
+★ **New: scene `$0C` is a debug stage select** (`$C6:E4DF`/`$C6:E503`). It shows a stage number in the
+stage-name form (1001 = 1-1) on a blank screen: R +1, L +10, Select+R -1, Select+L -10, Start runs that room.
+Nothing in the game starts it (the writers of `$1031`, `$35C4`, `$1046`, `$1038` and `$6248` were all checked); the
+`$6248` sweep above ran it but showed only the blank screen. PAR `7E6248:0C` plus an option password reaches it
+(played with 5656: R twice, Start, stage 1-3).
+
+![7E6248:0C and 5656: the debug stage select, R twice, Start](img/sb5/cheat_7e6248_0c.png)
+
 Scenes `$AF` and up are past the table (junk). **Patch:** `patches/sb5_debug_rooms.ips` (retail;
 built and self-checked by `tools/sb5/make_ips.py`) adds three option passwords: **0172 → `$AC`,
 0173 → `$AD`, 0174 → `$AE`**. It copies the 10-entry table from `$C5:6875` to free space at
@@ -475,6 +483,18 @@ Mesen's code/data log doesn't record.
 - ★ **New: an unused object shift.** `$1CBD`/`$1CBE` are zeroed every frame (`$C0:4733`) and subtracted from the
   X/Y of every object of type `$11` or higher (`$C0:4743`); nothing sets them, so it looks like a camera-scroll
   correction no task uses. Forced in Mesen, sprites drift while it is held.
+- ★ **New: a cut OPTION page on the title menu.** The title script (`$C7:185B`) handles a third page, `$1036`=2,
+  that nothing sets: row 0 opens the PASSWORD screen (scene 7, `$C7:196D`) and rows 1 and 2 set `$6290` to 0 or 1
+  with sounds `$1002`/`$1003`, like the second row of the OPTION screen (scene `$0B`). It has no graphics of its
+  own: with PAR `7E1036:02` the window keeps the 1P/2P labels, and A on the top row opened PASSWORD.
+- ★ **New: the title menu reads controller 2.** `$C7:187C` takes A or Start from pad 2 alone; a 1P Normal game
+  started there sets `$1D25`=`$1D24`=2, so player 2 plays. (Read from the script.)
+- ★ **New: script leftovers.** Scene `$06` (`$C6:E699`) has only a window-wipe handler (event `$13`) that nothing
+  raises and no start handler. Five script blocks are never reached: an older 6-letter name entry at `$C6:D269`
+  (Up/Down cycle 82 symbols into `$7E:62E0`), four panel slides at `$C6:BA94`-`$C6:BBA2`, scene `$06`'s wipe, and two
+  good-ending leftovers (`$C6:EAFF` repeats `$C6:EC8C`; a fade at `$C6:F2BC`). The battle-stage switch has a 14th
+  case (`$C6:830A`, needs `7E6245:0E`) that replays stage 2's rooms. The rest of banks `$C6`/`$C7` outside the
+  scripts is tables and 48 KiB of tile graphics (`$C7:4000`-`$C7:FFFF`).
 - ★ **New: a second text-window mode.** Bit 0 of `$0341`, set only by the uncalled entry `$C0:0012`, makes the
   window drawer (`$C0:0115`) draw each window again `$20` columns earlier; forced in 1-1, the HUD bar appears twice.
 
@@ -537,8 +557,18 @@ retail), 11-12 flagged. Each flagged one was read:
 | `$C4:0174`, `$C4:30DD`, `$C0:3A61` | COM AI and cursor code that write the pad copies | not codes |
 | `$C5:3440`, `$C5:8633` | data decoded as code | none |
 
-The script VM has no pad opcodes; a byte scan of the script banks for address-taking ops with a pad address
-found only data. **No hidden button code besides the X-tap and the cut reset combo.**
+The menu scripts read the pads themselves: script ops `30`-`35` (handlers `$C2:18D8`-`$C2:1916`, table `$C2:1917`)
+pick a pad (`$1042`, 0-4, 5 or more = all pads ORed) and AND new presses (`$36`), held buttons (`$2C`), new d-pad
+(`$3B`), auto-repeat (`$40`) or held d-pad (`$31`) with a mask into the accumulator. The scripts make 195 such tests.
+A combo is two tests in a row. Two of them are hidden codes:
+
+| Script | Hold, then press A | Effect | Status |
+|---|---|---|---|
+| `$C6:A4A9` (from the battle stage select, `$C6:A2E0`) | **R+L** / **R** / **L** / **X** | turns a battle code back on without typing it: R+L 0926 (`$6246`=3), R 4622 (`$6246`=1), L 0413 (`$6246`=2), X 0110 (every soft block holds an item). Works only for codes already in the code history (`$6273`, saved to SRAM `$1E8`), and a layout code typed this session (`$6274` = 1, 2 or 4) wins | ★ New. R+L+X played in Mesen: 0926's layout with 0110's items, nothing typed; R, L and X alone read from the script |
+| `$C7:12C6` (Normal zone map, A on a stage) | **X+Y** / **Select+Y** | X+Y turns 2657 back on (`$6274`=8, `$6254`=1: 1-1 starts with 8 bombs and 8 fire); Select+Y turns 5656 back on. Same rule: the code must be in the history | ★ New. X+Y played in Mesen; Select+Y read from the script |
+
+![Hold R+L+X and press A on the battle stage select: 0926 + 0110 with nothing typed](img/sb5/code_memory_battle_RLX.png)
+![Hold X+Y and press A on the zone map: 2657's full power](img/sb5/code_memory_map_XY.png)
 
 ### Unset flags
 
@@ -692,6 +722,7 @@ colon) on unpatched ROMs, and added to `sb5_codes.json` with `section: "cheat"`:
 | `7E0E23:01` | invincible **and** the stage clock stops | retail, English, Caravan | ★ New | `6D44-5727` `6DD1-7499` (Caravan `6D45-5DF7` `6DD1-7499`): also `$C5:0469` `BNE` -> `BRA`; survives, clock frozen, all three |
 | `7E6248:xx` + any option password | room/scene select: `AC`, `AD` and `2B` (3-1) each started after 4622 | retail, English | New (the known `7E1038` is a work byte) | none (no single ROM read of `$6248` found) |
 | `7E6248:AC` / `AD` / `AE` | the three debug rooms | retail, English | Known rooms, new code | none |
+| `7E6248:0C` + any option password | the debug stage select (scene `$0C`, above) | retail | ★ New | none |
 | `3061E9:01` | Gold Bomberman on the Battle character select (the read of SRAM `$1E9` is patched; SRAM stays 0) | retail | ★ New | `CB0B-7DA4` `DF0B-7FD4` `3C0B-7F04` `3C0B-7F64` (Caravan `CB0B-7404` `DF0B-7464` `3C0B-74A4` `3C0B-77D4`): `LDA $3061E9` -> `LDA #$01` + 2 NOPs; Gold shown, all three |
 | `7E6245:0D` | battle stages 11-13 without a turbo pad (`$6245`=13 at the Battle menu) | retail, English | New (the known `7E625A` sets the chosen stage instead) | `D20A-7FD4` (`$C0:48C3` `LDA #$0A` -> `#$0D`): `$6245`=13, retail and English |
 | `C56983:01` (ROM) | 3879 boss rush starts fully powered (8 bombs, 8 fire, speed `$0200`, items `$07`): Caravan's 0719 on retail | retail, English | ★ New | `DF16-5D21` (the same byte): 8/8/2/7, retail and English |
