@@ -58,7 +58,7 @@ ORs the code's bit into `$6273` (masked to 7 bits) and into `$6274` (after clear
 | 4622 | `$C5:68C4` | 0x01 | `$6246=1`, Battle menu: start positions closer to the centre | Known |
 | 0413 | `$C5:68CA` | 0x02 | `$6246=2`, Battle menu: different hard-block/item layout | Known |
 | 0926 | `$C5:68D0` | 0x04 | `$6246=3`, Battle menu: start positions moved in, less open space | **Fixed**: it does not unlock Gold Bomberman |
-| 2657 | `$C5:6928` | 0x08 | Normal menu; stage starts fully powered (`$C4:2926`): 8 bombs (`$17CA`), 8 fire (`$4EBD`), speed `$0200` (`$15EA`:`$15D2`), and `$4ED5`=7 = remote control + kick + power glove. Round 1 read `$4ED5`=7 as "speed 7"; it is the item bitfield (see below). In play (A drops a bomb), a 2657 bomb's fuse `$0E40` stays `$FF` for 300 frames and B sets it off; without the code the fuse counts down from `$82`. Kick and glove: RAM bits only, not tried in play | Known |
+| 2657 | `$C5:6928` | 0x08 | Normal menu; stage starts fully powered (`$C4:2926`): 8 bombs (`$4EBD`), 8 fire (`$17CA`), speed `$0200` (`$15EA`:`$15D2`), and `$4ED5`=7 = remote control + kick + power glove. Round 1 read `$4ED5`=7 as "speed 7"; it is the item bitfield (see below). In play (A drops a bomb), a 2657 bomb's fuse `$0E40` stays `$FF` for 300 frames and B sets it off; without the code the fuse counts down from `$82`. Kick and glove: RAM bits only, not tried in play | Known |
 | 3879 | `$C5:695E` | (0x80) | boss rush: mode `$67`, `$6254=0`, straight into a boss arena | Known |
 | 1103 | `$C5:68E0` | 0x10 | `$6247=4`, Battle menu: COM LEVEL gains スーパー (super). Bit 0x10 of SRAM `$1E8` brings it back at every boot (`$C0:486D`), so it only needs entering once | Known |
 | 0110 | `$C5:6997` | 0x20 | Battle menu: every soft block holds a power-up | Known |
@@ -358,7 +358,7 @@ any value works. A sweep of every scene `$00`-`$B2` through `$6248` showed `$A0`
 stage-name form (1001 = 1-1) on a blank screen: R +1, L +10, Select+R -1, Select+L -10, Start runs that room.
 Nothing in the game starts it (the writers of `$1031`, `$35C4`, `$1046`, `$1038` and `$6248` were all checked); the
 `$6248` sweep above ran it but showed only the blank screen. PAR `7E6248:0C` plus an option password reaches it
-(played with 5656: R twice, Start, stage 1-3).
+(played with 5656: R twice, Start, stage 1-3). The same code works on English and Caravan (`$C6:E52C`), played.
 
 ![7E6248:0C and 5656: the debug stage select, R twice, Start](img/sb5/cheat_7e6248_0c.png)
 
@@ -486,14 +486,20 @@ Mesen's code/data log doesn't record.
 - ★ **New: a cut OPTION page on the title menu.** The title script (`$C7:185B`) handles a third page, `$1036`=2,
   that nothing sets: row 0 opens the PASSWORD screen (scene 7, `$C7:196D`) and rows 1 and 2 set `$6290` to 0 or 1
   with sounds `$1002`/`$1003`, like the second row of the OPTION screen (scene `$0B`). It has no graphics of its
-  own: with PAR `7E1036:02` the window keeps the 1P/2P labels, and A on the top row opened PASSWORD.
+  own: with PAR `7E1036:02` the title keeps its NORMAL GAME / BATTLE GAME / OPTION labels, Start on the top row opened
+  PASSWORD and the other two rows set `$6290` to 0 and 1 with no change on screen. While it is held the 1P/2P page and
+  the Battle menu can't be opened.
 - ★ **New: the title menu reads controller 2.** `$C7:187C` takes A or Start from pad 2 alone; a 1P Normal game
-  started there sets `$1D25`=`$1D24`=2, so player 2 plays. (Read from the script.)
+  started there sets `$1D25`=`$1D24`=2, so player 2 plays. Played in Mesen with pad 2 alone: 1-1 starts with only the
+  black bomber, in the top-right corner. The same on English and Caravan (`$C7:18C9`), played.
+  ![1P game started from controller 2](img/sb5/title_controller2.png)
 - ★ **New: script leftovers.** Scene `$06` (`$C6:E699`) has only a window-wipe handler (event `$13`) that nothing
   raises and no start handler. Five script blocks are never reached: an older 6-letter name entry at `$C6:D269`
   (Up/Down cycle 82 symbols into `$7E:62E0`), four panel slides at `$C6:BA94`-`$C6:BBA2`, scene `$06`'s wipe, and two
   good-ending leftovers (`$C6:EAFF` repeats `$C6:EC8C`; a fade at `$C6:F2BC`). The battle-stage switch has a 14th
-  case (`$C6:830A`, needs `7E6245:0E`) that replays stage 2's rooms. The rest of banks `$C6`/`$C7` outside the
+  case (`$C6:830A`) that replays stage 2's room (`$78`); PAR `7E625A:0E` on the stage select reaches it. Raising the
+  stage count with `7E6245:0E` instead locks the select on stage 14: the preview tables at `$C6:7ED2` stop at 13, the
+  screen fills with garbage and the script hangs at `$C6:A4A4`. The rest of banks `$C6`/`$C7` outside the
   scripts is tables and 48 KiB of tile graphics (`$C7:4000`-`$C7:FFFF`).
 - ★ **New: a second text-window mode.** Bit 0 of `$0341`, set only by the uncalled entry `$C0:0012`, makes the
   window drawer (`$C0:0115`) draw each window again `$20` columns earlier; forced in 1-1, the HUD bar appears twice.
@@ -564,11 +570,11 @@ A combo is two tests in a row. Two of them are hidden codes:
 
 | Script | Hold, then press A | Effect | Status |
 |---|---|---|---|
-| `$C6:A4A9` (from the battle stage select, `$C6:A2E0`) | **R+L** / **R** / **L** / **X** | turns a battle code back on without typing it: R+L 0926 (`$6246`=3), R 4622 (`$6246`=1), L 0413 (`$6246`=2), X 0110 (every soft block holds an item). Works only for codes already in the code history (`$6273`, saved to SRAM `$1E8`), and a layout code typed this session (`$6274` = 1, 2 or 4) wins | ★ New. R+L+X played in Mesen: 0926's layout with 0110's items, nothing typed; R, L and X alone read from the script |
-| `$C7:12C6` (Normal zone map, A on a stage) | **X+Y** / **Select+Y** | X+Y turns 2657 back on (`$6274`=8, `$6254`=1: 1-1 starts with 8 bombs and 8 fire); Select+Y turns 5656 back on. Same rule: the code must be in the history | ★ New. X+Y played in Mesen; Select+Y read from the script |
+| `$C6:A4A9` (from the battle stage select, `$C6:A2E0`) | **R+L** / **R** / **L** / **X** | turns a battle code back on without typing it: R+L 0926 (`$6246`=3), R 4622 (`$6246`=1), L 0413 (`$6246`=2), X 0110 (every soft block holds an item). Works only for codes already in the code history (`$6273`, saved to SRAM `$1E8`), and a layout code typed this session (`$6274` = 1, 2 or 4) wins | ★ New. All four played in Mesen with nothing typed: R room `$75`, L room `$76`, X every soft block with an item, R+L+X 0926's layout with 0110's items. The same on English and Caravan (`$C6:A4F6`, history `$6291`/`$6292`), played |
+| `$C7:12C6` (Normal zone map, A on a stage) | **X+Y** / **Select+Y** | X+Y turns 2657 back on (`$6274`=8, `$6254`=1: 1-1 starts with 8 bombs and 8 fire); Select+Y turns 5656 back on. Same rule: the code must be in the history | ★ New. Both played in Mesen: X+Y 8 bombs and 8 fire in 1-1, Select+Y 9 lives (`$1D23`) and the 8:00 clock. The same on English and Caravan (`$C7:1313`; X+Y gives Caravan's own kit), played |
 
-![Hold R+L+X and press A on the battle stage select: 0926 + 0110 with nothing typed](img/sb5/code_memory_battle_RLX.png)
-![Hold X+Y and press A on the zone map: 2657's full power](img/sb5/code_memory_map_XY.png)
+![Hold R+L+X, R, L or X and press A on the battle stage select, nothing typed](img/sb5/code_memory_battle_RLX.png)
+![Hold X+Y or Select+Y and press A on the zone map: 2657's full power, 5656's lives and clock](img/sb5/code_memory_map_XY.png)
 
 ### Unset flags
 
@@ -584,7 +590,7 @@ sweep and logged every nonzero write with its PC. The ones that matter, each set
 | `$6253` [`$6271`] | `$C4:2D2B` | orphan `$C5:6951`, demo natives | invincible (round 1); PAR re-tested below | Known (round 1) |
 | **`$0E23`** | `$C4:2D31` (right after the `$6253` check), `$C5:0460` | **nothing**: only `STZ` at `$C5:0404` | **invincible and the stage clock stops**: `$C5:0460` skips the clock tick (`$0E1C-$0E1E`) while `$0E23`, `$0E20` or `$0E21` is nonzero. Same address in all three ROMs. It is Super Bomberman 3's boss-dead freeze, which that game sets when a boss dies | ★ New |
 | `$0E20`/`$0E21` | `$C5:041A`, `$C3:4C36` | a countdown (`DEC $0E20`) | a clock-stop timer; `$0E21`=1 held the clock to one second in 300 frames | reachable |
-| **`$6258`** | `$C5:3FAD`; saved per file (`$C0:491C`), loaded at `$C0:49DE` | the certificate script, `7B 58 62` (INC) at `$C6:E08F`, only when the clear rate is 100 and `$6258` is 0 | a per-file **100% flag**. When set (outside Battle) the soft-block item lists come from the second half of the table at `$C4:E5C7` (room index + 155). Holding it with PAR changed nothing visible at the start of 1-1, 2-1 and 5-1 (soft blocks are random anyway). The certificate's うらめん ("back side") comments below go with it | ★ New (item effect not verified in play) |
+| **`$6258`** | `$C5:3FAD`; saved per file (`$C0:491C`), loaded at `$C0:49DE` | the certificate script, `7B 58 62` (INC) at `$C6:E08F`, only when the clear rate is 100 and `$6258` is 0 | a per-file **100% flag**. When set (outside Battle) every Normal room hides **more and rarer items**: the placer (`$C5:3F85`) takes list (room − `$0D`) + 155 from the table at `$C4:E5C7`, the 100% lists for rooms `$0D`-`$73`. 97 of the 103 rooms differ (`$58`-`$5A`, `$6D`, `$6F`, `$70` have no items either way); land mines appear only here (16 rooms), and remotes, pierce bombs, gloves, punches, kicks, hearts, clocks and 1-ups about double. In 1-1 a pierce bomb joins fire, bomb and speed; played in Mesen on four seeds, the pierce bomb was there every time. The certificate's うらめん ("back side") comments below go with it | ★ New |
 | `$0F64` | `$C5:1FC8`, `$C5:2278` | the natives at `$C0:450D` (fixed arrows) and `$C1:5468` (turning arrows), both =2; cleared each room (`$C5:1365`) | **the arrow panels**: while set, a bomb resting on an arrow tile (`$1BB2`) is sent off that way like a kick (`$C5:2257`). Used on battle stage 7 (rooms `$8C`-`$8F`) and Normal 4-10 to 4-13 (`$43`-`$46`). In room `$8C` bombs on the arrows were pushed; in 1-1 there are no arrow tiles, so holding it there did nothing | identified |
 | `$1FF3` | `$C3:4BCA` | `$C3:4C13` (the clock item's freeze) | set and cleared within each frozen enemy's step; holding it alone does nothing visible | identified |
 | `$1D1F` | `$C5:680F` | orphan `$C5:6934` | lookup table empty, so no effect is possible | dead (above) |
@@ -722,17 +728,18 @@ colon) on unpatched ROMs, and added to `sb5_codes.json` with `section: "cheat"`:
 | `7E0E23:01` | invincible **and** the stage clock stops | retail, English, Caravan | ★ New | `6D44-5727` `6DD1-7499` (Caravan `6D45-5DF7` `6DD1-7499`): also `$C5:0469` `BNE` -> `BRA`; survives, clock frozen, all three |
 | `7E6248:xx` + any option password | room/scene select: `AC`, `AD` and `2B` (3-1) each started after 4622 | retail, English | New (the known `7E1038` is a work byte) | none (no single ROM read of `$6248` found) |
 | `7E6248:AC` / `AD` / `AE` | the three debug rooms | retail, English | Known rooms, new code | none |
-| `7E6248:0C` + any option password | the debug stage select (scene `$0C`, above) | retail | ★ New | none |
+| `7E6258:01` (Caravan `7E6276:01`) | the 100% item lists in every Normal room: more power-ups, and land mines | retail, English, Caravan | ★ New | `DD78-EDB5` (Caravan `DD7A-E4F5`): `$C5:3FB2` (Caravan `$C5:3FC8`) `BEQ` operand -> `00`, so the 100% lists are always used; pierce bomb in 1-1 with the flag at 0, all three |
+| `7E6248:0C` + any option password | the debug stage select (scene `$0C`, above) | retail, English, Caravan | ★ New | none |
 | `3061E9:01` | Gold Bomberman on the Battle character select (the read of SRAM `$1E9` is patched; SRAM stays 0) | retail | ★ New | `CB0B-7DA4` `DF0B-7FD4` `3C0B-7F04` `3C0B-7F64` (Caravan `CB0B-7404` `DF0B-7464` `3C0B-74A4` `3C0B-77D4`): `LDA $3061E9` -> `LDA #$01` + 2 NOPs; Gold shown, all three |
 | `7E6245:0D` | battle stages 11-13 without a turbo pad (`$6245`=13 at the Battle menu) | retail, English | New (the known `7E625A` sets the chosen stage instead) | `D20A-7FD4` (`$C0:48C3` `LDA #$0A` -> `#$0D`): `$6245`=13, retail and English |
 | `C56983:01` (ROM) | 3879 boss rush starts fully powered (8 bombs, 8 fire, speed `$0200`, items `$07`): Caravan's 0719 on retail | retail, English | ★ New | `DF16-5D21` (the same byte): 8/8/2/7, retail and English |
 
+![7E6258:01: the block next to the start of 1-1 holds a pierce bomb instead of a speed up](img/sb5/cheat_7e6258.png)
 ![PAR test, own bomb at the start of 1-1: no code, 7E6253:01, 7E0E23:01 (top: blast, bottom: 200 frames later)](img/sb5/par_invincibility_none_6253_0E23.png)
 ![3061E9:01: Gold Bomberman bottom right](img/sb5/par_gold_3061E9.png)
 
 ### Not verified (round 3)
 
-- What `$6258` changes in play (the item lists): set in Mesen, no visible change.
 - The soft-reset combo `$C0:0AFC` never runs (nothing reaches it); read only.
 - Table 6 `$74`: no screen with its graphics found. The debug menu text `$F1`-`$F5`: its font (set 6/3) is never
   loaded. The three table-driven stores of the graphics group (`STA $0AE7`) can't load it either: `$C1:09C0` runs

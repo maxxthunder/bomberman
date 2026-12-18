@@ -23,14 +23,14 @@
  },
  {
   "code": "Win Battle matches in a row with one character",
-  "effect": "Every few straight wins with the same character plays that character's reward",
+  "effect": "Two or more straight wins with the same character play that character's reward",
   "versions": [
    "jp"
   ],
-  "verified": "static",
-  "note": "After each Battle win by the same player with the same character, a streak counter goes up; when it reaches that character's interval (one, two or three wins) a reward plays: Puipui's forest fruit-collecting game, Kotetsu's movies M02 to M04, Deral's movie M01, scenes of their own for Rajibon and Denta, and a shared scene for everyone else. Read from the program; Puipui's scene was played by starting it from memory. Picture: Puipui's forest game.",
+  "verified": "emu",
+  "note": "After each Battle win by the same player with the same character, a streak counter (06043BE8) goes up; a reward plays when the streak is over 1 and a multiple of that character's interval (one, two or three wins; table at 0607B308): Puipui's forest fruit-collecting game, Kotetsu's movies M02 to M04, Deral's movie M01, scenes of their own for Rajibon and Denta, and a shared scene for everyone else. Played in BizHawk with Shirobon (interval 1): the first win showed only Victory, the second added 2 VICTORIES! and the shared reward scene; the streak stays at 2 afterwards, and nothing is saved. Puipui's scene was played by starting it from memory.",
   "section": "Secrets",
-  "img": "puipui_forest.png"
+  "img": "streak_shirobon.png"
  },
  {
   "code": "Clear Story Mode on NORMAL or HARD",
@@ -82,9 +82,10 @@
   "versions": [
    "demo"
   ],
-  "verified": "static",
-  "note": "Its boot skips the save prompt and marks the game as not saving. After a match it always plays battle music 4, where the full game picks one of two by stage; the disc has 5 music tracks against the full game's 16. Read from the program.",
-  "section": "demo"
+  "verified": "emu",
+  "note": "Its boot skips the save prompt and marks the game as not saving (06042210 = 1). Played in BizHawk: with a full-game save holding Deral in backup memory, the demo's select screen had 14 faces; Deral set in memory added a 15th, and after a restart it was gone. Backup memory was byte-identical before and after. Nothing in the demo can be unlocked in play (Story and Survival are locked); that it never writes rests on the code, since the demo made no save request. After a match it always plays battle music 4, where the full game picks one of two by stage; the disc has 5 music tracks against the full game's 16.",
+  "section": "demo",
+  "img": "demo_no_save.png"
  },
  {
   "code": "VIMCHR.BIN, VIMMDL.BIN, VIMMOR.BIN",

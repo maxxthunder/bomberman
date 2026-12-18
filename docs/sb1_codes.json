@@ -2695,8 +2695,8 @@
    "beta"
   ],
   "status": "known",
-  "verified": "static",
-  "note": "cond 8 $C6:2D02: 5 frames in the punch state $C4:1C9F, 1 per punch; same routine verified on 6-5",
+  "verified": "mesen",
+  "note": "cond 8 $C6:2D02: 5 frames in the punch state $C4:1C9F, 1 per punch; same routine verified on 6-5. Played in Mesen on US, JP and beta with the glove given in memory: after the 5th punch the heart (item $11) appeared, picking it up gave 800 points and the shield bit; on US one own bomb then took the shield, not a life",
   "section": "secret_items",
   "img": "secret_item_2-7.png"
  },
@@ -2922,10 +2922,10 @@
    "JP"
   ],
   "status": "new",
-  "verified": "static",
+  "verified": "mesen",
   "section": "debug",
-  "note": "90 one-byte ROM codes. Same hooks at this version's addresses; the IPS patch with the identical bytes was tested in Mesen. Game Genie: the same 90 bytes; Mesen, JP: menu opens, cursor moves, values change.",
-  "img": "debug_menu.png"
+  "note": "90 one-byte ROM codes. Same hooks at this version's addresses. Entered as Mesen PAR cheats on the unpatched Japanese ROM: Select in 1-1 opens the menu, and STAGE NO. 2-7 then Select loaded stage 2-7. Game Genie: the same 90 bytes; Mesen, JP: menu opens, cursor moves, values change.",
+  "img": "debug_menu_jp.png"
  },
  {
   "code": "C600115C C6001200 C600137F C60014C6 C401CF22 C401D030 C401D17F C401D2C6 C67F00AD C67F0114 C67F0203 C67F0389 C67F0401 C67F05F0 C67F0606 C67F0722 C67F08B9 C67F0901 C67F0AC6 C67F0BE2 C67F0C20 C67F0D22 C67F0E81 C67F0F00 C67F10C6 C67F1190 C67F1213 C67F1389 C67F1420 C67F15D0 C67F160B C67F17AD C67F1814 C67F1903 C67F1A89 C67F1B01 C67F1CD0 C67F1D08 C67F1E5C C67F1F1B C67F2000 C67F21C6 C67F225C C67F23D2 C67F2400 C67F25C6 C67F266B C67F3022 C67F3160 C67F3224 C67F33C6 C67F3422 C67F3560 C67F3609 C67F37C4 C67F386B C4117C40 C4117D7F C4117EC6 C67F40B5 C67F412E C67F42D0 C67F4304 C67F445C C67F4582 C67F4617 C67F47C4 C67F4874 C67F492F C67F4A5C C67F4B8D C67F4C11 C67F4DC4 C411E450 C411E57F C411E6C6 C67F50B5 C67F512E C67F52D0 C67F5304 C67F545C C67F5582 C67F5617 C67F57C4 C67F5874 C67F592F C67F5A5C C67F5BF5 C67F5C11 C67F5DC4",
@@ -2938,10 +2938,10 @@
    "beta"
   ],
   "status": "new",
-  "verified": "static",
+  "verified": "mesen",
   "section": "debug",
-  "note": "90 one-byte ROM codes. Same hooks at this version's addresses; the IPS patch with the identical bytes was tested in Mesen. Game Genie: the same 90 bytes; Mesen, beta: menu opens, cursor moves, values change.",
-  "img": "debug_menu.png"
+  "note": "90 one-byte ROM codes. Same hooks at this version's addresses. Entered as Mesen PAR cheats on the unpatched beta ROM: Select in 1-1 opens the menu, and STAGE NO. 2-7 then Select loaded stage 2-7. Game Genie: the same 90 bytes; Mesen, beta: menu opens, cursor moves, values change.",
+  "img": "debug_menu_beta.png"
  },
  {
   "code": "Debug menu STAGE NO.",
@@ -3028,9 +3028,9 @@
    "beta"
   ],
   "status": "known",
-  "verified": "static",
+  "verified": "mesen",
   "section": "debug",
-  "note": "Game speed is known to no longer work; TIME CHECK likewise has no code left."
+  "note": "Game speed is known to no longer work; TIME CHECK likewise has no code left. In Mesen (Japanese and beta, through the PAR codes) X4 and ON were stored ($00A6=03, $00B3=01), but only the menu's own code read them; stage 2-7 ran as usual."
  },
  {
   "code": "Debug menu VS CHECK",

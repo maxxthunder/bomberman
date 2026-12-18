@@ -25,8 +25,8 @@ item and Tyra sprites). Marks: ★ **New** (in none of them), **Known**.
   `PROGRAM.BIN` (13 MB of data and code overlays), three Cinepak movies `BOMSS1-3.CPK` and the voice clips
   `M_*.AIF`.
 - Controller: held `0600A070` (US and Europe `06006096`), pressed `0600A08A`.
-- Unlock word `060C1D78` (US `060C1040`, Europe `060C0BA0`): the title code in bits 4-6, the two Battle bombers `10`,
-  the sky select `01`, the night sky `02` and `100`.
+- Unlock word `060C1D78` (US `060C1040`, Europe `060C0BA0`): the title code in bits 4-6, the two Battle bombers `10`
+  (US and Europe `04`), the sky select `01`, the night sky `02` and `100`.
 - Lives `060C1376`, stage timer `060C1D38` (frames), player 1 at `060D6BF8`: fire `+34`, bombs `+3E`, abilities `+40`.
 
 ## ★ Debug mode
@@ -69,8 +69,9 @@ exact match, plays a chime and keeps the code, so the buttons can be let go befo
 | L+R+Y+Up | world 5 |
 | L+R+Z+Down | the ending |
 
-Full power is 10 bombs, full fire, Power Glove, Kick and Line Bomb. ![Hold L+R+A+Up-Left on the title: world 1](img/ssb/world1.png) ![Hold L+R+C+Up-Right on the title: world 3](img/ssb/world3.png) ★ Codes 1, 3 and 5
-also set the bit that opens the two hidden Battle bombers (read from the flag word, not from the Battle screen).
+Full power is 10 bombs, full fire, Power Glove, Kick and Line Bomb. ![Hold L+R+A+Up-Left on the title: world 1](img/ssb/world1.png) ![Hold L+R+C+Up-Right on the title: world 3](img/ssb/world3.png) ★ In Japan codes 1, 3 and 5
+also set the bit that opens the two hidden Battle bombers (read from the flag word, not from the Battle screen); the US
+and European programs check another bit for the bombers. ![Hold L+R+B+Up-Left on the title: world 2](img/ssb/world2.png) ![Hold L+R+X+Up-Right on the title: world 4](img/ssb/world4.png)
 
 ## Battle (Known)
 
@@ -79,7 +80,10 @@ also set the bit that opens the two hidden Battle bombers (read from the flag wo
   select changes its sky; in a match the variant picks the layout, and stages 3, 4 and 8 get other blocks and hazards.
   ![Hold X+Y+Z on the battle stage select, then Up or Down: the three variants of STAGE 1](img/ssb/weather.png) ![Battle layout](img/ssb/battle_layout.png)
 - Japan only: Start pressed 12-16 times a second, over 80 presses, on Options gives a fourth variant at night and the
-  sky select without the hold. The US and European programs have no such check. Played from Options into a match
+  sky select without the hold. The US and European programs have no such check, but there
+  X+Y+Z on the stage select already gives the night: after the hold, US `0602E084` and Europe `0602DC54` set both `01`
+  and `02` (Japan `060314B8` sets only `01`). Played on the European disc: Down went through four variants, the last at
+  night. ![Europe: hold X+Y+Z on the stage select, then Down: the night variant](img/ssb/night_sky_eu.png) Played from Options into a match
   with no memory writes: the night shows on the stage select only, and the match keeps the usual colours.
 
 ## Other codes (Known)

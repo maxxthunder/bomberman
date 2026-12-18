@@ -628,7 +628,7 @@ English ROM where marked:
 | `C2AEE6:7D` + `C2AEE7:16` | password **5757** starts the filler stage 5-7 (index 38) | JP and EN: `$0092`=38, empty arena | `52C3-8F68` `F1C3-8FA8` (the same bytes): JP and EN `$0092`=38 |
 | `C2AEE8:E2` + `C2AEE9:16` | password **5858** starts filler 5-8 (index 39) | JP: `$0092`=39 | `34C3-84D8` `F1C3-8408`: JP and EN `$0092`=39 |
 | `7E0274:01` | pause without the PAUSE! label | JP and EN | `6DD1-E7D9` (`$C1:076C` `BNE` -> `BRA`): JP and EN |
-| `7F202B:0A` / `0B` | stage 11 / 12 at the select | Known, not re-run | none (no ROM form built) |
+| `7F202B:0A` / `0B` | stage 11 / 12 at the select: played on the Japanese ROM, Left/Right can't move off it while held | Known | none (no ROM form built) |
 | `7E034A:FF` | kick: walking into a bomb sends it sliding | JP: from the password screen into 5-1, the bomb slid 3 cells to a soft block (none without the code); again after a death | none |
 | `7E0348:FF` | punch: Y beside a bomb throws it 3 cells, over blocks | JP: 5-1, the bomb flew over the soft block behind it (Y did nothing without the code) | none |
 | `7E03D8:FF` | shove: Y lunges into the next cell and knocks a player there back | JP: battle, player 2 in front flashed and was stunned for 15 frames (Y did nothing without the code) | none |

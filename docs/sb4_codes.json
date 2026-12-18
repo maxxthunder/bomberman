@@ -666,9 +666,9 @@
    "en"
   ],
   "status": "known",
-  "verified": "static",
+  "verified": "mesen",
   "section": "cheat",
-  "note": "Already known. Game Genie: raises the stage count to 12, so 11 and 12 can be picked rather than set; run on the Japanese ROM (the English one was not run).",
+  "note": "Already known. Played on the Japanese ROM with Mesen's PAR cheat switched on at SELECT STAGE: 0A loads stage 11 (the gold trolley arena) and 0B stage 12; the label reads STAGE 11 / 12 once the screen redraws, the preview picture stays on stage 1, and Left/Right can't move off it while the code is on. Game Genie: raises the stage count to 12, so 11 and 12 can be picked rather than set; run on the Japanese ROM (the English one was not run).",
   "img": "cheat_7f202b.png"
  },
  {

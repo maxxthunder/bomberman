@@ -1505,9 +1505,9 @@
    "beta"
   ],
   "status": "known",
-  "verified": "static",
+  "verified": "mesen",
   "section": "cheat",
-  "note": "Already known. Game Genie: sets where the select starts, so Left and Right can still move off it; in Mesen stage 11 or 12 loaded.",
+  "note": "Already known. Played in Mesen on all three versions with the PAR cheat switched on at SELECT STAGE: 0B loads stage 11 and 0C stage 12. The select screen keeps showing stage 1 while the code is on. Game Genie: sets where the select starts, so Left and Right can still move off it; in Mesen stage 11 or 12 loaded.",
   "img": "cheat_7e6c6e.png"
  },
  {

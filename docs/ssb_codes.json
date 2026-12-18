@@ -97,9 +97,10 @@
    "eu"
   ],
   "status": "known",
-  "verified": "static",
-  "note": "Read from the code table that holds all six title codes; the same table in every version.",
-  "section": "Button codes"
+  "verified": "emu",
+  "note": "Read from the code table that holds all six title codes; the same table in every version. Played in BizHawk on the Japanese, US and European discs: world 2 at full power (10 bombs, full fire, abilities 0701).",
+  "section": "Button codes",
+  "img": "world2.png"
  },
  {
   "code": "Hold L+R+C+Up-Right on the title",
@@ -124,9 +125,10 @@
    "eu"
   ],
   "status": "known",
-  "verified": "static",
-  "note": "Read from the code table; the same in every version.",
-  "section": "Button codes"
+  "verified": "emu",
+  "note": "Read from the code table; the same in every version. Played in BizHawk on the Japanese, US and European discs: world 4 at full power.",
+  "section": "Button codes",
+  "img": "world4.png"
  },
  {
   "code": "Hold L+R+Y+Up on the title",
@@ -173,13 +175,11 @@
   "code": "The world 1, 3 and 5 codes also open the two hidden bombers",
   "effect": "Battle starts with the two extra bombers already open",
   "versions": [
-   "jp",
-   "us",
-   "eu"
+   "jp"
   ],
   "status": "new",
   "verified": "emu",
-  "note": "The code's number is kept in the same flag word as the Battle unlock, and codes 1, 3 and 5 set its bit. Played on the Japanese disc as far as the flag: after the world 1 code it was set on entering Battle. The 12-bomber screen itself was not photographed after a title code.",
+  "note": "The code's number is kept in the same flag word as the Battle unlock, and codes 1, 3 and 5 set its bit. Played on the Japanese disc as far as the flag: after the world 1 code it was set on entering Battle. The 12-bomber screen itself was not photographed after a title code. Japan only: the US and European programs check another bit (04) for the bombers.",
   "section": "Secrets"
  },
  {
@@ -385,12 +385,13 @@
    "eu"
   ],
   "status": "new",
-  "verified": "static",
-  "note": "Player 1's bombs, fire and abilities, the values the debug Y key writes. US 160D5F6E 000A + 160D5F64 0010 + 160D5F70 1723; Europe 160D5ACE 000A + 160D5AC4 0010 + 160D5AD0 1723; The US and European addresses are worked out from their programs. Checked in memory on the Japanese disc; on screen it was not counted.",
+  "verified": "emu",
+  "note": "Player 1's bombs, fire and abilities, the values the debug Y key writes. US 160D5F6E 000A + 160D5F64 0010 + 160D5F70 1723; Europe 160D5ACE 000A + 160D5AC4 0010 + 160D5AD0 1723. Played in BizHawk on all three discs, held every frame. 1723 includes the remote control: bombs wait until B sets them off, and C on a bomb throws a line of them; the blast crosses the whole stage.",
   "section": "cheat",
   "devices": {
    "Action Replay": "160D6C36 000A + 160D6C2C 0010 + 160D6C38 1723 (JP)"
-  }
+  },
+  "img": "cheat_full_power.png"
  },
  {
   "code": "060D6BFC = 21 + 060D6C1E = 7530",
@@ -410,19 +411,20 @@
  },
  {
   "code": "060C1D78 = 00000113 (32-bit)",
-  "effect": "The two hidden bombers and the sky select open; in Japan the night sky too",
+  "effect": "The two hidden bombers and the sky select open, and the night sky",
   "versions": [
    "jp",
    "us",
    "eu"
   ],
   "status": "new",
-  "verified": "static",
-  "note": "The unlock word. While it holds 10, Start on the title also begins world 1 at full power, so 103 opens only the skies. Read from the code; the bits were seen set by the codes on the Japanese disc.",
+  "verified": "emu",
+  "note": "The unlock word. In Japan bit 10 opens the bombers; while it is set, Start on the title also begins world 1 at full power. In the US and European programs the bombers are bit 04 (US 0602BB60 tst #4) and 10 is only the world 1 title code, so their codes use 0005; 0007 adds the night variant. Played in BizHawk: Japan 0113 gave 12 bombers and the night sky with no hold; Europe 0005 and US 0005 gave 12 bombers; on the US disc 0007 added the night sky.",
   "section": "cheat",
   "devices": {
-   "Action Replay": "160C1D7A 0113 (JP) / 160C1042 0011 (US) / 160C0BA2 0011 (EU)"
-  }
+   "Action Replay": "160C1D7A 0113 (JP) / 160C1042 0005 (US) / 160C0BA2 0005 (EU)"
+  },
+  "img": "cheat_unlock.png"
  },
  {
   "code": "にこボンピック96",

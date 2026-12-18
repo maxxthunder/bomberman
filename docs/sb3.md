@@ -472,7 +472,7 @@ Each code was checked in Mesen's cheat engine (`emu.addCheat`, `tools/sb3/par.lu
 | `7E542D:0C` | battle stages 11 and 12 on the stage select | EU: Left from stage 1 goes to 12 | `DAFE-84A7` `DA16-8DDC` (JP `DAFF-EDD7` `DA16-8DDC`, beta `DAFF-EDD7` `DA15-84DC`): both `LDA #$0A` before `STA $7E542D` load 12; `$542D`=12 in all three, EU Left 1 -> 12 |
 | `7E2901:01` | full equipment at every stage start | EU: bombs 8, fire 8, speed 2, `$48D1`=7 at 1-1 | `DDDC-E7FD`: `$C4:03AB` `BEQ` -> branch of 0; 8/8/2/7 at 1-1 in EU, JP, beta |
 | `7E2902:01` | hard mode (enemies take one more hit) | EU: the flag holds. The effect itself was checked with 6514 in round 1 | `DDD8-7FAA`: `$C3:00B6` `BEQ` -> branch of 0; JP and beta enemies start with 2 HP instead of 1 (as with the PAR code) |
-| `7E6C6E:0B` / `0C` | pick stage 11 / 12 | Known, not re-run | none (no ROM form built) |
+| `7E6C6E:0B` / `0C` | pick stage 11 / 12: played on EU, JP and beta (the select screen keeps showing stage 1) | Known | none (no ROM form built) |
 | `7E0368:D8` (JP and beta `7E0368:E0`) | two blank rows under OPTIONS: row 4 plays the staff roll, row 5 the ending | EU, JP and beta, written every frame from power-on: both start from the title menu. The ending also uses `$0368`, so with the code still on it stops at its first scene | EU `2663-E7FB` `2666-549C` `266D-87BC` `2667-8DFC` (JP `3D6C-E4FB` `3D64-54BC` `3D6C-572C` `3D62-5D9C`, beta `3D68-EDBB` `3D67-5FFC` `3D68-549C` `3D62-542C`): the four `LDA #$B8` (`#$C0`) before `STA $0368` in the menu script load `$D8` (`$E0`); the ending plays through on all three |
 
 No invincibility code: no tested-but-unset flag guards the death path, so there is nothing to point one at.

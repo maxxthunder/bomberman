@@ -2,6 +2,15 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.15.7 (2026-12-18)
+- Super Bomberman 5: the 100% flag's richer item lists, with cheat and Game Genie codes for every version; the button
+  codes, debug stage select and controller 2 played on retail, English and Caravan; the fourteenth battle stage.
+- Super Bomberman 3 and 4: the stage 11 and 12 select codes played.
+- Saturn Bomberman: the title world codes and power cheat played; the US and European hidden-bomber code corrected;
+  the night stage variant in the US and Europe.
+- Saturn Bomberman Fight!!: the win-streak reward and the demo's saving played.
+- Super Bomberman: the Japanese and beta debug-menu codes and the 2-7 heart played.
+
 ## 2.15.6 (2026-12-13)
 - Super Bomberman 5: two hidden button codes that turn entered passwords back on (battle stage select and zone map);
   a debug stage select and its cheat code; a cut OPTION page on the title menu; controller 2 on the title; unused
