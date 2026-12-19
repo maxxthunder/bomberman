@@ -36,6 +36,11 @@ No reference pages were saved for this game, so nothing here is marked Known or 
 - Win streaks: the same character winning in a row plays a reward from the second straight win, then every one to
   three wins: Puipui's forest game,
   Kotetsu's and Deral's movies, scenes for Rajibon and Denta, a shared one for the rest. ![Win Battle matches in a row with one character: Puipui's forest game](img/ssbf/puipui_forest.png) ![Shirobon wins twice in a row: the shared reward scene](img/ssbf/streak_shirobon.png)
+  - Kotetsu, at 2, 4 and 6 wins: a samurai film in the style of an old silent movie, 風来坊 月影の剣 (The Drifter: Sword
+    of the Moonlight), one part longer each time. ![The title, part two and the end](img/ssbf/streak_kotetsu.png)
+  - Deral, at 3: a movie of the metal fighter blown to pieces, which melt together and form again. ![Deral's movie](img/ssbf/streak_deral.png)
+  - Rajibon, at 3: a drive around a race track. ![Rajibon on the track](img/ssbf/streak_rajibon.png)
+  - Denta, at 3: a red sunset. ![Denta at sunset](img/ssbf/streak_denta.png)
 - Deral: clear Story Mode on NORMAL or HARD. ![Clear Story Mode on NORMAL or HARD: the select screen without and with Deral](img/ssbf/deral.png) Each fighter's clear ends on a picture of
   their own and the staff roll. ![Finish Story Mode: Shirobon's and Mami's endings](img/ssbf/story_endings.png)
 - Survival: 50 straight wins with the handicap at 1 or lower end the run on a 50人抜き result and a picture of Mami

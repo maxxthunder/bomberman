@@ -184,7 +184,11 @@ their ids by a run, the rest follow the table order.
 
 - The normal border is the same data in both ROMs.
 - A second border is sent from one place only (`08:66DE`), after Battle mode's link handshake and only on Super Game
-  Boy hardware, so it needs a Super Game Boy with a link port. Shown by a one-byte patch on a copy of the US ROM.
+  Boy hardware, so it needs a Super Game Boy with a link port. Played in BizHawk:
+  the border fades in about 3 seconds after Battle is picked and stays until No is picked at "Retry?"; the normal one
+  then fades back in on the title screen. One Super Game Boy is enough; a linked Game Boy Color plays without a border.
+  The Japanese ROM does the same (`08:668F`).
+  ![The normal border, then a match: Super Game Boy 2 and a linked Game Boy Color](img/quest/sgb_link_battle.png)
 - Three palette packets (entries 5-7 of the table at `00:1B11`) are never sent.
   ![Three palette packets in the game's Super Game Boy table that are never sent](img/quest/sgb_unused_palettes.png)
 
@@ -238,6 +242,10 @@ Played with two US copies linked in BizHawk: one picks Battle while the other wa
 Picking Battle on both at once gives "Transmission error!" on both. The game doesn't use the Game Boy Color's
 infrared port.
 
+A full battle of three games ends on Match Results, WIN! or LOSE! and "Retry?". It also writes a save: on a cartridge
+with no saved game the title menu then has Continue, which starts on the first outdoor screen with the Normal Bomb equipped.
+![Continue on the title menu after a battle, and where it starts](img/quest/battle_continue.png)
+
 ## ★ Unused text, translated
 
 The commanders' after-battle talk ("After-battle lines" above), read from the Japanese script's pointer tables. None
@@ -273,4 +281,3 @@ entries `$02` and `$03` are under Region differences.
 - The second and third characters, the fourth fighter and the dancer have no names in either ROM's text.
 - A tile-by-tile pass over the graphics banks; the screen shown when a commander is beaten was read, not seen.
 - Japan's text entries `$74`-`$79` and the cut-scene narration, which is drawn as tile maps.
-- A Battle match itself, which needs a link partner.

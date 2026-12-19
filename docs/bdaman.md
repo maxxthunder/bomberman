@@ -102,6 +102,11 @@ is 6 or more (`$C2:B020`, `$C2:B04A`); the stage-end code treats it as "retry un
 more (below).
 ![Second press of Right: without and with rank 6](img/bdaman/cheat_7e0d8306.png)
 
+Played in Mesen, with the other 99 best scores written to memory and the last stage cleared with 100: a total of 9250
+gave the ハイパービーダー certificate and rank 6 in the save (`$C1:B16E`), and after a reset トライ offered ∞. With 9249 the
+rank was 5 and there was no ∞.
+![A total of 9250: the rank 6 certificate, and トライ at ∞](img/bdaman/rank6_infinity.png)
+
 ## ★ Certificates, ranks and the extra modes
 
 Each 10-stage Normal level ends with a certificate. Its rank is the total of the file's best scores on all 100 stages

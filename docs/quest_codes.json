@@ -358,13 +358,26 @@
   "code": "Super Game Boy 2 link battle",
   "effect": "A second Super Game Boy border, sent only after Battle mode's link-cable handshake succeeds on a Super Game Boy",
   "versions": [
-   "us"
+   "us",
+   "jp"
   ],
   "status": "known",
-  "verified": "static",
-  "note": "The border routine (00:19FC) has two borders; the second is called from one place, 08:66DE, after the handshake and only on Super Game Boy hardware, so it needs a Super Game Boy with a link port. Shown here by pointing the boot's border at it in a patched copy of the US ROM, not by a real link battle. Picture: the normal border and the battle border.",
+  "verified": "emu",
+  "note": "The border routine (00:19FC) has two borders; the second is called from one place, 08:66DE (Japan 08:668F), after the handshake and only on Super Game Boy hardware, so it needs a Super Game Boy with a link port. Played on both ROMs in BizHawk, linked: the battle border faded in about 3 seconds after Battle was picked and stayed into the match. On the US ROM the whole battle was played: No at \"Retry?\" brings the title screen and the normal border back. One Super Game Boy is enough; a Game Boy Color on the other end plays without a border. Picture: the normal border, then the match on a Super Game Boy 2 and a linked Game Boy Color.",
   "section": "Secrets",
-  "img": "sgb_borders.png"
+  "img": "sgb_link_battle.png"
+ },
+ {
+  "code": "Finish a link battle on a cartridge with no saved game",
+  "effect": "Continue appears on the title menu and starts on the first outdoor screen with the Normal Bomb equipped",
+  "versions": [
+   "us"
+  ],
+  "status": "new",
+  "verified": "emu",
+  "note": "Played on the US ROM in BizHawk, linked: before the battle the menu had only New Game and Battle; after three games and No at \"Retry?\" it had New Game, Continue and Battle. Picture: the menu, then the screen Continue starts on.",
+  "section": "Secrets",
+  "img": "battle_continue.png"
  },
  {
   "code": "STAGE=, ENEMY=, SPR NO.",

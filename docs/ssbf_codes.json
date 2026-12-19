@@ -28,9 +28,57 @@
    "jp"
   ],
   "verified": "emu",
-  "note": "After each Battle win by the same player with the same character, a streak counter (06043BE8) goes up; a reward plays when the streak is over 1 and a multiple of that character's interval (one, two or three wins; table at 0607B308): Puipui's forest fruit-collecting game, Kotetsu's movies M02 to M04, Deral's movie M01, scenes of their own for Rajibon and Denta, and a shared scene for everyone else. Played in BizHawk with Shirobon (interval 1): the first win showed only Victory, the second added 2 VICTORIES! and the shared reward scene; the streak stays at 2 afterwards, and nothing is saved. Puipui's scene was played by starting it from memory.",
+  "note": "After each Battle win by the same player with the same character, a streak counter (06043BE8) goes up; a reward plays when the streak is over 1 and a multiple of that character's interval (one, two or three wins; table at 0607B308): Puipui's forest fruit-collecting game, movies for Kotetsu and Deral, scenes of their own for Rajibon and Denta, and a shared scene for everyone else. Played in BizHawk with Shirobon (interval 1): the first win showed only Victory, the second added 2 VICTORIES! and the shared reward scene; the streak stays at 2 afterwards, and nothing is saved. Puipui's scene was played by starting it from memory.",
   "section": "Secrets",
   "img": "streak_shirobon.png"
+ },
+ {
+  "code": "Win 2, 4 or 6 Battle matches in a row with Kotetsu",
+  "effect": "A samurai film, 風来坊 月影の剣 (The Drifter: Sword of the Moonlight), in the style of an old silent movie; each reward shows one more part",
+  "versions": [
+   "jp"
+  ],
+  "verified": "emu",
+  "note": "2 wins play part one, which ends on つづく (to be continued); 4 wins play parts one and two; 6 wins play all three, to 完 (The End). Movies M02 to M04, interval 2 (0600B208). Seen in BizHawk after one real Battle win, with the character and the streak set in memory as the win screen began. Picture: the title, part two and the end.",
+  "section": "Secrets",
+  "img": "streak_kotetsu.png",
+  "status": "new"
+ },
+ {
+  "code": "Win 3 Battle matches in a row with Deral",
+  "effect": "A computer-animated movie: the metal fighter is blown to pieces, which melt together and form again",
+  "versions": [
+   "jp"
+  ],
+  "verified": "emu",
+  "note": "Movie M01, interval 3 (0600B260). Seen in BizHawk after one real Battle win, with the character and the streak set in memory as the win screen began. ",
+  "section": "Secrets",
+  "img": "streak_deral.png",
+  "status": "new"
+ },
+ {
+  "code": "Win 3 Battle matches in a row with Rajibon",
+  "effect": "Rajibon drives around a race track",
+  "versions": [
+   "jp"
+  ],
+  "verified": "emu",
+  "note": "Its own program, RVRAGI, interval 3. Seen in BizHawk after one real Battle win, with the character and the streak set in memory as the win screen began. ",
+  "section": "Secrets",
+  "img": "streak_rajibon.png",
+  "status": "new"
+ },
+ {
+  "code": "Win 3 Battle matches in a row with Denta",
+  "effect": "Denta stands in front of a red sunset",
+  "versions": [
+   "jp"
+  ],
+  "verified": "emu",
+  "note": "Its own program, RVDENTA, interval 3. Seen in BizHawk after one real Battle win, with the character and the streak set in memory as the win screen began. ",
+  "section": "Secrets",
+  "img": "streak_denta.png",
+  "status": "new"
  },
  {
   "code": "Clear Story Mode on NORMAL or HARD",

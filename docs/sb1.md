@@ -279,7 +279,7 @@ and every boss stage, have no secret item.
 | 1-7 | Heart ($11) | 1 `$C6:2B73`: **no button held for 1,280 frames** (21.3 s), anywhere | stand on the exit 21 s | **Fixed** | Mesen, real input: no input, spawned |
 | 2-2 | Onigiri ($0E) | 3 `$C6:2BBD`: Start held (i.e. pause) | pause | Known | Mesen, real Start |
 | 2-4 | ? ($13) | 5 `$C6:2C10`: items on the board `$0C91` = `$0D03`+1 (everything revealed, nothing taken) | reveal the items, take none | Known | Mesen, `$0C91` set |
-| 2-7 | Heart ($11) | 8 `$C6:2D02`: 5 frames in the punch state `$C4:1C9F` (each punch is 1 frame, so 5 punches; needs the glove) | punch the air 5 times | Known | static (same routine as 6-5) |
+| 2-7 | Heart ($11) | 8 `$C6:2D02`: 5 frames in the punch state `$C4:1C9F` (each punch is 1 frame, so 5 punches; needs the glove) | punch the air 5 times | Known | Mesen (US, EU, JP, beta): glove flag set, 5 real Y presses; the shield took one own bomb |
 | 3-3 | Apple ($15) | 11 `$C6:2D3E`: score's last two digits are 20 (`$0D5C` = `$20`) | score ends in 20 | Known | Mesen, score byte set |
 | 3-4 | Kendama ($14) | 0 `$C6:2B5C`: player in the dying state `$C4:19E3` with 1 life (you lose your second-to-last life) | last life | Known | Mesen, lives = 1, then bombed himself |
 | 3-6 | Fire extinguisher ($16) | 10 `$C6:2D2F`: exactly 6 of your bombs out (`+$24` = 6) | 6 bombs | Known | Mesen, count set |

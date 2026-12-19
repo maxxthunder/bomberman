@@ -2696,7 +2696,7 @@
   ],
   "status": "known",
   "verified": "mesen",
-  "note": "cond 8 $C6:2D02: 5 frames in the punch state $C4:1C9F, 1 per punch; same routine verified on 6-5. Played in Mesen on US, JP and beta with the glove given in memory: after the 5th punch the heart (item $11) appeared, picking it up gave 800 points and the shield bit; on US one own bomb then took the shield, not a life",
+  "note": "cond 8 $C6:2D02: 5 frames in the punch state $C4:1C9F, 1 per punch; same routine verified on 6-5. Played in Mesen on US, EU, JP and beta with the glove given in memory: after the 5th punch the heart (item $11) appeared, picking it up gave 800 points and the shield bit, and one own bomb then took the shield, not a life",
   "section": "secret_items",
   "img": "secret_item_2-7.png"
  },

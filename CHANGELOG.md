@@ -2,6 +2,16 @@
 
 Changes to the [codes page and password generator](https://maxxthunder.github.io/bomberman/).
 
+## 2.15.8 (2026-12-19)
+- Saturn Bomberman Fight!!: the win-streak rewards of Kotetsu (a samurai film in three parts), Deral, Rajibon and Denta
+  pictured.
+- Panic Bomber (PC-98): the debug page's BOMBER SELECT, 21 RENSA and 5 RENSA * 2 modes, the stage 8 and 9 demo, the
+  hidden tenth opponent, CTRL at boot and the options before a VS game played.
+- Bomberman Quest: the second Super Game Boy border in a linked battle on both ROMs; Continue after a battle on a
+  cartridge with no saved game.
+- Bomberman B-Daman: rank 6 and its unlimited tries played.
+- Super Bomberman: the 2-7 heart and its shield on every version.
+
 ## 2.15.7 (2026-12-18)
 - Super Bomberman 5: the 100% flag's richer item lists, with cheat and Game Genie codes for every version; the button
   codes, debug stage select and controller 2 played on retail, English and Caravan; the fourteenth battle stage.

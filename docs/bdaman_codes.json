@@ -53,9 +53,10 @@
    "jp"
   ],
   "status": "new",
-  "verified": "static",
-  "note": "The Option screen lets the tries setting reach 3 (∞) only when the best-rank byte $0D83 is 6 or more ($C2:B020, $C2:B04A); the rank is raised at $C1:B166 and saved. Rank 6 is ハイパービーダー: a total of 9250 or more over the 100 stages' best scores (see the certificate card).",
-  "section": "Secrets"
+  "verified": "mesen",
+  "note": "The Option screen lets the tries setting reach 3 (∞) only when the best-rank byte $0D83 is 6 or more ($C2:B020, $C2:B04A); the rank is raised at $C1:B166 and saved. Rank 6 is ハイパービーダー: a total of 9250 or more over the 100 stages' best scores (see the certificate card). Played in Mesen with the other 99 best scores written to memory: a stage cleared with 100 made the total 9250, the certificate read ハイパービーダー, the game saved rank 6, and after a reset トライ offered ∞. At 9249 it did not.",
+  "section": "Secrets",
+  "img": "rank6_infinity.png"
  },
  {
   "code": "Certificate total 8500 or more",
